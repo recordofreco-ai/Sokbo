@@ -1247,7 +1247,7 @@
 <div class="wrap">
   <section class="hero">
     <div class="hero-top">
-      <div class="live-pill"><span class="live-dot"></span>2026-12-24 02:10 KST 업데이트 (제주대 포함)</div>
+      <div class="live-pill"><span class="live-dot"></span>2026-12-24 08:30 KST 업데이트 (밤샘 결의 반영)</div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <div class="free-pill">무료 이용 · 희망의 기록</div>
         <button type="button" class="lang-btn notranslate" id="langToggleBtn" aria-label="Switch language between Korean and English">🌐 EN</button>
@@ -1269,8 +1269,8 @@
       </div>
       <div class="kpi">
         <div class="lbl">가결 학생총회</div>
-        <div class="val">20개교</div>
-        <div class="note">전남대 2,103명 표결 · 91.01% 가결</div>
+        <div class="val">23개교</div>
+        <div class="note">제주대 재소집 99.1% · 전남대 안건2 가결</div>
       </div>
     </div>
   </section>
@@ -1627,16 +1627,16 @@ const MAP_PINS = [
   { id: "daegu", label: "대구 반월당", region: "대구·경북", type: "traffic", count: 1500, lat: 35.864592, lng: 128.593334, x: 213.9, y: 219.0, photo: "img/daegu.jpg", desc: "19:30 중구선관위↔반월당R 3.6km 행진 1,500명 신고 (1개 차로 통제)" },
   { id: "postech", label: "포항 포스텍", region: "대구·경북", type: "univ", count: 0, lat: 36.0110152, lng: 129.322651, x: 254.0, y: 209.1, photo: "", desc: "12/23(수) 22:00 학생총회 개회 예정" },
   { id: "jeonju", label: "전주 전북대", region: "광주·전라", type: "univ", count: 0, lat: 35.8468171, lng: 127.1299221, x: 133.6, y: 220.2, photo: "", desc: "12/28(월) 18:00 학생총회 예정 (정족수 1,000명)" },
-  { id: "jnu", label: "광주 전남대", region: "광주·전라", type: "univ", count: 2103, lat: 35.1762231, lng: 126.9057696, x: 121.3, y: 265.7, photo: "img/jnu.jpg", desc: "탄핵소추 반대안 가결! 찬성 1,914(91.01%) · 반대 29 · 기권 97 · 무효 63 / 총 2,103명" },
+  { id: "jnu", label: "광주 전남대", region: "광주·전라", type: "univ", count: 2103, lat: 35.1762231, lng: 126.9057696, x: 121.3, y: 265.7, photo: "img/jnu.jpg", desc: "안건1 91.0%(1,914/2,103) · 안건2 중운위 일임 86.96%(1,406/1,617) 모두 가결" },
   { id: "masan", label: "창원 마산역", region: "부산·경남", type: "rally", count: 100, lat: 35.236104, lng: 128.577159, x: 213.0, y: 261.6, photo: "", desc: "12/23(수) 17:00~19:00 마산역 삼거리 집회" },
   { id: "busan", label: "부산시청", region: "부산·경남", type: "rally", count: 600, lat: 35.1783305, lng: 129.075407, x: 240.4, y: 265.6, photo: "img/busan.jpg", desc: "18:00~20:00 부산시청 앞 광장 집회 · 주말 도심 행진 지속" },
-  { id: "jeju", label: "제주대학교", region: "제주", type: "univ", count: 509, lat: 33.4559, lng: 126.5619, x: 102.0, y: 386.0, photo: "", desc: "21년 만 학생총회 · 탄핵 규탄 가결(479/491, 97.56%) · 중운위 위임안 부결 후 파행" }
+  { id: "jeju", label: "제주대학교", region: "제주", type: "univ", count: 564, lat: 33.4559, lng: 126.5619, x: 102.0, y: 386.0, photo: "", desc: "밤샘 재소집(03:45) 끝 05:05 규탄문 채택! 찬성 559/564(99.1%) · 반대 0 · 기권 5" }
 ];
 
 const HIGHLIGHTS = [
-  { pinId: "assembly", tag: "23:21 통제 해제", title: "여의도 국회 앞", sub: "3無 해산(충돌·부상·쓰레기 없음)", img: "img/assembly.jpg" },
-  { pinId: "jnu", tag: "가결 91.01%", title: "광주 전남대학교", sub: "1,914/2,103명 · 중운위 일임 표결 중", img: "img/jnu.jpg" },
-  { pinId: "jeju", tag: "21년 만 학총", title: "제주대학교", sub: "탄핵 규탄 가결(97.56%) · 파행", img: "" },
+  { pinId: "assembly", tag: "46년 만 한강 도하", title: "여의도 국회 앞", sub: "3無 해산 · 23:21 통제 해제", img: "img/assembly.jpg" },
+  { pinId: "jeju", tag: "재소집 99.1% 가결", title: "제주대학교", sub: "05:05 찬성 559/564 · 반대 0", img: "" },
+  { pinId: "jnu", tag: "안건 1·2 모두 가결", title: "광주 전남대학교", sub: "91.0% 가결 · 중운위 일임 86.96%", img: "img/jnu.jpg" },
   { pinId: "sinchon", tag: "행진 완료", title: "신촌 연세로", sub: "20:00 출발→서강대교→21:52 국회 도착", img: "img/yonsei.jpg" },
   { pinId: "snu", tag: "가결 95.85%", title: "서울대 관악캠퍼스", sub: "2년 만 학생총회 · 2,514명", img: "img/snu.jpg" },
   { pinId: "daegu", tag: "1,500명 행진", title: "대구 반월당", sub: "19:30 중구선관위↔반월당R", img: "img/daegu.jpg" },
@@ -1719,16 +1719,16 @@ const ITEMS = [
     road: "교내 진행 (별도 도로통제 없음)"
   },
   {
-    id: "u-chonnam", cat: "univ", region: "광주·전라", stance: "oppose", status: "가결 (91.01%)", statusTone: "ok",
+    id: "u-chonnam", cat: "univ", region: "광주·전라", stance: "oppose", status: "안건1·2 가결", statusTone: "ok",
     img: "img/jnu.jpg",
-    title: "전남대학교 학생총회 — 탄핵소추 반대(규탄)안 가결",
-    time: "12/23(수) 21:30 개회 → 12/24(목) 새벽 안건 1 가결 (안건 2 진행)",
+    title: "전남대학교 학생총회 — 탄핵 반대·중운위 일임 모두 가결",
+    time: "12/23(수) 21:30 개회 → 12/24(목) 새벽 최종 가결",
     place: "광주 북구 전남대학교 5·18민주광장",
     org: "전남대 총학생회 (정족수 1,523명)",
-    count: 2103, countType: "안건 1 총 투표수 (주최 측 발표)", quorum: 1523,
-    detail: "총 2,103표 중 찬성 1,914표(91.01%) · 반대 29표(1.38%) · 기권 97표(4.61%) · 무효 63표(3.00%)로 '대법원장 탄핵소추 반대' 안건이 가결(YTN 00:57·디지털타임스·siguk-today). 호남권 첫 가결. 안건 2(후속 대응 중앙운영위 일임 여부) 진행.",
-    src: "YTN · 디지털타임스 · siguk-today", url: "https://www.ytn.co.kr/_ln/0115_202612240057506994",
-    tags: ["전남대", "전남대학교", "학생총회", "광주", "가결", "탄핵"], newsQuery: "전남대 학생총회 가결",
+    count: 2103, countType: "안건 1 총 투표수 (한겨레 08:12)", quorum: 1523,
+    detail: "안건 1(탄핵소추 규탄): 총 2,103명 중 찬성 1,914(91.0%)·반대 29·기권 97·무효 63 가결. 안건 2(후속 대응 중운위 일임): 총 1,617명 중 찬성 1,406(86.96%)·반대 93·기권 57·무효 51 가결. 조선대도 12/28(월) 15:00 학생총회 소집 공고(정족수 1,687명).",
+    src: "한겨레 · 연합뉴스", url: "https://www.hani.co.kr/arti/area/honam/1293462.html",
+    tags: ["전남대", "전남대학교", "학생총회", "광주", "조선대", "가결", "탄핵"], newsQuery: "전남대 학생총회 가결",
     road: "교내 진행 (별도 도로통제 없음)"
   },
   {
@@ -1888,29 +1888,53 @@ const ITEMS = [
     road: "공식 통제 공지 확인 필요 (지도·경찰청 실시간 안내)"
   },
   {
-    id: "u-jeju-1223", cat: "univ", region: "제주", stance: "oppose", status: "가결·파행 (97.56%)", statusTone: "warn",
+    id: "u-jeju-1223", cat: "univ", region: "제주", stance: "oppose", status: "재소집 가결 (99.1%)", statusTone: "ok",
     img: "",
-    title: "제주대학교 21년 만 학생총회 — 탄핵 규탄 가결·위임안 부결 후 파행",
-    time: "2026-12-23(수) 18:00 소집 → 19:38 개회(509명)",
-    place: "제주시 아라동 제주대학교 야외음악당",
-    org: "제주대학교 총학생회 (재학생 8,583명)",
-    count: 509, countType: "개회 출석(정족수 430명)", quorum: 430,
-    detail: "안건 1(조희대 대법원장 탄핵소추 규탄 결의) 재석 491명 중 찬성 479(97.56%)·반대 6·기권 6 가결. 안건 2(후속 행동 중운위 위임)는 찬성 17·반대 404·기권 55로 부결. 양유준 총학생회장이 '2차 공공기관 이전 규탄안' 상정을 시도하자 학생들 항의 속 철회·폐회 선언(파행).",
-    src: "연합뉴스 · 뉴스1", url: "https://www.yna.co.kr/view/AKR20261223180700056",
-    tags: ["제주대", "제주대학교", "학생총회", "제주", "가결", "파행", "탄핵"], newsQuery: "제주대 학생총회 2026",
-    road: "교내 야외음악당 진행 (도로 통제 없음)"
+    title: "제주대학교 1차 파행 → 밤샘 재소집 끝 탄핵 규탄 99.1% 채택",
+    time: "12/23 19:38 1차(파행) → 12/24 03:45 재소집 → 05:05 최종 가결",
+    place: "제주시 아라동 제주대 야외음악당·사회과학대학",
+    org: "제주대 중운위 16명 재소집 (임시의장 양재혁 총부학생회장)",
+    count: 564, countType: "2차 재소집 표결 인원(정족수 430명)", quorum: 430,
+    detail: "1차 총회(509명)가 양유준 총학생회장의 2차 공공기관 이전 규탄안 기습 상정 논란 속 폐회·파행되자, 집행부를 제외한 중운위원 16명이 회칙(2/3 동의)으로 재소집. 24일 03:45 459명 집결 후 05:05 재석 564명 중 찬성 559(99.1%)·반대 0·기권 5로 강력 규탄 결의문 채택(전국 23번째).",
+    src: "조선비즈 · 중앙일보 · 뉴스1", url: "https://biz.chosun.com/topics/topics_social/2026/12/24/36GIJALDJFEC5EZZZ7UW2CF43A/",
+    tags: ["제주대", "제주대학교", "학생총회", "제주", "재소집", "가결", "탄핵"], newsQuery: "제주대 학생총회 재소집 99%",
+    road: "교내 진행 (도로 통제 없음)"
   },
   {
-    id: "n-news1-jeju-2349", cat: "news", region: "제주", stance: "neutral", status: "속보 23:49", statusTone: "warn",
+    id: "n-news1-jeju-2349", cat: "news", region: "제주", stance: "neutral", status: "종합 06:55", statusTone: "ok",
     img: "",
-    title: "제주대 21년 만에 학생총회…조희대 탄핵 규탄 결의 후 '파행'",
-    time: "2026-12-23 23:49 · 뉴스1 / 21:54 · 연합뉴스",
-    place: "제주시 아라동 제주대 야외음악당",
-    org: "뉴스1 · 연합뉴스",
-    count: 491, countType: "안건 1 재석 인원", quorum: 430,
-    detail: "탄핵 규탄 결의안은 479/491명(97.56%) 찬성으로 가결됐으나, 중운위 위임안 부결(반대 404명)과 공공기관 지방이전 규탄안 상정 시도에 따른 항의 속에 파행 종료. 앞서 12/12 중운위 시국선언문('제주4·3 기억하며 삼권분립 수호')도 주목.",
-    src: "뉴스1 원문", url: "https://www.news1.kr/local/jeju/6397266",
-    tags: ["제주대", "학생총회", "파행", "공공기관이전", "탄핵", "제주"], newsQuery: "제주대 21년 만에 학생총회"
+    title: "학생총회 폐회 → 재소집 끝에…제주대생 '탄핵소추 규탄' 99.1% 결의",
+    time: "2026-12-24 06:55 · 조선비즈 / 07:49 · 중앙일보",
+    place: "제주시 아라동 제주대 사회과학대학",
+    org: "조선비즈 · 중앙일보 · TV조선",
+    count: 564, countType: "재소집 표결 재석 인원", quorum: 430,
+    detail: "폐회 후 항의 속에 양 회장 배제·중운위 16명 주도 재소집이 성사돼 반대표 0명으로 규탄 결의문 채택. '권한의 존재가 행사의 정당성까지 보장하지 않는다'고 명시하며 전국 가결 대학은 23곳으로 확대.",
+    src: "조선비즈 원문", url: "https://biz.chosun.com/topics/topics_social/2026/12/24/36GIJALDJFEC5EZZZ7UW2CF43A/",
+    tags: ["제주대", "학생총회", "파행", "재소집", "탄핵", "제주"], newsQuery: "제주대 재소집 탄핵 규탄 99"
+  },
+  {
+    id: "n-donga-0430", cat: "news", region: "서울", stance: "neutral", status: "기획 04:30", statusTone: "blue",
+    img: "",
+    title: "신촌서 국회까지 대학생 행진…한강 건넌 건 1980년 이후 46년 만",
+    time: "2026-12-24 04:30 · 동아일보 / 05:01 · 아시아경제",
+    place: "서울 신촌 연세로 → 서강대교 → 여의도 국회",
+    org: "동아일보 · 아시아경제 · 경향신문",
+    count: 8500, countType: "주최 측 추산", quorum: 0,
+    detail: "정당·시민단체가 아닌 대학생 자체 주도 대규모 행진의 한강 도하는 1980년 서울의 봄 이후 46년 만. 주최 측은 '尹어게인' 등 정치 개입에 선을 그었고, 청와대·이재명 대통령은 탄핵 관련 직접 언급을 삼간 채 관망 중.",
+    src: "동아일보 원문", url: "https://www.donga.com/news/Society/article/all/20261224/135259332/2",
+    tags: ["서강대교", "46년", "총궐기", "청와대", "이재명", "한강"], newsQuery: "대학생 한강 46년만"
+  },
+  {
+    id: "n-sedaily-0601", cat: "news", region: "서울", stance: "civic", status: "노동 06:01", statusTone: "warn",
+    img: "",
+    title: "'국가폭력·법적대응'…2차 공공기관 지방이전(174곳) 금융권 노조 반발 확산",
+    time: "2026-12-24 06:01 · 서울경제",
+    place: "서울 중구 한국은행·농협중앙회 등",
+    org: "서울경제",
+    count: 1200, countType: "한은 노조 집결 규모", quorum: 0,
+    detail: "한은(세종)·농협(전북)·예보(세종) 등 174개 기관 지방이전 발표에 수협·새마을금고·신복위(파업 검토)·서울보증보험까지 반발 확대. 감사원 감사 청구·행정소송·삭발·청와대 행진 예고.",
+    src: "서울경제 원문", url: "https://news.nate.com/view/20261224n02237",
+    tags: ["한국은행", "공공기관이전", "농협", "예금보험공사", "노조"], newsQuery: "금융권 노조 지방이전 반발"
   },
   {
     id: "n-yonhap-0133", cat: "news", region: "광주·전라", stance: "neutral", status: "종합 01:33", statusTone: "blue",
@@ -2178,14 +2202,14 @@ const ITEMS = [
   }
 ];
 
-/* ===== 실시간 속보 (2026-12-24 02:10 기준) ===== */
+/* ===== 실시간 속보 (2026-12-24 08:30 기준) ===== */
 const BREAKING = [
-  { time: "01:33", tag: "종합", src: "연합뉴스", text: "전남대 탄핵 규탄 91% 가결·중앙운영위 일임 표결 중(CUB 동접 13만)", url: "https://www.yna.co.kr/view/AKR20261223179951054" },
-  { time: "23:49", tag: "제주대", src: "뉴스1", text: "제주대 21년 만 학총…탄핵 규탄 가결(97.56%)·위임 부결 후 파행", url: "https://www.news1.kr/local/jeju/6397266" },
-  { time: "00:38", tag: "노조", src: "서울신문", text: "한은 1,200명 집결·삭발 이어 예보·농협·새마을금고·신복위 반발 확산", url: "https://www.seoul.co.kr/news/economy/finance/2026/12/24/20261224008002" },
-  { time: "00:11", tag: "해제", src: "뉴시스", text: "국회 앞 대학생 총궐기 '3無 해산'…23:21 의사당대로 통제 해제", url: "https://www.newsis.com/view/NISX20261223_0003922108" },
-  { time: "00:06", tag: "여야", src: "연합뉴스TV", text: "與 '대화 기다릴 것'(당내 철회론 병존) · 野 '경의·탄핵취소안 제출'", url: "https://www.yna.co.kr/view/MYH20261224000200038" },
-  { time: "10:25", tag: "청와대", src: "헤럴드경제", text: "이재명 대통령 직접 언급 자제 · 청와대 '헌재가 공정 판단할 것'", url: "https://biz.heraldcorp.com/article/10978161" }
+  { time: "06:55", tag: "제주대", src: "조선비즈", text: "제주대 밤샘 재소집 끝 05:05 규탄문 채택…찬성 559/564(99.1%)·반대 0", url: "https://biz.chosun.com/topics/topics_social/2026/12/24/36GIJALDJFEC5EZZZ7UW2CF43A/" },
+  { time: "08:12", tag: "전남대", src: "한겨레", text: "전남대 안건1 91%·안건2 중운위 일임 86.96% 모두 가결…조선대 28일 총회", url: "https://www.hani.co.kr/arti/area/honam/1293462.html" },
+  { time: "04:30", tag: "46년만", src: "동아일보", text: "신촌→국회 대학생 행진, 한강 건넌 건 1980년 이후 46년 만", url: "https://www.donga.com/news/Society/article/all/20261224/135259332/2" },
+  { time: "06:01", tag: "노조", src: "서울경제", text: "174개 기관 지방이전(한은·농협·예보 등) 금융권 노조 법적대응·파업 반발", url: "https://news.nate.com/view/20261224n02237" },
+  { time: "05:01", tag: "청와대", src: "아시아경제", text: "이재명 대통령, 지방이전은 직접 반박·대법원장 탄핵은 한 달째 침묵 관망", url: "https://view.asiae.co.kr/article/2026122317564887481" },
+  { time: "00:11", tag: "해제", src: "뉴시스", text: "국회 앞 대학생 총궐기 '3無 해산'…23:21 의사당대로 통제 해제", url: "https://www.newsis.com/view/NISX20261223_0003922108" }
 ];
 
 /* ===== 화제의 관련 유튜브 (web_search로 확인한 실제 영상 ID만 사용) ===== */
