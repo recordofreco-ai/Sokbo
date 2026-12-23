@@ -161,6 +161,72 @@
     text-overflow: ellipsis;
   }
 
+  /* ---- Top Quick Action Bar (Right below hero) ---- */
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .qa-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 76px;
+    padding: 10px 6px;
+    border-radius: 16px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(91, 59, 184, 0.08);
+    transition: transform 0.1s ease, border-color 0.15s ease;
+    text-align: center;
+  }
+  .qa-btn:active { transform: scale(0.96); }
+  .qa-btn.qa-help { border-color: #c4b5fd; background: linear-gradient(180deg, #faf8ff 0%, #efe9ff 100%); }
+  .qa-btn.qa-epeople { border-color: #a7f3d0; background: linear-gradient(180deg, #f4fffb 0%, #e4fbf2 100%); }
+  .qa-btn.qa-report { border-color: #fde68a; background: linear-gradient(180deg, #fffdf4 0%, #fef4cf 100%); }
+  @media (prefers-color-scheme: dark) {
+    .qa-btn.qa-help { background: linear-gradient(180deg, #271f45 0%, #1d1636 100%); border-color: #6b4bb8; }
+    .qa-btn.qa-epeople { background: linear-gradient(180deg, #163029 0%, #12241f 100%); border-color: #059669; }
+    .qa-btn.qa-report { background: linear-gradient(180deg, #332711 0%, #261d0d 100%); border-color: #d97706; }
+  }
+  .qa-icon { font-size: 22px; line-height: 1; }
+  .qa-title { font-size: 13px; font-weight: 900; color: var(--text); line-height: 1.2; }
+  .qa-sub { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.15; }
+
+  /* ---- Collapsible Ad & Sponsorship ---- */
+  .sponsor-toggle-btn {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 900;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .sponsor-body {
+    display: none;
+    margin-top: 8px;
+  }
+  .sponsor-body.open {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
   /* ---- Photo highlight strip ---- */
   .section-head {
     display: flex;
@@ -815,6 +881,25 @@
     </div>
   </section>
 
+  <!-- Prominent Top Quick Action Menu -->
+  <nav class="quick-actions" aria-label="바로 참여 메뉴">
+    <button type="button" class="qa-btn qa-help" data-jump="help">
+      <span class="qa-icon">🤝</span>
+      <span class="qa-title">도움이 필요해요</span>
+      <span class="qa-sub">자원봉사·후원</span>
+    </button>
+    <button type="button" class="qa-btn qa-epeople" data-jump="epeople">
+      <span class="qa-icon">🏛️</span>
+      <span class="qa-title">국민신문고</span>
+      <span class="qa-sub">민원·청원 작성</span>
+    </button>
+    <button type="button" class="qa-btn qa-report" data-jump="report">
+      <span class="qa-icon">📣</span>
+      <span class="qa-title">시민제보</span>
+      <span class="qa-sub">현장·통제 제보</span>
+    </button>
+  </nav>
+
   <!-- Photo highlights -->
   <div class="section-head">
     <h2>현장 포토 하이라이트</h2>
@@ -1042,7 +1127,18 @@
   <p class="summary-line" id="summaryLine"></p>
   <div class="list" id="itemList"></div>
 
-  <section class="footer">
+  <section class="footer" style="margin-top:12px;">
+    <div>
+      <strong>더 나은 내일을 위한 차분한 기록</strong><br/>
+      경찰청·서울·대구·부산경찰청 공개 집회 신고, 행정안전부 교통정보, Google Maps 장소 사진 및 공개 언론 보도 기준. <strong>신고 인원</strong>은 사전 신고 기준이며 실제 현장 인원과 다를 수 있습니다. 어떤 입장이든 안전하고 평화롭게 목소리가 오가길 바랍니다.
+    </div>
+    <a class="refresh-link" href="mailto:recordofreco@gmail.com?subject=[광장브리핑] 최신 정보 업데이트 요청">최신 집회·도로통제 정보 지금 업데이트 요청하기</a>
+  </section>
+
+  <button type="button" class="sponsor-toggle-btn" id="sponsorToggleBtn" aria-expanded="false">
+    광고 및 후원하기 ▾
+  </button>
+  <section class="footer sponsor-body" id="sponsorPanel">
     <div>
       <strong>파트너 · PPL 광고 문의 & 운영 후원</strong><br/>
       광장브리핑은 시민 누구나 무료로 이용할 수 있도록 운영합니다. <strong>강제 팝업 광고 없이</strong> 메인화면 가로 스크롤형 네이티브 스폰서/PPL 슬롯만 제한적으로 운영하며, 문의가 들어오면 검토 후 등록해 드립니다.<br/>
@@ -1052,14 +1148,6 @@
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="refresh-link" style="flex:1;min-width:160px;background:var(--surface-2);color:var(--accent);border:1px solid var(--line);" href="mailto:recordofreco@gmail.com?subject=[광장브리핑] PPL/후원 문의">후원·광고 문의 남기기</a>
     </div>
-  </section>
-
-  <section class="footer" style="margin-top:10px;">
-    <div>
-      <strong>더 나은 내일을 위한 차분한 기록</strong><br/>
-      경찰청·서울·대구·부산경찰청 공개 집회 신고, 행정안전부 교통정보, Google Maps 장소 사진 및 공개 언론 보도 기준. <strong>신고 인원</strong>은 사전 신고 기준이며 실제 현장 인원과 다를 수 있습니다. 어떤 입장이든 안전하고 평화롭게 목소리가 오가길 바랍니다.
-    </div>
-    <a class="refresh-link" href="mailto:recordofreco@gmail.com?subject=[광장브리핑] 최신 정보 업데이트 요청">최신 집회·도로통제 정보 지금 업데이트 요청하기</a>
   </section>
 </div>
 
@@ -1671,6 +1759,30 @@ document.getElementById("repSubmitBtn").addEventListener("click", () => {
   setTimeout(() => { document.getElementById("repSubmitBtn").textContent = "제보 등록하기"; }, 1800);
   renderReports();
 });
+
+document.querySelectorAll(".qa-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.jump;
+    curCat = target;
+    sessionStorage.setItem("pb_cat", curCat);
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === target));
+    syncTabView();
+    const secId = target === "help" ? "helpSection" : (target === "epeople" ? "epeopleSection" : "reportSection");
+    const secEl = document.getElementById(secId);
+    if (secEl) secEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+const sponsorToggleBtn = document.getElementById("sponsorToggleBtn");
+const sponsorPanel = document.getElementById("sponsorPanel");
+if (sponsorToggleBtn && sponsorPanel) {
+  sponsorToggleBtn.addEventListener("click", () => {
+    const isOpen = sponsorPanel.classList.toggle("open");
+    sponsorToggleBtn.setAttribute("aria-expanded", String(isOpen));
+    sponsorToggleBtn.textContent = isOpen ? "광고 및 후원하기 닫기 ▴" : "광고 및 후원하기 ▾";
+    if (isOpen) sponsorPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+}
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.classList.toggle("active", btn.dataset.cat === curCat);
