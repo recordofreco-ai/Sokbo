@@ -1,0 +1,11 @@
+{
+  "appId": "com.arsm.breakingdesk",
+  "appName": "속보! 생존데스크",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#12141b"
+  }
+}
