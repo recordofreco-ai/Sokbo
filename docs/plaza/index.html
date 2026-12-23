@@ -2161,10 +2161,6 @@ async function initAuth() {
   });
   await loadCommunityPosts();
   subscribeCommunity();
-  // OAuth 로그인 후 돌아왔을 때 해시에 access_token이 남아 있으면 URL 정리
-  if (location.hash && /access_token=/.test(location.hash)) {
-    history.replaceState(null, "", location.pathname + location.search);
-  }
 }
 
 function refreshCommunityViews() {
