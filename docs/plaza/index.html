@@ -1040,10 +1040,177 @@
     text-shadow: 0 1px 2px rgba(0,0,0,0.25);
   }
   @media (max-width: 640px) { .top-banner { font-size: 13.5px; padding: 11px 10px; } }
+  /* ===== 사이드 후원업체 광고 섹션 ===== */
+  .page-shell {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 12px 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 980px) 276px;
+    gap: 18px;
+    align-items: start;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+  .page-shell > .wrap {
+    max-width: 100%;
+    margin: 0;
+    padding: 14px 0 32px;
+  }
+  .sponsor-aside {
+    position: sticky;
+    top: 16px;
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sponsor-box {
+    background: var(--surface, #fff);
+    border: 1.5px solid var(--line, #e2e4ea);
+    border-top: 4px solid #6b3fa0;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 6px 18px rgba(32, 24, 58, 0.08);
+  }
+  .sponsor-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .sponsor-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #f3ecfa;
+    color: #5b2c91;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+  .sponsor-ad-tag {
+    font-size: 10.5px;
+    color: var(--muted, #6b7280);
+    font-weight: 700;
+  }
+  .sponsor-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .sponsor-photo-wrap {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f1f2f6;
+  }
+  .sponsor-photo {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    object-position: center 45%;
+    display: block;
+  }
+  .sponsor-thumb-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .sponsor-thumb-row img {
+    width: 100%;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 7px;
+    display: block;
+  }
+  .sponsor-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--text, #141824);
+    letter-spacing: -0.3px;
+  }
+  .sponsor-desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--muted, #4b5563);
+  }
+  .sponsor-meta {
+    background: var(--surface-2, #f7f8fb);
+    border: 1px solid var(--line, #e6e8ef);
+    border-radius: 9px;
+    padding: 9px 10px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text, #1f2430);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .sponsor-meta strong {
+    color: #5b2c91;
+    margin-right: 4px;
+  }
+  .sponsor-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .sponsor-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    border: 1px solid var(--line, #d7dae3);
+    background: var(--surface-2, #f5f6fa);
+    color: var(--text, #1f2430);
+  }
+  .sponsor-btn.primary {
+    background: #5b2c91;
+    border-color: #5b2c91;
+    color: #fff;
+  }
+  .sponsor-slot-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted, #6b7280);
+    line-height: 1.45;
+    padding: 6px 4px 0;
+    border-top: 1px dashed var(--line, #e2e4ea);
+  }
+  .sponsor-slot-note a {
+    color: #5b2c91;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  @media (max-width: 1080px) {
+    .page-shell {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 980px;
+      padding: 0 14px 32px;
+    }
+    .sponsor-aside {
+      position: static;
+      padding-top: 0;
+    }
+    .sponsor-photo {
+      height: 220px;
+    }
+  }
 </style>
 </head>
 <body>
 <div class="top-banner" role="banner">대한민국을 위해 참여해주시는 여러분이 국가의 주인입니다!</div>
+<div class="page-shell">
 <div class="wrap">
   <section class="hero">
     <div class="hero-top">
@@ -1368,6 +1535,40 @@
       <a class="refresh-link" style="flex:1;min-width:160px;background:var(--surface-2);color:var(--accent);border:1px solid var(--line);" href="mailto:Youngchachaj@gmail.com?subject=%EA%B4%91%EC%9E%A5%EB%B8%8C%EB%A6%AC%ED%95%91%20%EC%9A%B4%EC%98%81%20%ED%9B%84%EC%9B%90%20%EB%AC%B8%EC%9D%98">후원 문의 메일 보내기</a>
     </div>
   </section>
+</div>
+
+<aside class="sponsor-aside" aria-label="후원업체">
+  <div class="sponsor-box">
+    <div class="sponsor-head">
+      <span class="sponsor-badge">🤝 후원업체</span>
+      <span class="sponsor-ad-tag">AD · 파트너</span>
+    </div>
+    <div class="sponsor-card">
+      <div class="sponsor-photo-wrap">
+        <img class="sponsor-photo" src="img/bokshop_3.jpg" alt="복샵 지축본점 매장 외관" loading="lazy" />
+      </div>
+      <div class="sponsor-thumb-row">
+        <img src="img/bokshop_1.jpg" alt="복샵 복어 요리" loading="lazy" />
+        <img src="img/bokshop_2.jpg" alt="복샵 지축본점 매장 내부" loading="lazy" />
+      </div>
+      <h3 class="sponsor-title">복샵(복#) 지축본점</h3>
+      <p class="sponsor-desc">복어요리기능장이 직접 운영하는 복어요리 전문점입니다. 따뜻하고 든든한 복요리로 몸 녹이세요.</p>
+      <div class="sponsor-meta">
+        <div><strong>대표메뉴</strong>복지리전골 13,000원 · 복샤브샤브 25,000원</div>
+        <div><strong>위치</strong>경기 고양시 덕양구 안진2길 7, 1층 (지축동)</div>
+        <div><strong>예약</strong>02-381-2579</div>
+      </div>
+      <div class="sponsor-actions">
+        <a class="sponsor-btn primary" href="tel:023812579">📞 전화 예약</a>
+        <a class="sponsor-btn" href="https://maps.google.com/?cid=14226107866366635759" target="_blank" rel="noopener">📍 지도 보기</a>
+      </div>
+      <div class="sponsor-slot-note">
+        후원업체·광고 문의<br/>
+        <a href="mailto:Youngchachaj@gmail.com">Youngchachaj@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</aside>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
