@@ -1206,16 +1206,52 @@
       height: 220px;
     }
   }
+  .top-banner-en {
+    background: linear-gradient(90deg, #1b1636, #2d215c);
+    color: #efeaff;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    padding: 6px 14px;
+    line-height: 1.35;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .lang-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .lang-btn:hover { background: rgba(255,255,255,0.28); }
+  #google_translate_element { display: none !important; }
+  .goog-te-banner-frame.skiptranslate,
+  iframe.goog-te-banner-frame,
+  .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
+  body { top: 0 !important; }
 </style>
 </head>
 <body>
 <div class="top-banner" role="banner">대한민국을 위해 참여해주시는 여러분이 국가의 주인입니다!</div>
+<div class="top-banner-en notranslate" lang="en">Thank you for your interest in the situation in South Korea.</div>
+<div id="google_translate_element"></div>
 <div class="page-shell">
 <div class="wrap">
   <section class="hero">
     <div class="hero-top">
       <div class="live-pill"><span class="live-dot"></span>2026-12-24 02:10 KST 업데이트 (제주대 포함)</div>
-      <div class="free-pill">무료 이용 · 희망의 기록</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="free-pill">무료 이용 · 희망의 기록</div>
+        <button type="button" class="lang-btn notranslate" id="langToggleBtn" aria-label="Switch language between Korean and English">🌐 EN</button>
+      </div>
     </div>
     <div class="auth-bar" id="authBar"></div>
     <h1>광장브리핑 — 한눈에 보는 대한민국 집회</h1>
@@ -3138,6 +3174,52 @@ renderRegionBars();
 renderChips();
 syncTabView();
 initAuth();
+
+/* ===== 한/영 번역 토글 (Google Translate 자동 번역) ===== */
+function getGoogTransLang() {
+  const m = document.cookie.match(/(?:^|;\s*)googtrans=\/ko\/([a-z-]+)/i);
+  return m ? m[1].toLowerCase() : "ko";
+}
+function setGoogTransCookie(lang) {
+  const val = lang === "en" ? "/ko/en" : "";
+  const host = location.hostname;
+  document.cookie = "googtrans=" + val + ";path=/" + (lang === "en" ? "" : ";max-age=0");
+  if (host && host !== "localhost") {
+    document.cookie = "googtrans=" + val + ";path=/;domain=" + host + (lang === "en" ? "" : ";max-age=0");
+    document.cookie = "googtrans=" + val + ";path=/;domain=." + host + (lang === "en" ? "" : ";max-age=0");
+  }
+}
+function updateLangBtn() {
+  const btn = document.getElementById("langToggleBtn");
+  if (!btn) return;
+  btn.textContent = getGoogTransLang() === "en" ? "🇰🇷 한국어" : "🌐 EN";
+}
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: "ko",
+    includedLanguages: "en,ko",
+    autoDisplay: false
+  }, "google_translate_element");
+}
+(function () {
+  const btn = document.getElementById("langToggleBtn");
+  if (btn) {
+    updateLangBtn();
+    btn.addEventListener("click", () => {
+      const target = getGoogTransLang() === "en" ? "ko" : "en";
+      setGoogTransCookie(target);
+      updateLangBtn();
+      const sel = document.querySelector(".goog-te-combo");
+      if (sel) {
+        sel.value = target === "en" ? "en" : "ko";
+        sel.dispatchEvent(new Event("change"));
+      } else {
+        location.reload();
+      }
+    });
+  }
+})();
 </script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
