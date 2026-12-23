@@ -1047,7 +1047,7 @@
 <div class="wrap">
   <section class="hero">
     <div class="hero-top">
-      <div class="live-pill"><span class="live-dot"></span>2026-12-24 01:18 KST 업데이트</div>
+      <div class="live-pill"><span class="live-dot"></span>2026-12-24 01:22 KST 업데이트 (D+3 일정 포함)</div>
       <div class="free-pill">무료 이용 · 희망의 기록</div>
     </div>
     <div class="auth-bar" id="authBar"></div>
@@ -1380,7 +1380,9 @@ const KAKAO_JS_KEY = "0ddef8b914663577b1b4b102d01390f8";
 const MAP_PINS = [
   { id: "sinchon", label: "신촌 연세로", region: "서울", type: "rally", count: 5000, lat: 37.559771, lng: 126.942367, x: 123.3, y: 104.0, photo: "img/yonsei.jpg", desc: "연세로 출정식·20:00 행진 출발 완료 (서강대교 경유 → 국회 앞 이동 완료)" },
   { id: "assembly", label: "여의도 국회", region: "서울", type: "rally", count: 8500, lat: 37.5318046, lng: 126.9141547, x: 121.8, y: 105.9, photo: "img/assembly.jpg", desc: "22:00 주최 측 8,500명 · 22:49 평화 종료(3無 해산) · 23:21 의사당대로 통제 해제" },
-  { id: "bok", label: "한국은행→청와대", region: "서울", type: "rally", count: 1000, lat: 37.5619, lng: 126.9806, x: 125.6, y: 103.8, photo: "", desc: "세종 이전 반발 한은 노조 1,000여 명 야간 행진·간부 2명 삭발 (12/24 본점 집회 예고)" },
+  { id: "bok", label: "한국은행→청와대", region: "서울", type: "rally", count: 1000, lat: 37.5619, lng: 126.9806, x: 125.6, y: 103.8, photo: "", desc: "세종 이전 반발 한은 노조 1,000여 명 야간 행진·삭발 (12/24 본점 집회 예고)" },
+  { id: "gangnam1226", label: "강남역 (D+2)", region: "서울", type: "traffic", count: 300, lat: 37.4980, lng: 127.0276, x: 128.2, y: 108.5, photo: "", desc: "12/26(토) 14:00~16:00 집회·행진 · 15:00~16:00 양방향 17개 정류소 버스 무정차" },
+  { id: "anguk1226", label: "안국역 (D+2)", region: "서울", type: "rally", count: 0, lat: 37.5760, lng: 126.9854, x: 125.9, y: 102.6, photo: "", desc: "12/26(토) 15:00 촛불행동 222차 집회 → 광화문역 행진 예정" },
   { id: "bok", label: "한국은행·광화문", region: "서울", type: "rally", count: 2000, lat: 37.5620577, lng: 126.9805633, x: 125.4, y: 103.9, photo: "img/assembly.jpg", desc: "18:00~22:00 한국은행→청와대 사랑채 행진 2,000명 신고 (남대문로·세종대로 통제)" },
   { id: "snu", label: "서울대 관악", region: "서울", type: "univ", count: 2514, lat: 37.4648267, lng: 126.9571988, x: 124.1, y: 110.5, photo: "img/snu.jpg", desc: "2년 만 학생총회 가결 (표결 2,410표 · 찬성 95.85%)" },
   { id: "juyeop", label: "고양 주엽역", region: "경기·인천", type: "rally", count: 58, lat: 37.670186, lng: 126.7611005, x: 113.4, y: 96.5, photo: "", desc: "경기북부 공개 신고 집회 (주엽역·시흥·부천 등 합산)" },
@@ -1541,6 +1543,84 @@ const ITEMS = [
     src: "연합뉴스 · 매일경제", url: "https://www.yna.co.kr/view/AKR20261223173351002",
     tags: ["한국은행", "한은", "노조", "청와대", "세종이전", "공공기관"], newsQuery: "한국은행 노조 청와대 행진",
     road: "12/23 행진 종료 · 12/24 본점 내부·앞 집회 예정"
+  },
+  {
+    id: "u-dongguk-1226", cat: "univ", region: "서울", stance: "oppose", status: "D+2 · 12/26(토)", statusTone: "blue",
+    img: "",
+    title: "[D+2 · 12/26(토) 20:00] 동국대학교(서울) 학생총회",
+    time: "2026-12-26(토) 20:00 예정 · 정족수 1,286명",
+    place: "서울 중구 동국대학교 서울캠퍼스 만해광장",
+    org: "동국대 총학생회 (10년 만에 개최)",
+    count: 0, countType: "개최 예정 (정족수 1,286명)", quorum: 1286,
+    detail: "안건: 대법원장 탄핵소추안 가결 규탄 총노선 결의의 건 및 운영위 위임의 건. 동아일보·나무위키 기준 토요일 야간 개최.",
+    src: "동아일보 · 화담일보", url: "https://www.donga.com/news/Society/article/all/20261223/135255942/1",
+    tags: ["동국대", "학생총회", "12월26일", "D+2", "예정"], newsQuery: "동국대 학생총회 12월 26일",
+    road: "교내 만해광장 진행 (외부 도로통제 없음)"
+  },
+  {
+    id: "t-gangnam-1226", cat: "traffic", region: "서울", stance: "neutral", status: "D+2 · 12/26(토)", statusTone: "warn",
+    img: "",
+    title: "[D+2 · 12/26(토) 14:00~16:00] 강남·신논현역 집회 · 버스 17개 무정차",
+    time: "2026-12-26(토) 집회 14:00~16:00 · 무정차 15:00~16:00",
+    place: "서초구 신논현역 7번출구 · 파고다타워 ↔ 강남역사거리 ↔ 교대역·우성아파트R",
+    org: "자유고교연합(100명) · 자유대한호국단(200명) / 서초구청 공지",
+    count: 300, countType: "서초구청 공지 신고 합계", quorum: 300,
+    detail: "서초구청 교통행정과 공식 공지: 파고다타워 앞 하위 1~2개 차로 행진. 15:00~16:00 강남역~신논현역 양방향 17개 정류소 버스 무정차 운행.",
+    src: "서초구청 공식 공지", url: "https://www.seocho.go.kr/site/seocho/ex/bbs/View.do?bcIdx=413375&cbIdx=57",
+    tags: ["강남역", "신논현역", "12월26일", "D+2", "예정", "버스무정차", "교통통제"], newsQuery: "강남역 12월 26일 집회 무정차",
+    road: "15:00~16:00 강남역~신논현역 양방향 17개 버스정류소 무정차 (파고다타워 하위 1~2차로 통제)"
+  },
+  {
+    id: "r-candle-1226", cat: "rally", region: "서울", stance: "support", status: "D+2 · 12/26(토)", statusTone: "blue",
+    img: "",
+    title: "[D+2 · 12/26(토) 15:00] 촛불행동 222차 촛불대행진",
+    time: "2026-12-26(토) 15:00 예정",
+    place: "서울 종로구 안국역 1번 출구(헌법재판소 인근) → 광화문역 3번 출구",
+    org: "촛불행동",
+    count: 0, countType: "예정 (사전 공지)", quorum: 0,
+    detail: "조희대 대법원장 파면·사법개혁 촉구 222차 촛불대행진 및 행진 후 2부 집회 예정.",
+    src: "촛불행동 공식 안내", url: "https://teapawt.org/candlemove",
+    tags: ["촛불행동", "안국역", "헌법재판소", "12월26일", "D+2", "예정"], newsQuery: "촛불행동 12월 26일",
+    road: "안국역~광화문 행진 구간 일부 차로 통제 가능 (당일 경찰·TOPIS 확인 필요)"
+  },
+  {
+    id: "u-donga-1227", cat: "univ", region: "부산·경남", stance: "oppose", status: "D+3 · 12/27(일)", statusTone: "blue",
+    img: "",
+    title: "[D+3 · 12/27(일) 13:00] 동아대학교 학생총회",
+    time: "2026-12-27(일) 13:00 예정 · 정족수 1,699명",
+    place: "부산 사하구 동아대학교 승학캠퍼스 뉴턴공원 일대",
+    org: "동아대 총학생회",
+    count: 0, countType: "개최 예정 (정족수 1,699명)", quorum: 1699,
+    detail: "안건: 대법원장 탄핵소추안 가결 규탄 결의 및 후속 조치 총학생회 위임의 건.",
+    src: "화담일보 · 나무위키", url: "https://www.eanews.kr/news/1093267",
+    tags: ["동아대", "부산", "학생총회", "12월27일", "D+3", "예정"], newsQuery: "동아대 학생총회 12월 27일",
+    road: "교내 뉴턴공원 진행 (외부 도로통제 없음)"
+  },
+  {
+    id: "u-kusejong-1227", cat: "univ", region: "강원·충청", stance: "oppose", status: "D+3 · 12/27(일)", statusTone: "blue",
+    img: "",
+    title: "[D+3 · 12/27(일) 13:00] 고려대학교(세종) 긴급 학생총회",
+    time: "2026-12-27(일) 13:00 예정 · 정족수 회원 10%",
+    place: "세종 고려대학교 세종캠퍼스 테니스장",
+    org: "고려대 세종캠퍼스 총학생회",
+    count: 0, countType: "개최 예정", quorum: 0,
+    detail: "안건: 대법원장 탄핵소추안 통과 규탄 결의 및 중앙운영위 위임의 건.",
+    src: "화담일보 · 나무위키", url: "https://www.eanews.kr/news/1093267",
+    tags: ["고려대세종", "세종", "학생총회", "12월27일", "D+3", "예정"], newsQuery: "고려대 세종 학생총회 12월 27일",
+    road: "교내 테니스장 진행 (외부 도로통제 없음)"
+  },
+  {
+    id: "r-palestine-1227", cat: "rally", region: "서울", stance: "neutral", status: "D+3 · 12/27(일)", statusTone: "blue",
+    img: "",
+    title: "[D+3 · 12/27(일) 14:00] 팔레스타인 연대 집중 집회",
+    time: "2026-12-27(일) 14:00 예정",
+    place: "서울 종로구 광화문 교보문고 앞 → 이스라엘 대사관 앞 행진",
+    org: "팔레스타인인들과 연대하는 사람들",
+    count: 0, countType: "예정 (사전 공지)", quorum: 0,
+    detail: "광화문 교보문고 앞 집회(아랍어·영어 통역) 후 이스라엘 대사관 앞 행진 예정.",
+    src: "주최 측 공식 공지", url: "https://palestine-solidarity.or.kr/p/31796",
+    tags: ["광화문", "팔레스타인", "12월27일", "D+3", "예정"], newsQuery: "팔레스타인 연대 집회 12월 27일",
+    road: "교보문고 앞~이스라엘 대사관 행진 구간 부분 혼잡 가능"
   },
   {
     id: "t-downtown", cat: "traffic", region: "서울", stance: "neutral", status: "순차 통제", statusTone: "blue",
