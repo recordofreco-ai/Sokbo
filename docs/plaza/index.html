@@ -1395,7 +1395,7 @@ function pinColor(type) {
 function selectPin(id) {
   const pin = MAP_PINS.find(p => p.id === id) || MAP_PINS[0];
   selectedPinId = pin.id;
-  document.getElementById("gmapFrame").src = `embed/googlemap/${pin.lat.toFixed(6)},${pin.lng.toFixed(6)},15`;
+  document.getElementById("gmapFrame").src = `https://maps.google.com/maps?q=${pin.lat.toFixed(6)},${pin.lng.toFixed(6)}&z=15&output=embed`;
   document.getElementById("mapOpenLink").href = `https://maps.google.com/?q=${pin.lat.toFixed(6)},${pin.lng.toFixed(6)}`;
   document.getElementById("mapSelected").innerHTML = `
     <h3>${pin.label} <span style="font-size:12px;font-weight:800;color:var(--accent);">(${pin.region}${pin.count > 0 ? " · " + pin.count.toLocaleString() + "명" : ""})</span></h3>
