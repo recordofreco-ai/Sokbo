@@ -225,11 +225,11 @@
     margin-top: 12px;
   }
   .sponsor-body {
-    display: none;
+    display: none !important;
     margin-top: 8px;
   }
   .sponsor-body.open {
-    display: flex;
+    display: flex !important;
     flex-direction: column;
     gap: 10px;
   }
@@ -897,15 +897,156 @@
     box-shadow: 0 0 0 3px #8b5cf6, 0 10px 24px rgba(109, 74, 255, 0.25);
     transition: box-shadow 0.35s ease;
   }
+
+  /* ===== Auth bar (Supabase Google / Kakao) ===== */
+  .auth-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin: 2px 0 12px; padding: 9px 11px; border-radius: 12px;
+    background: rgba(255,255,255,0.78); border: 1px solid var(--line);
+  }
+  .auth-note { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .auth-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
+    border-radius: 10px; border: 1px solid var(--line); background: #fff;
+    font-weight: 900; font-size: 12.5px; cursor: pointer; color: #1f2937;
+    font-family: inherit;
+  }
+  .auth-btn.google b { color: #1a73e8; font-size: 14px; }
+  .auth-btn.kakao { background: #fee500; border-color: #e7cf00; color: #3c1e1e; }
+  .auth-btn:hover { filter: brightness(0.97); }
+  .auth-user {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+    border-radius: 10px; background: var(--accent-soft); border: 1px solid var(--line);
+    font-size: 12.5px; font-weight: 900; color: var(--text);
+  }
+  .auth-user .prov { font-size: 11px; font-weight: 800; color: var(--accent); }
+  .form-gate {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 9px 11px; border-radius: 10px; border: 1px dashed var(--line);
+    background: var(--surface-2); font-size: 12px; font-weight: 800; color: var(--muted);
+  }
+
+  /* ===== Breaking news strip ===== */
+  .breaking {
+    margin: 14px 0 4px; padding: 11px 13px; border-radius: 14px;
+    border: 1px solid #fecaca; background: #fff5f5;
+  }
+  .breaking-head {
+    display: flex; align-items: center; gap: 7px; margin-bottom: 8px;
+    font-size: 13px; font-weight: 900; color: #b91c1c;
+  }
+  .breaking-head .blink {
+    width: 9px; height: 9px; border-radius: 50%; background: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220,38,38,0.22); animation: bkb 1.1s infinite;
+  }
+  @keyframes bkb { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .breaking-head small { font-weight: 800; color: #ef4444; font-size: 11.5px; }
+  .breaking ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .breaking li a {
+    display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap;
+    text-decoration: none; color: var(--text); font-size: 12.5px; font-weight: 800;
+    padding: 5px 7px; border-radius: 8px; background: rgba(255,255,255,0.62);
+  }
+  .breaking li a:hover { background: #fff; }
+  .breaking .bt {
+    flex: 0 0 auto; font-size: 11px; font-weight: 900; color: #b91c1c;
+    background: #fee2e2; border-radius: 6px; padding: 2px 6px;
+  }
+  .breaking .bsrc { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+
+  /* ===== Card detail: news & youtube ===== */
+  .detail-toggle {
+    align-self: flex-start; padding: 7px 11px; border-radius: 9px;
+    border: 1px solid var(--line); background: #fff; color: var(--accent);
+    font-size: 12px; font-weight: 900; cursor: pointer; font-family: inherit;
+  }
+  .nv-panel {
+    margin-top: 6px; padding: 10px 11px; border-radius: 12px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    display: grid; gap: 7px;
+  }
+  .nv-title { font-size: 12px; font-weight: 900; color: var(--text); margin-top: 2px; }
+  .nv-news { display: grid; gap: 6px; }
+  .nv-news a {
+    display: flex; gap: 7px; align-items: baseline; flex-wrap: wrap;
+    text-decoration: none; color: var(--text); font-size: 12.5px; font-weight: 800;
+    background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 7px 9px;
+  }
+  .nv-news a .src { font-size: 11px; font-weight: 900; color: var(--accent); }
+  .nv-news a .tm { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .nv-more {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 8px 10px; border-radius: 9px; text-decoration: none;
+    font-size: 12px; font-weight: 900; color: #fff; background: var(--accent);
+  }
+  .nv-more.yt { background: #dc2626; }
+  .nv-more.news { background: #2563eb; }
+  .nv-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .nv-video {
+    display: block; text-decoration: none; color: var(--text);
+    background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  }
+  .nv-video img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; background: #e5e7eb; }
+  .nv-video .vt { padding: 6px 7px; font-size: 11.5px; font-weight: 800; line-height: 1.35; }
+  .nv-video .vc { padding: 0 7px 7px; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .nv-empty { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+  /* ===== Kakao / Naver map box ===== */
+  .kmap-wrap { position: relative; width: 100%; }
+  .kmap-box {
+    width: 100%; height: 300px; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--surface-2);
+  }
+  .kmap-fallback {
+    width: 100%; min-height: 220px; box-sizing: border-box; border-radius: 14px;
+    border: 1px solid var(--line); background:
+      radial-gradient(circle at 20% 20%, #efe9ff 0, transparent 45%),
+      radial-gradient(circle at 80% 70%, #e6f4ff 0, transparent 45%), #f8f7fc;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; padding: 16px; text-align: center;
+  }
+  .kmap-fallback .kf-name { font-size: 16px; font-weight: 900; color: var(--text); }
+  .kmap-fallback .kf-coord { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .kmap-fallback .kf-guide {
+    font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.45;
+  }
+  .map-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+  .map-action-btn {
+    flex: 1 1 130px; display: inline-flex; align-items: center; justify-content: center;
+    gap: 5px; padding: 9px 10px; border-radius: 10px; text-decoration: none;
+    font-size: 12px; font-weight: 900; border: 1px solid var(--line); background: #fff; color: var(--text);
+  }
+  .map-action-btn.kakao { background: #fee500; border-color: #e7cf00; color: #3c1e1e; }
+  .map-action-btn.naver { background: #03c75a; border-color: #02b350; color: #fff; }
+  .map-action-btn.kakaonav { background: #facc15; border-color: #eab308; color: #3c1e1e; }
+
+  /* ===== Community (Supabase) cards ===== */
+  .sb-card .sb-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sb-prov { font-size: 10.5px; font-weight: 900; padding: 2px 6px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+  .sb-prov.google { color: #1a73e8; }
+  .sb-prov.kakao { color: #7c4a00; background: #fff7cc; border-color: #f2d600; }
+  .sb-del-btn { border: 0; background: transparent; color: #dc2626; font-size: 11.5px; font-weight: 900; cursor: pointer; font-family: inherit; }
+
+  /* ===== Top banner (page very top) ===== */
+  .top-banner {
+    width: 100%; box-sizing: border-box; padding: 13px 14px; text-align: center;
+    background: linear-gradient(90deg, #2b1a5e 0%, #4c2a9a 50%, #2b1a5e 100%);
+    color: #fff; font-size: 15px; font-weight: 900; letter-spacing: -0.2px;
+    line-height: 1.4; border-bottom: 3px solid #d4af37;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  }
+  @media (max-width: 640px) { .top-banner { font-size: 13.5px; padding: 11px 10px; } }
 </style>
 </head>
 <body>
+<div class="top-banner" role="banner">대한민국을 위해 참여해주시는 여러분이 국가의 주인입니다!</div>
 <div class="wrap">
   <section class="hero">
     <div class="hero-top">
-      <div class="live-pill"><span class="live-dot"></span>2026-12-23 17:10 KST 기준</div>
+      <div class="live-pill"><span class="live-dot"></span>2026-12-23 20:33 KST 업데이트</div>
       <div class="free-pill">무료 이용 · 희망의 기록</div>
     </div>
+    <div class="auth-bar" id="authBar"></div>
     <h1>광장브리핑 — 한눈에 보는 대한민국 집회</h1>
     <p class="hero-sub">한눈에 보는 대한민국 집회</p>
     <div class="kpi-grid">
@@ -917,15 +1058,18 @@
       <div class="kpi">
         <div class="lbl">오늘 최대 신고</div>
         <div class="val">5,000명</div>
-        <div class="note">신촌→국회 행진</div>
+        <div class="note">20:00 주최 측 집계 · 신촌→국회 행진</div>
       </div>
       <div class="kpi">
         <div class="lbl">가결 학생총회</div>
         <div class="val">13개교</div>
-        <div class="note">찬성 26,028표</div>
+        <div class="note">오늘 외대·시립대·과기대 추가 가결</div>
       </div>
     </div>
   </section>
+
+  <!-- 🔴 Live breaking news strip -->
+  <section class="breaking" id="breakingStrip" aria-label="실시간 속보"></section>
 
   <!-- Prominent Top Quick Action Menu -->
   <nav class="quick-actions" aria-label="바로 참여 메뉴">
@@ -1005,8 +1149,11 @@
       <div class="map-detail">
         <div class="pin-list-mini" id="pinChips"></div>
         <div class="map-selected-card" id="mapSelected"></div>
-        <iframe id="gmapFrame" class="gmap-frame" src="https://maps.google.com/maps?q=37.559771,126.942367&z=15&output=embed" title="선택된 집회 위치 지도"></iframe>
-        <a id="mapOpenLink" class="map-open-link" href="https://maps.google.com/?q=37.559771,126.942367">Google 지도에서 크게 열기 ↗</a>
+        <div class="kmap-wrap">
+          <div id="kakaoMap" class="kmap-box" style="display:none;" aria-label="선택된 집회 위치 카카오맵"></div>
+          <div id="mapFallback" class="kmap-fallback"></div>
+        </div>
+        <div class="map-actions" id="mapLinksRow"></div>
       </div>
     </div>
   </section>
@@ -1064,6 +1211,7 @@
       <input class="r-field" id="helpPlace" placeholder="장소 / 거점 (예: 신촌역 2번출구 앞 안내부스)" maxlength="50" />
       <select class="r-field" id="helpEvent"><option value="">🔗 관련 집회·행사 연결 (선택)</option></select>
       <textarea class="r-textarea" id="helpBody" placeholder="필요한 시간대, 물품 종류, 연락·확인 방법을 적어 주세요. (개인전화·계좌 직접 노출 주의)"></textarea>
+      <div class="form-gate" id="helpGate"></div>
       <button type="button" class="r-submit" id="helpSubmitBtn">요청·나눔 등록하기</button>
       <a class="refresh-link" style="background:var(--surface-2);color:var(--accent);border:1px solid var(--line);" href="prompt:광장브리핑 도움이필요해요 게시판에 올라온 자원봉사·후원 글을 검토해서 공식 확인 배지를 붙여 줘.">운영진에게 확인·연결 요청하기</a>
     </section>
@@ -1122,6 +1270,7 @@
       <input class="r-field" id="petTitle" placeholder="건의·청원 제목 (예: 신촌~여의도 우회버스 안내 강화 요청)" maxlength="60" />
       <select class="r-field" id="petEvent"><option value="">🔗 관련 집회·행사 연결 (선택)</option></select>
       <textarea class="r-textarea" id="petBody" placeholder="현황, 문제점, 바라는 개선 방안을 간단히 적어 두세요. (공식 제출은 위 국민신문고 링크에서 진행)"></textarea>
+      <div class="form-gate" id="petGate"></div>
       <button type="button" class="r-submit" id="petSubmitBtn">초안 등록·공유하기</button>
     </section>
     <p class="summary-line" id="petSummary"></p>
@@ -1157,6 +1306,7 @@
       <input class="r-field" id="repPlace" placeholder="위치 / 역 이름 (예: 신촌역 3번출구, 반월당R)" maxlength="50" />
       <select class="r-field" id="repEvent"><option value="">🔗 관련 집회·행사 연결 (선택)</option></select>
       <textarea class="r-textarea" id="repBody" placeholder="현장 통제 상황, 우회 도로, 대략적인 분위기나 인원을 짧게 공유해 주세요."></textarea>
+      <div class="form-gate" id="repGate"></div>
       <button type="button" class="r-submit" id="repSubmitBtn">제보 등록하기</button>
       <div style="font-size:12px;color:var(--muted);font-weight:600;">
         등록한 제보는 이 앱에 저장되어 모바일·공유 화면에서 함께 보입니다. (외부 검증 전 시민 제보로 표기됩니다)
@@ -1179,31 +1329,52 @@
   <section class="footer" style="margin-top:12px;">
     <div>
       <strong>더 나은 내일을 위한 차분한 기록</strong><br/>
-      경찰청·서울·대구·부산경찰청 공개 집회 신고, 행정안전부 교통정보, Google Maps 장소 사진 및 공개 언론 보도 기준. <strong>신고 인원</strong>은 사전 신고 기준이며 실제 현장 인원과 다를 수 있습니다. 어떤 입장이든 안전하고 평화롭게 목소리가 오가길 바랍니다.
+      경찰청·서울·대구·부산경찰청 공개 집회 신고, 행정안전부 교통정보, 카카오맵·네이버 지도 연결 및 공개 언론 보도 기준. <strong>신고 인원</strong>은 사전 신고 기준이며 실제 현장 인원과 다를 수 있습니다. 어떤 입장이든 안전하고 평화롭게 목소리가 오가길 바랍니다.
     </div>
-    <a class="refresh-link" href="mailto:recordofreco@gmail.com?subject=%EA%B4%91%EC%9E%A5%EB%B8%8C%EB%A6%AC%ED%95%91%20%EC%A0%95%EB%B3%B4%20%EC%A0%9C%EB%B3%B4%2F%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8">최신 집회·도로통제 정보 지금 업데이트 요청하기</a>
+    <a class="refresh-link" href="mailto:Youngchachaj@gmail.com?subject=%EA%B4%91%EC%9E%A5%EB%B8%8C%EB%A6%AC%ED%95%91%20%EC%A0%95%EB%B3%B4%20%EC%A0%9C%EB%B3%B4%2F%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8">최신 집회·도로통제 정보 지금 업데이트 요청하기</a>
   </section>
 
-  <button type="button" class="sponsor-toggle-btn" id="sponsorToggleBtn" aria-expanded="false">
-    광고 및 후원하기 ▾
+  <button type="button" class="sponsor-toggle-btn" id="adToggleBtn" aria-expanded="false">
+    광고·PPL 문의하기 ▾
   </button>
-  <section class="footer sponsor-body" id="sponsorPanel">
+  <section class="footer sponsor-body" id="adPanel">
     <div>
-      <strong>파트너 · PPL 광고 문의 & 운영 후원</strong><br/>
+      <strong>파트너 · PPL 광고 문의</strong><br/>
       광장브리핑은 시민 누구나 무료로 이용할 수 있도록 운영합니다. <strong>강제 팝업 광고 없이</strong> 메인화면 가로 스크롤형 네이티브 스폰서/PPL 슬롯만 제한적으로 운영하며, 문의가 들어오면 검토 후 등록해 드립니다.<br/>
-      <span style="display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-weight:900;color:var(--accent);user-select:text;">문의 이메일: recordofreco@gmail.com</span>
+      <span style="display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-weight:900;color:var(--accent);user-select:text;">광고·PPL 문의 이메일: <a href="mailto:Youngchachaj@gmail.com" style="color:inherit;">Youngchachaj@gmail.com</a></span>
       <span style="display:block;margin-top:4px;font-size:11.5px;color:var(--muted);">위 메일 주소를 길게 눌러 복사하실 수 있어요.</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="refresh-link" style="flex:1;min-width:160px;background:var(--surface-2);color:var(--accent);border:1px solid var(--line);" href="prompt:광장브리핑 후원 방법이나 메인화면 PPL/스크롤 광고 등록 문의를 남기고 싶어요.">후원·광고 문의 남기기</a>
+      <a class="refresh-link" style="flex:1;min-width:160px;background:var(--surface-2);color:var(--accent);border:1px solid var(--line);" href="mailto:Youngchachaj@gmail.com?subject=%EA%B4%91%EC%9E%A5%EB%B8%8C%EB%A6%AC%ED%95%91%20PPL%20%EA%B4%91%EA%B3%A0%20%EB%AC%B8%EC%9D%98">광고·PPL 문의 메일 보내기</a>
+    </div>
+  </section>
+
+  <button type="button" class="sponsor-toggle-btn" id="donateToggleBtn" aria-expanded="false">
+    집회 후원하기 ▾
+  </button>
+  <section class="footer sponsor-body" id="donatePanel">
+    <div>
+      <strong>집회 후원하기</strong><br/>
+      광장브리핑은 시민 누구나 무료로 이용할 수 있는 공익 기록입니다. 서버·운영 비용과 자료 정리를 위한 후원은 아래 이메일로 문의해 주세요. (강제 결제·정기 구독 없음)<br/>
+      <span style="display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-weight:900;color:var(--accent);user-select:text;">후원 문의 이메일: <a href="mailto:Youngchachaj@gmail.com" style="color:inherit;">Youngchachaj@gmail.com</a></span>
+      <span style="display:block;margin-top:4px;font-size:11.5px;color:var(--muted);">위 메일 주소를 길게 눌러 복사하실 수 있어요.</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="refresh-link" style="flex:1;min-width:160px;background:var(--surface-2);color:var(--accent);border:1px solid var(--line);" href="mailto:Youngchachaj@gmail.com?subject=%EA%B4%91%EC%9E%A5%EB%B8%8C%EB%A6%AC%ED%95%91%20%EC%9A%B4%EC%98%81%20%ED%9B%84%EC%9B%90%20%EB%AC%B8%EC%9D%98">후원 문의 메일 보내기</a>
     </div>
   </section>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* ===== Config ===== */
+const SB_URL = "https://qmejsadrsjujvoheceit.supabase.co";
+const SB_PUBLISHABLE_KEY = "sb_publishable_BzRrjqXXMTLME1gSginn6A_8Ic8NA6X";
+/* 카카오 JavaScript 키: Kakao Developers > 광장브리핑 앱 > JavaScript 키. 입력하면 이 값만 바꿔도 인터랙티브 카카오맵이 자동 활성화됩니다. */
+const KAKAO_JS_KEY = "";
 const MAP_PINS = [
-  { id: "sinchon", label: "신촌 연세로", region: "서울", type: "traffic", count: 5000, lat: 37.559771, lng: 126.942367, x: 123.3, y: 104.0, photo: "img/yonsei.jpg", desc: "14:00~21:00 연세로 전면 통제 · 전국 대학생 총궐기 5,000명 신고 (신촌→서강대교→국회)" },
-  { id: "assembly", label: "여의도 국회", region: "서울", type: "traffic", count: 5000, lat: 37.5318046, lng: 126.9141547, x: 121.8, y: 105.9, photo: "img/assembly.jpg", desc: "20:00~21:30 행진 종착지 · 국회대로 일대 혼잡 예상" },
+  { id: "sinchon", label: "신촌 연세로", region: "서울", type: "traffic", count: 5000, lat: 37.559771, lng: 126.942367, x: 123.3, y: 104.0, photo: "img/yonsei.jpg", desc: "14:00~21:00 연세로 차량 통제(기동대 9개 부대 500여 명) · 20:00 행진 출발 · 20:00 집계 5,000명 (신촌→서강대교→국회)" },
+  { id: "assembly", label: "여의도 국회", region: "서울", type: "traffic", count: 5000, lat: 37.5318046, lng: 126.9141547, x: 121.8, y: 105.9, photo: "img/assembly.jpg", desc: "20:00~21:30 2개 차로 행진(국회의사당역 2번 출구) · 21:30~23:00 의사당대로 본집회" },
   { id: "bok", label: "한국은행·광화문", region: "서울", type: "rally", count: 2000, lat: 37.5620577, lng: 126.9805633, x: 125.4, y: 103.9, photo: "img/assembly.jpg", desc: "18:00~22:00 한국은행→청와대 사랑채 행진 2,000명 신고 (남대문로·세종대로 통제)" },
   { id: "snu", label: "서울대 관악", region: "서울", type: "univ", count: 2514, lat: 37.4648267, lng: 126.9571988, x: 124.1, y: 110.5, photo: "img/snu.jpg", desc: "2년 만 학생총회 가결 (표결 2,410표 · 찬성 95.85%)" },
   { id: "juyeop", label: "고양 주엽역", region: "경기·인천", type: "rally", count: 58, lat: 37.670186, lng: 126.7611005, x: 113.4, y: 96.5, photo: "", desc: "경기북부 공개 신고 집회 (주엽역·시흥·부천 등 합산)" },
@@ -1211,17 +1382,17 @@ const MAP_PINS = [
   { id: "daegu", label: "대구 반월당", region: "대구·경북", type: "traffic", count: 1500, lat: 35.864592, lng: 128.593334, x: 213.9, y: 219.0, photo: "img/daegu.jpg", desc: "19:30 중구선관위↔반월당R 3.6km 행진 1,500명 신고 (1개 차로 통제)" },
   { id: "postech", label: "포항 포스텍", region: "대구·경북", type: "univ", count: 0, lat: 36.0110152, lng: 129.322651, x: 254.0, y: 209.1, photo: "", desc: "12/23(수) 22:00 학생총회 개회 예정" },
   { id: "jeonju", label: "전주 전북대", region: "광주·전라", type: "univ", count: 0, lat: 35.8468171, lng: 127.1299221, x: 133.6, y: 220.2, photo: "", desc: "12/28(월) 18:00 학생총회 예정 (정족수 1,000명)" },
-  { id: "jnu", label: "광주 전남대", region: "광주·전라", type: "univ", count: 605, lat: 35.1762231, lng: 126.9057696, x: 121.3, y: 265.7, photo: "img/jnu.jpg", desc: "실시간 집계 중: 16:05 기준 605명 / 정족수 1,523명 (39.7%)" },
+  { id: "jnu", label: "광주 전남대", region: "광주·전라", type: "univ", count: 848, lat: 35.1762231, lng: 126.9057696, x: 121.3, y: 265.7, photo: "img/jnu.jpg", desc: "실시간 집계 중: 19:32 기준 848명 / 정족수 1,523명 (675명 남음)" },
   { id: "masan", label: "창원 마산역", region: "부산·경남", type: "rally", count: 100, lat: 35.236104, lng: 128.577159, x: 213.0, y: 261.6, photo: "", desc: "12/23(수) 17:00~19:00 마산역 삼거리 집회" },
   { id: "busan", label: "부산시청", region: "부산·경남", type: "rally", count: 600, lat: 35.1783305, lng: 129.075407, x: 240.4, y: 265.6, photo: "img/busan.jpg", desc: "18:00~20:00 부산시청 앞 광장 집회 · 주말 도심 행진 지속" }
 ];
 
 const HIGHLIGHTS = [
-  { pinId: "assembly", tag: "오늘 최대 5,000명", title: "여의도 국회 앞", sub: "신촌→서강대교 행진 종착", img: "img/assembly.jpg" },
-  { pinId: "sinchon", tag: "도로 전면 통제", title: "신촌 연세로", sub: "14:00~21:00 차량 우회", img: "img/yonsei.jpg" },
+  { pinId: "sinchon", tag: "20:00 5,000명 · 행진 중", title: "신촌 연세로", sub: "20:00 서강로→서강대교→여의도 행진 출발", img: "img/yonsei.jpg" },
+  { pinId: "assembly", tag: "오늘 최대 5,000명", title: "여의도 국회 앞", sub: "21:30~23:00 의사당대로 본집회", img: "img/assembly.jpg" },
   { pinId: "snu", tag: "가결 95.85%", title: "서울대 관악캠퍼스", sub: "2년 만 학생총회 · 2,514명", img: "img/snu.jpg" },
   { pinId: "daegu", tag: "1,500명 행진", title: "대구 반월당", sub: "19:30 중구선관위↔반월당R", img: "img/daegu.jpg" },
-  { pinId: "jnu", tag: "실시간 집계", title: "광주 전남대학교", sub: "605명 / 정족수 1,523명", img: "img/jnu.jpg" },
+  { pinId: "jnu", tag: "실시간 집계 848명", title: "광주 전남대학교", sub: "848명 / 정족수 1,523명 (675명 남음)", img: "img/jnu.jpg" },
   { pinId: "busan", tag: "부산·경남 거점", title: "부산시청 광장", sub: "18:00~20:00 집회 예정", img: "img/busan.jpg" }
 ];
 
@@ -1236,15 +1407,16 @@ const STANCES = [
 
 const ITEMS = [
   {
-    id: "r-sinchon-assembly", cat: "rally", region: "서울", stance: "oppose", status: "진행·예정", statusTone: "warn",
+    id: "r-sinchon-assembly", cat: "rally", region: "서울", stance: "oppose", status: "진행 중 · 20:00 행진 출발", statusTone: "warn",
     img: "img/assembly.jpg",
-    title: "전국 대학생 총궐기대회 (신촌→여의도 국회 행진)",
-    time: "12/23(수) 17:00 집결 · 20:00 행진 · 21:30 본집회",
-    place: "신촌 연세로(신촌역 2·3번 출구) → 서강대교 → 여의도 국회",
-    org: "전국 대학 총학생회 공동행동 (23~30여 개 대학)",
-    count: 5000, countType: "경찰 신고 인원", quorum: 5000,
-    detail: "퇴근길 인파 혼잡 대비 14:00~21:00 연세로 차량 전면 통제.",
-    src: "서울신문 · 연합뉴스", url: "https://www.seoul.co.kr/news/society/accident/2026/12/22/20261222004001"
+    title: "전국 대학생 총궐기집회 (신촌→여의도 국회 행진 · 24개 대학 참여)",
+    time: "12/23(수) 17:00 집결 · 20:00 행진 출발(진행 중) · 21:30~23:00 의사당대로 본집회",
+    place: "신촌 연세로(신촌역 2·3번 출구) → 서강로 → 서강대교 → 여의도 국회",
+    org: "민주헌정질서 수호를 위한 전국 대학 총학생회 공동행동 (24개 대학)",
+    count: 5000, countType: "주최 측 20:00 집계 (학생+시민 포함)", quorum: 5000,
+    detail: "주최 측 집계 추이: 17:30 2,500명 → 18:30 3,500명 → 19:00 4,100명 → 19:30 4,600명 → 20:00 5,000명. 서울시 실시간 도시데이터(19:00) 신촌 연세로 스타광장 일대 6,500~7,000명(평소 대비 +66.1%, 유동인구 포함). 경찰기동대 9개 부대 500여 명 배치.",
+    src: "YTN · 연합뉴스", url: "https://www.ytn.co.kr/_ln/0103_202612232015205745",
+    tags: ["신촌", "국회", "대학생", "총궐기", "행진", "조희대", "탄핵", "연세로"], newsQuery: "신촌 국회 대학생 총궐기"
   },
   {
     id: "r-bok-hyoja", cat: "rally", region: "서울", stance: "neutral", status: "오늘 예정", statusTone: "warn",
@@ -1255,7 +1427,8 @@ const ITEMS = [
     org: "서울경찰청 신고 집회",
     count: 2000, countType: "경찰 신고 인원", quorum: 2000,
     detail: "퇴근 시간대 남대문로·세종대로 일대 예상 교통영향 높음.",
-    src: "집회레이더 · 서울경찰청", url: "https://assemblyradar.kr/today"
+    src: "집회레이더 · 서울경찰청", url: "https://assemblyradar.kr/today",
+    tags: ["한국은행", "청와대", "세종대로", "남대문로", "행진"], newsQuery: "한국은행 청와대 사랑채 행진"
   },
   {
     id: "r-daegu-junggu", cat: "rally", region: "대구·경북", stance: "neutral", status: "오늘 예정", statusTone: "warn",
@@ -1266,7 +1439,8 @@ const ITEMS = [
     org: "대구경찰청 신고 집회",
     count: 1500, countType: "경찰 신고 인원", quorum: 1500,
     detail: "도심 1개 차로 행진으로 반월당·중앙로 구간 정체 예상.",
-    src: "대구경찰청 · 엠파인드", url: "https://mfind.co.kr/rally.php"
+    src: "대구경찰청 · 엠파인드", url: "https://mfind.co.kr/rally.php",
+    tags: ["대구", "반월당", "행진"], newsQuery: "대구 반월당 행진"
   },
   {
     id: "u-yonsei", cat: "univ", region: "서울", stance: "oppose", status: "가결 97.63%", statusTone: "ok",
@@ -1277,7 +1451,8 @@ const ITEMS = [
     org: "연세대 총학생회 (정족수 2,710명)",
     count: 3767, countType: "최고 참석 (표결 2,780표)", quorum: 2710,
     detail: "찬성 2,714(97.63%) · 반대 13 · 기권 53. 밤샘 토론 후 가결.",
-    src: "연합뉴스 · siguk-today.com", url: "https://www.yna.co.kr/view/AKR20261222011600004"
+    src: "연합뉴스 · siguk-today.com", url: "https://www.yna.co.kr/view/AKR20261222011600004",
+    tags: ["연세대", "연세대학교", "학생총회", "가결", "신촌"], newsQuery: "연세대 학생총회"
   },
   {
     id: "u-snu", cat: "univ", region: "서울", stance: "oppose", status: "가결 95.85%", statusTone: "ok",
@@ -1288,18 +1463,20 @@ const ITEMS = [
     org: "서울대 전체학생총회 (정족수 1,631명)",
     count: 2514, countType: "최고 참석 (표결 2,410표)", quorum: 1631,
     detail: "규탄안 찬성 2,310(95.85%) · 반대 31 · 기권 50 · 무효 19.",
-    src: "한국경제 · siguk-today.com", url: "https://www.hankyung.com/article/2026122264337"
+    src: "한국경제 · siguk-today.com", url: "https://www.hankyung.com/article/2026122264337",
+    tags: ["서울대", "서울대학교", "학생총회", "가결"], newsQuery: "서울대 학생총회"
   },
   {
-    id: "u-chonnam", cat: "univ", region: "광주·전라", stance: "oppose", status: "집계 중", statusTone: "warn",
+    id: "u-chonnam", cat: "univ", region: "광주·전라", stance: "oppose", status: "집계 중 848명", statusTone: "warn",
     img: "img/jnu.jpg",
     title: "전남대학교 학생총회 (실시간 참석 집계 중)",
     time: "12/23(수) 13:40 ~ 진행 중",
     place: "광주 북구 전남대학교 캠퍼스",
     org: "전남대 총학생회",
-    count: 605, countType: "16:05 현장 집계", quorum: 1523,
-    detail: "개회 정족수 1,523명 중 605명 참석 (39.7%).",
-    src: "siguk-today.com", url: "https://siguk-today.com/"
+    count: 848, countType: "19:32 현장 집계", quorum: 1523,
+    detail: "개회 정족수 1,523명 중 848명 참석 (675명 남음). 추이: 13:40 186 → 14:30 338 → 16:33 619 → 17:32 570 → 18:33 638 → 19:32 848.",
+    src: "siguk-today.com", url: "https://siguk-today.com/",
+    tags: ["전남대", "전남대학교", "학생총회", "광주"], newsQuery: "전남대 학생총회"
   },
   {
     id: "u-pusan", cat: "univ", region: "부산·경남", stance: "oppose", status: "가결 98.81%", statusTone: "ok",
@@ -1310,29 +1487,32 @@ const ITEMS = [
     org: "부산대 총학생회 · 부산 공개 집회",
     count: 3529, countType: "투표 참가 (찬성 3,487표)", quorum: 3164,
     detail: "8년 만 학생총회 가결. 도심(서면·부산역·광안리) 행진 지속.",
-    src: "연합뉴스 · 부산경찰청", url: "https://www.joongang.co.kr/article/25489282"
+    src: "연합뉴스 · 부산경찰청", url: "https://www.joongang.co.kr/article/25489282",
+    tags: ["부산대", "부산대학교", "학생총회", "부산"], newsQuery: "부산대 학생총회"
   },
   {
-    id: "u-others", cat: "univ", region: "서울", stance: "oppose", status: "가결 85~99%", statusTone: "ok",
+    id: "u-others", cat: "univ", region: "서울", stance: "oppose", status: "가결 13개교", statusTone: "ok",
     img: "",
-    title: "고려대·중앙대·경희대·시립대·이화여대·서강대·외대·과기대·단국대 가결",
-    time: "12/18(금) ~ 12/23(수)",
-    place: "서울·경기 각 캠퍼스 (공동 시국선언 14개 언어 낭독)",
+    title: "가결 13개교 · 오늘 한국외대·서울시립대·서울과기대 추가 가결",
+    time: "12/18(금) ~ 12/23(수) · 소집·진행 확인 중: 한양대·성균관대·건국대·아주대·경기대·숭실대(19:00)·동국대(20:00)",
+    place: "서울·경기 각 캠퍼스 (12/28 전북대·경북대·영남대·인천대, 12/29 인하대 예정)",
     org: "전국 13개 가결 대학 총학생회",
     count: 16207, countType: "가결 9개교 투표 합계", quorum: 12947,
-    detail: "단국대 99.5% · 경희대 99.8% · 고려대 98.4% · 시립대 98.0% · 서강대 91.0% · 중앙대 89.9% · 이화여대 85.2%.",
-    src: "siguk-today.com", url: "https://siguk-today.com/"
+    detail: "오늘(12/23) 가결: 한국외대 98.04%(950/969) · 서울시립대 97.97%(1,935/1,975, 서면표결 포함) · 서울과기대 입장문 99.65%(562/564) · 그외 단국대 99.5% · 경희대 99.8% · 고려대 98.4% · 서강대 91.0% · 중앙대 89.9% · 이화여대 85.2% · 연세대 97.63% · 서울대 95.85% · 부산대 98.81%.",
+    src: "siguk-today.com", url: "https://siguk-today.com/",
+    tags: ["학생총회", "가결", "대학", "외대", "시립대", "과기대"], newsQuery: "대학생 총회 가결"
   },
   {
     id: "t-sinchon", cat: "traffic", region: "서울", stance: "neutral", status: "도로 통제", statusTone: "warn",
     img: "img/yonsei.jpg",
-    title: "신촌교차로 ~ 연세대 삼거리 연세로 전면 통제",
-    time: "12/23(수) 14:00 ~ 21:00",
-    place: "신촌 연세로 → 서강대교 → 여의도 국회대로",
+    title: "신촌교차로~연세대 삼거리(연세로) 차량 통제 · 20:00~21:30 2개 차로 행진",
+    time: "12/23(수) 14:00~21:00 차량 통제 · 20:00~21:30 행진(2개 차로)",
+    place: "신촌교차로~연세대 삼거리(연세로) → 서강대교 → 국회의사당역 2번 출구",
     org: "서울경찰청 · 서울 TOPIS",
-    count: 5000, countType: "연계 집회 신고", quorum: 5000,
-    detail: "퇴근길 서강대교·여의도·신촌 버스 우회. 지하철 이용 권장.",
-    src: "한국경제 · TOPIS", url: "http://mepv2.safekorea.go.kr/traffic/showList.do?type=TRAFFIC_INFO_EVENT"
+    count: 5000, countType: "연계 집회 주최 측 20:00 집계", quorum: 5000,
+    detail: "연세로 14:00~21:00 차량 통제, 경찰기동대 9개 부대 500여 명 배치. 신촌→서강대교→국회의사당역 2번 출구 20:00~21:30 2개 차로 행진(상위 차로 소통 유지). 지하철 이용 권장.",
+    src: "서울경찰청 · 뉴스1", url: "https://www.news1.kr/society/incident-accident/6395604",
+    tags: ["신촌", "연세로", "교통통제", "통제", "행진"], newsQuery: "신촌 연세로 교통통제"
   },
   {
     id: "t-downtown", cat: "traffic", region: "서울", stance: "neutral", status: "순차 통제", statusTone: "blue",
@@ -1343,7 +1523,8 @@ const ITEMS = [
     org: "행정안전부 · 도로교통공단",
     count: 2800, countType: "연계 행진 합산", quorum: 3000,
     detail: "도심권 버스 지연 예상. 출발 전 TOPIS 실시간 확인 권장.",
-    src: "행정안전부 교통정보", url: "http://mepv2.safekorea.go.kr/traffic/showList.do?type=TRAFFIC_INFO_EVENT"
+    src: "행정안전부 교통정보", url: "http://mepv2.safekorea.go.kr/traffic/showList.do?type=TRAFFIC_INFO_EVENT",
+    tags: ["세종대로", "남대문로", "을지로", "통제"], newsQuery: "서울 도심 도로통제"
   },
   {
     id: "r-civic", cat: "rally", region: "서울", stance: "civic", status: "정기·인권", statusTone: "purple",
@@ -1354,7 +1535,68 @@ const ITEMS = [
     org: "전장연 · 정의기억연대 · 4.16연대",
     count: 250, countType: "공개 보도·정기 추정", quorum: 300,
     detail: "인권·이동권·추모 목적 정기 행사.",
-    src: "혁명가들 · 엠파인드", url: "https://hyeokmyeonggadeul.com/rallies"
+    src: "혁명가들 · 엠파인드", url: "https://hyeokmyeonggadeul.com/rallies",
+    tags: ["장애", "인권", "수요시위", "여의도"], newsQuery: "전장연 장애시민페스티벌 수요시위"
+  },
+  {
+    id: "n-ytn", cat: "news", region: "서울", stance: "oppose", status: "속보 20:15", statusTone: "blue",
+    img: "img/assembly.jpg",
+    title: "[속보] 총학생회 공동행동 \"오후 8시 기준 총궐기에 5천 명 참석\"",
+    time: "2026-12-23 20:15 · YTN",
+    place: "신촌 → 여의도 국회 (행진 진행 중)",
+    org: "YTN",
+    count: 5000, countType: "주최 측 20:00 집계 (학생+시민 포함)", quorum: 5000,
+    detail: "학생에 시민도 포함…조금 전 여의도로 행진 시작. 21:30~23:00 의사당대로 본집회 예정.",
+    src: "YTN 원문", url: "https://www.ytn.co.kr/_ln/0103_202612232015205745",
+    tags: ["신촌", "국회", "대학생", "총궐기", "행진", "탄핵"], newsQuery: "신촌 국회 대학생 총궐기"
+  },
+  {
+    id: "n-yonhap-2007", cat: "news", region: "서울", stance: "oppose", status: "속보 20:07", statusTone: "blue",
+    img: "img/assembly.jpg",
+    title: "[속보] '조희대 탄핵규탄' 대학생 5천여 명 신촌→국회 행진 시작",
+    time: "2026-12-23 20:07 · 연합뉴스",
+    place: "서울 서대문구 연세로 → 국회",
+    org: "연합뉴스",
+    count: 5000, countType: "보도 기준 5천여 명", quorum: 5000,
+    detail: "오후 8시 기준 신촌에서 국회 방향 행진 출발. '민주헌정질서 수호를 위한 전국 대학 총학생회 공동행동' 주최.",
+    src: "연합뉴스 원문", url: "https://www.yna.co.kr/view/AKR20261223176300004?section=society%2Fall",
+    tags: ["신촌", "국회", "대학생", "총궐기", "행진", "탄핵", "조희대"], newsQuery: "신촌 국회 대학생 총궐기"
+  },
+  {
+    id: "n-yonhap-1956", cat: "news", region: "서울", stance: "oppose", status: "종합2보 19:56", statusTone: "blue",
+    img: "img/yonsei.jpg",
+    title: "'조희대 탄핵규탄' 대학생 등 4,600명 집결…고교생·노인까지(종합2보)",
+    time: "2026-12-23 19:56 · 연합뉴스",
+    place: "신촌 연세로 스타광장 일대",
+    org: "연합뉴스",
+    count: 4600, countType: "주최 측 19:30 집계", quorum: 5000,
+    detail: "19:30 기준 4,600명(17:30 2,500명의 두 배). 서울시 실시간 도시데이터(19:00) 신촌 연세로 스타광장 일대 6,500~7,000명, 평소 대비 +66.1%. 전국 24개 대학 참여. 20:00 서강로→서강대교→여의도 행진, 21:30 의사당대로 본집회, 23:00 종료 예정.",
+    src: "연합뉴스 원문", url: "https://www.yna.co.kr/view/AKR20261223152952004",
+    tags: ["신촌", "국회", "대학생", "총궐기", "행진", "탄핵", "연세로"], newsQuery: "신촌 국회 대학생 총궐기"
+  },
+  {
+    id: "n-cha", cat: "news", region: "서울", stance: "oppose", status: "현장 18:25", statusTone: "blue",
+    img: "img/yonsei.jpg",
+    title: "신촌에 '과잠' 입고 집결한 대학생들…7시 기준 4,100명 [현장영상]",
+    time: "2026-12-23 18:25 · 채널A",
+    place: "서울 신촌",
+    org: "채널A",
+    count: 4100, countType: "주최 측 19:00 집계", quorum: 5000,
+    detail: "조희대 대법원장 탄핵 반대 대학생 총궐기 집회. 7시 기준 약 4,100명. 서강대교를 건너 국회 방향으로 행진 예정.",
+    src: "채널A 원문", url: "https://ichannela.com/news/detail/000000565921.do",
+    tags: ["신촌", "대학생", "총궐기", "탄핵", "과잠"], newsQuery: "신촌 대학생 총궐기"
+  },
+  {
+    id: "n-news1", cat: "news", region: "서울", stance: "neutral", status: "교통통제", statusTone: "blue",
+    img: "",
+    title: "경찰, 23일 '대학생 총궐기대회' 연세로 일대 오후 2~9시 통제",
+    time: "2026-12-22 17:39 · 뉴스1",
+    place: "신촌교차로~연세대 삼거리 (연세로)",
+    org: "뉴스1 · 서울경찰청",
+    count: 0, countType: "교통통제 안내", quorum: 0,
+    detail: "서울경찰청: 23일 오후 2~9시 연세로 통제, 23개교 참여 신촌→서강대교→국회 2개 차로 행진 예정.",
+    src: "뉴스1 원문", url: "https://www.news1.kr/society/incident-accident/6395604",
+    tags: ["신촌", "연세로", "교통통제", "통제", "행진"], newsQuery: "신촌 연세로 교통통제"
   },
   {
     id: "n-seoul", cat: "news", region: "서울", stance: "neutral", status: "포토·뉴스", statusTone: "blue",
@@ -1365,7 +1607,8 @@ const ITEMS = [
     org: "서울신문",
     count: 5000, countType: "보도 인원", quorum: 5000,
     detail: "맞불집회 및 교통 혼잡 최소화 안전 대책 가동.",
-    src: "서울신문 원문", url: "https://www.seoul.co.kr/news/society/accident/2026/12/22/20261222004001"
+    src: "서울신문 원문", url: "https://www.seoul.co.kr/news/society/accident/2026/12/22/20261222004001",
+    tags: ["신촌", "국회", "대학생", "행진", "탄핵"], newsQuery: "신촌 국회 대학생 행진"
   },
   {
     id: "n-hk", cat: "news", region: "전국", stance: "neutral", status: "주요 보도", statusTone: "blue",
@@ -1376,8 +1619,29 @@ const ITEMS = [
     org: "한국경제 · TV조선",
     count: 0, countType: "종합 해설 기사", quorum: 0,
     detail: "여야·찬반 양측 입장과 헌재 절차 일정 함께 보도.",
-    src: "한국경제 원문", url: "https://www.hankyung.com/article/2026122264337"
+    src: "한국경제 원문", url: "https://www.hankyung.com/article/2026122264337",
+    tags: ["학생총회", "대학", "가결", "서울대", "부산대"], newsQuery: "대학 학생총회 가결"
   }
+];
+
+/* ===== 실시간 속보 (2026-12-23 저녁 기준) ===== */
+const BREAKING = [
+  { time: "20:15", tag: "속보", src: "YTN", text: "총학생회 공동행동 \"오후 8시 기준 총궐기 5천 명 참석…여의도로 행진 시작\"", url: "https://www.ytn.co.kr/_ln/0103_202612232015205745" },
+  { time: "20:07", tag: "속보", src: "연합뉴스", text: "'조희대 탄핵규탄' 대학생 5천여 명 신촌→국회 행진 시작", url: "https://www.yna.co.kr/view/AKR20261223176300004?section=society%2Fall" },
+  { time: "19:56", tag: "종합2보", src: "연합뉴스", text: "신촌 연세로 스타광장 일대 서울시 데이터 기준 6,500~7,000명(평소 대비 +66.1%)", url: "https://www.yna.co.kr/view/AKR20261223152952004" },
+  { time: "19:32", tag: "집계", src: "전남대", text: "학생총회 848명 / 개회 정족수 1,523명(675명 남음)", url: "https://siguk-today.com/" },
+  { time: "18:25", tag: "현장", src: "채널A", text: "신촌 '과잠' 대학생 집결 7시 기준 4,100명", url: "https://ichannela.com/news/detail/000000565921.do" },
+  { time: "교통통제", tag: "서울경찰청", src: "서울경찰청", text: "연세로 14:00~21:00 통제 · 행진 20:00~21:30 2개 차로 사용(기동대 500여 명)", url: "https://www.news1.kr/society/incident-accident/6395604" }
+];
+
+/* ===== 화제의 관련 유튜브 (web_search로 확인한 실제 영상 ID만 사용) ===== */
+const VIDEOS = [
+  { id: "vmhvQD6ncY0", title: "대학생 오늘 탄핵 규탄 대규모 집회‥국회까지 행진 [LIVE] MBC 뉴스투데이", ch: "MBCNEWS", date: "2026-12-23", tags: ["대학생", "총궐기", "국회", "행진", "탄핵", "신촌"] },
+  { id: "HCops8X4dfY", title: "\"대학생들 자랑스럽다\" 신촌역 앞에 등장한 60대 피켓 시위 [현장영상]", ch: "채널A News", date: "2026-12-23", tags: ["신촌", "대학생", "현장", "집회"] },
+  { id: "kzJnj-kMwX0", title: "중대·부산대·연대도 曺탄핵소추 규탄…전국 대학 공동행동", ch: "연합뉴스", date: "2026-12-22", tags: ["학생총회", "대학", "연세대", "부산대", "중앙대", "탄핵"] },
+  { id: "U-oMbpi64ow", title: "광장에 모인 대학생들 / 머그 딥 인사이트 / 비디오머그", ch: "비디오머그 - VIDEOMUG", date: "2026-12-22", tags: ["학생총회", "대학생", "광장", "탄핵"] },
+  { id: "4HqkgDGmlJU", title: "[12/23 수 LIVE] ‘D-0’ 대학생들 국회로 행진 [이동재의 뉴스캐비닛]", ch: "매일신문", date: "2026-12-23", tags: ["대학생", "국회", "행진", "교통통제", "연세로"] },
+  { id: "2FYJKdsbtTg", title: "🔴LIVE🔴 오늘 대학생 총궐기 국회로 행진 [정치를 부탁해]", ch: "동아일보", date: "2026-12-23", tags: ["대학생", "총궐기", "국회", "행진"] }
 ];
 
 let selectedPinId = "sinchon";
@@ -1392,14 +1656,177 @@ function pinColor(type) {
   return "#5b3bb8";
 }
 
+/* ===== Utils ===== */
+function escapeHtml(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function pad2(n) { return String(n).padStart(2, "0"); }
+function fmtDateTime(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "";
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+/* ===== 🔴 실시간 속보 스트립 ===== */
+function renderBreaking() {
+  const el = document.getElementById("breakingStrip");
+  if (!el) return;
+  el.innerHTML = `
+    <div class="breaking-head"><span class="blink"></span>🔴 실시간 속보 <small>2026-12-23 저녁 기준 · 탭하면 원문으로 이동</small></div>
+    <ul>${BREAKING.map(b => `<li><a href="${b.url}" target="_blank" rel="noopener"><span class="bt">[${b.time} ${b.tag}]</span><span class="bsrc">${b.src}</span><span>${escapeHtml(b.text)}</span></a></li>`).join("")}</ul>`;
+}
+
+/* ===== 카드 상세: 관련 뉴스 + 화제의 유튜브 ===== */
+const NEWS_STOP = ["집회", "행진", "통제", "오늘", "관련", "전국", "학생", "대학", "도로", "예정", "진행", "서울", "지역", "일대", "광장", "캠퍼스", "학생총회", "가결", "보도", "현장"];
+function eventKeywords(it) {
+  const set = new Set();
+  (it.tags || []).forEach(t => set.add(t));
+  const raw = `${it.title || ""} ${it.place || ""} ${it.org || ""}`.replace(/[()·,./\-~→↔\[\]'"“”‘’]/g, " ");
+  raw.split(/\s+/).forEach(w => {
+    const t = w.trim();
+    if (t.length >= 2 && !NEWS_STOP.includes(t)) set.add(t);
+    if (t.endsWith("대학교")) set.add(t.replace("대학교", "대"));
+  });
+  (it.region || "").split("·").forEach(r => { if (r && r !== "전국" && r !== "서울") set.add(r); });
+  return [...set];
+}
+function matchNews(it) {
+  const kws = eventKeywords(it);
+  return ITEMS.filter(x => x.cat === "news" && x.id !== it.id)
+    .map(n => {
+      const hay = `${n.title} ${n.detail} ${n.place} ${n.org}`;
+      let score = 0;
+      kws.forEach(k => { if (k.length >= 2 && hay.includes(k)) score++; });
+      return { n, score };
+    })
+    .filter(x => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map(x => x.n);
+}
+function fallbackNews(it) {
+  const news = ITEMS.filter(x => x.cat === "news" && x.id !== it.id);
+  let f = [];
+  if (it.cat === "univ") f = news.filter(n => /학생총회|대학|캠퍼스|가결/.test(n.title + n.detail));
+  else if (it.cat === "traffic") f = news.filter(n => /통제|교통|연세로|차로|경찰/.test(n.title + n.detail));
+  if (!f.length) f = news;
+  return f.slice(0, 3);
+}
+function matchVideos(it) {
+  const kws = eventKeywords(it);
+  return VIDEOS.map(v => {
+    const hay = `${v.title} ${v.ch}`;
+    let score = 0;
+    kws.forEach(k => { if (k.length >= 2 && hay.includes(k)) score++; });
+    (v.tags || []).forEach(t => { if (kws.includes(t)) score++; });
+    return { v, score };
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).map(x => x.v);
+}
+function newsSearchUrl(it) {
+  const q = it.newsQuery || it.title;
+  return `https://news.google.com/search?q=${encodeURIComponent(q)}&hl=ko&gl=KR&ceid=KR:ko`;
+}
+function ytSearchUrl(it) {
+  const q = it.newsQuery || it.title;
+  return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=CAMSAhAB`;
+}
+function newsRowHtml(n) {
+  const tm = (n.time || "").split("·").pop().trim();
+  const src = (n.org || n.src || "").split("·")[0].trim();
+  return `<a href="${n.url}" target="_blank" rel="noopener"><span class="src">${escapeHtml(src)}</span><span>${escapeHtml(n.title)}</span><span class="tm">${escapeHtml(tm)}</span></a>`;
+}
+function videoCardHtml(v) {
+  return `<a class="nv-video" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
+    <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${escapeHtml(v.title)}" loading="lazy" onerror="this.style.display='none'" />
+    <div class="vt">${escapeHtml(v.title)}</div>
+    <div class="vc">${escapeHtml(v.ch)} · ${escapeHtml(v.date)}</div>
+  </a>`;
+}
+function renderNVPanel(it) {
+  const matched = matchNews(it);
+  const direct = matched.length > 0;
+  const news = direct ? matched.slice(0, 4) : fallbackNews(it);
+  const newsLabel = direct ? "📰 관련 최신 뉴스" : "📰 관련 분야 최신 헤드라인";
+  let vids = matchVideos(it).slice(0, 2);
+  let vidLabel = "▶ 화제의 관련 유튜브";
+  if (!vids.length) { vids = VIDEOS.slice(0, 2); vidLabel = "▶ 지금 화제의 관련 유튜브"; }
+  return `
+    <div class="nv-title">${newsLabel}</div>
+    <div class="nv-news">${news.map(newsRowHtml).join("") || '<div class="nv-empty">표시할 헤드라인이 없습니다. 아래 실시간 검색으로 확인해 보세요.</div>'}</div>
+    <a class="nv-more news" href="${newsSearchUrl(it)}" target="_blank" rel="noopener">실시간 뉴스 더 보기 ↗</a>
+    <div class="nv-title">${vidLabel}</div>
+    <div class="nv-videos">${vids.map(videoCardHtml).join("") || '<div class="nv-empty">관련 영상이 없습니다. 아래 유튜브 검색을 이용해 보세요.</div>'}</div>
+    <a class="nv-more yt" href="${ytSearchUrl(it)}" target="_blank" rel="noopener">유튜브에서 더 보기 (조회수순) ↗</a>`;
+}
+
+/* ===== 카카오맵 / 네이버 지도 ===== */
+let kakaoMapObj = null, kakaoMarker = null, kakaoInfo = null, kakaoSdkReady = false;
+function kakaoMapLink(pin) { return `https://map.kakao.com/link/map/${encodeURIComponent(pin.label)},${pin.lat},${pin.lng}`; }
+function kakaoRouteLink(pin) { return `https://map.kakao.com/link/to/${encodeURIComponent(pin.label)},${pin.lat},${pin.lng}`; }
+function naverSearchLink(pin) { return `https://map.naver.com/p/search/${encodeURIComponent(pin.label)}`; }
+function naverDirectionsLink(pin) { return `https://map.naver.com/p/directions/-/${pin.lng},${pin.lat},${encodeURIComponent(pin.label)},,/-/transit`; }
+
+function loadKakaoMapSdk() {
+  if (!KAKAO_JS_KEY || kakaoSdkReady || window.__kakaoLoading) return;
+  window.__kakaoLoading = true;
+  const s = document.createElement("script");
+  s.src = "https://dapi.kakao.com/v2/maps/sdk.js?appkey=" + encodeURIComponent(KAKAO_JS_KEY) + "&autoload=false";
+  s.onload = () => {
+    if (window.kakao && window.kakao.maps) {
+      window.kakao.maps.load(() => { kakaoSdkReady = true; renderKakaoMap(MAP_PINS.find(p => p.id === selectedPinId) || MAP_PINS[0]); });
+    }
+  };
+  s.onerror = () => { window.__kakaoLoading = false; };
+  document.head.appendChild(s);
+}
+
+function renderKakaoMap(pin) {
+  if (!kakaoSdkReady || !window.kakao || !window.kakao.maps) return;
+  const box = document.getElementById("kakaoMap");
+  const fb = document.getElementById("mapFallback");
+  box.style.display = "block";
+  if (fb) fb.style.display = "none";
+  const pos = new kakao.maps.LatLng(pin.lat, pin.lng);
+  if (!kakaoMapObj) {
+    kakaoMapObj = new kakao.maps.Map(box, { center: pos, level: 4 });
+    kakaoMarker = new kakao.maps.Marker({ position: pos, map: kakaoMapObj });
+    kakaoInfo = new kakao.maps.InfoWindow({ content: `<div style="padding:6px 9px;font-size:12px;font-weight:800;">${escapeHtml(pin.label)}</div>`, position: pos });
+    kakaoInfo.open(kakaoMapObj, kakaoMarker);
+  } else {
+    kakaoMapObj.setCenter(pos);
+    kakaoMarker.setPosition(pos);
+    kakaoInfo.setPosition(pos);
+    kakaoInfo.setContent(`<div style="padding:6px 9px;font-size:12px;font-weight:800;">${escapeHtml(pin.label)}</div>`);
+    kakaoInfo.open(kakaoMapObj, kakaoMarker);
+  }
+}
+
+function renderMapBox(pin) {
+  const fb = document.getElementById("mapFallback");
+  if (fb) {
+    fb.innerHTML = kakaoSdkReady ? "" : `
+      <div class="kf-name">📍 ${escapeHtml(pin.label)}</div>
+      <div class="kf-coord">${pin.lat.toFixed(5)}, ${pin.lng.toFixed(5)}</div>
+      <div class="kf-guide">카카오맵·네이버 지도 바로가기로 위치를 바로 열 수 있어요.<br/>(카카오 JavaScript 키를 연결하면 이 칸이 인터랙티브 카카오맵으로 자동 전환됩니다)</div>`;
+    fb.style.display = kakaoSdkReady ? "none" : "flex";
+  }
+  const row = document.getElementById("mapLinksRow");
+  if (row) {
+    row.innerHTML = `
+      <a class="map-action-btn kakao" href="${kakaoMapLink(pin)}" target="_blank" rel="noopener">🗺️ 카카오맵 앱으로 보기 ↗</a>
+      <a class="map-action-btn kakaonav" href="${kakaoRouteLink(pin)}" target="_blank" rel="noopener">🧭 카카오맵 길찾기 ↗</a>
+      <a class="map-action-btn naver" href="${naverDirectionsLink(pin)}" target="_blank" rel="noopener">🟢 네이버 지도 길찾기 ↗</a>
+      <a class="map-action-btn" href="${naverSearchLink(pin)}" target="_blank" rel="noopener">네이버 지도에서 검색 ↗</a>`;
+  }
+  if (kakaoSdkReady) renderKakaoMap(pin);
+}
+
 function selectPin(id) {
   const pin = MAP_PINS.find(p => p.id === id) || MAP_PINS[0];
   selectedPinId = pin.id;
-  document.getElementById("gmapFrame").src = `https://maps.google.com/maps?q=${pin.lat.toFixed(6)},${pin.lng.toFixed(6)}&z=15&output=embed`;
-  document.getElementById("mapOpenLink").href = `https://maps.google.com/?q=${pin.lat.toFixed(6)},${pin.lng.toFixed(6)}`;
   document.getElementById("mapSelected").innerHTML = `
     <h3>${pin.label} <span style="font-size:12px;font-weight:800;color:var(--accent);">(${pin.region}${pin.count > 0 ? " · " + pin.count.toLocaleString() + "명" : ""})</span></h3>
     <p>${pin.desc}</p>`;
+  renderMapBox(pin);
   renderMapPins();
   renderPinChips();
 }
@@ -1539,6 +1966,8 @@ function renderList() {
             ${it.quorum > 0 ? `<div class="prog-track"><div class="prog-fill ${it.statusTone === "ok" ? "ok" : (it.statusTone === "warn" ? "warn" : "")}" style="width:${pct}%"></div></div>` : ""}
           </div>` : ""}
           <div style="font-size:13px;font-weight:600;color:var(--text);">${it.detail}</div>
+          <button type="button" class="detail-toggle" data-detail="${it.id}" aria-expanded="false">📰 관련 뉴스·유튜브 보기 ▾</button>
+          <div class="nv-panel" id="nv-${it.id}" style="display:none;"></div>
           ${(it.cat === "rally" || it.cat === "univ" || it.cat === "traffic") ? `
           <div class="card-links">
             <button type="button" class="card-link-btn" data-act="report" data-eid="${it.id}">📣 시민제보</button>
@@ -1561,6 +1990,22 @@ function renderList() {
       if (localStorage.getItem("pb_watch_" + id) === "1") localStorage.removeItem("pb_watch_" + id);
       else localStorage.setItem("pb_watch_" + id, "1");
       renderList();
+    });
+  });
+  list.querySelectorAll(".detail-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.detail;
+      const ev = ITEMS.find(x => x.id === id);
+      const panel = document.getElementById("nv-" + id);
+      if (!ev || !panel) return;
+      const open = panel.style.display === "none";
+      if (open && !panel.dataset.filled) {
+        panel.innerHTML = renderNVPanel(ev);
+        panel.dataset.filled = "1";
+      }
+      panel.style.display = open ? "grid" : "none";
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "📰 관련 뉴스·유튜브 접기 ▴" : "📰 관련 뉴스·유튜브 보기 ▾";
     });
   });
 }
@@ -1639,6 +2084,203 @@ function jumpToEvent(eventId) {
   }
 }
 
+/* ===== Supabase Auth (Google / Kakao) + 실시간 커뮤니티 게시판 ===== */
+let sb = null;
+try { if (window.supabase && window.supabase.createClient) sb = window.supabase.createClient(SB_URL, SB_PUBLISHABLE_KEY); } catch (e) { sb = null; }
+let sbUser = null;
+let communityPosts = [];
+let myLikes = new Set();
+let likesCount = {};
+
+function providerLabel(p) { if (p === "kakao") return "카카오"; if (p === "google") return "구글"; return p || "소셜"; }
+function currentUserProvider() { return sbUser ? ((sbUser.app_metadata && sbUser.app_metadata.provider) || "") : ""; }
+function displayNameOf(u) { const m = (u && u.user_metadata) || {}; return m.nickname || m.name || m.full_name || (u && u.email ? u.email.split("@")[0] : "시민"); }
+
+function renderAuthBar() {
+  const bar = document.getElementById("authBar");
+  if (!bar) return;
+  if (!sb) { bar.innerHTML = `<span class="auth-note">로그인 서버 연결 준비 중…</span>`; updateFormGates(); return; }
+  if (sbUser) {
+    bar.innerHTML = `<span class="auth-user">👤 ${escapeHtml(displayNameOf(sbUser))} <span class="prov">${providerLabel(currentUserProvider())} 로그인</span></span>
+      <button type="button" class="auth-btn" id="logoutBtn">로그아웃</button>`;
+    document.getElementById("logoutBtn").addEventListener("click", () => sb.auth.signOut());
+  } else {
+    bar.innerHTML = `<span class="auth-note">구글·카카오 로그인 후 시민제보·국민신문고·도움이필요해요 글쓰기와 공감이 가능해요</span>
+      <button type="button" class="auth-btn google" id="loginGoogleBtn"><b>G</b> 구글로 로그인</button>
+      <button type="button" class="auth-btn kakao" id="loginKakaoBtn">💬 카카오로 로그인</button>`;
+    document.getElementById("loginGoogleBtn").addEventListener("click", () => signInWith("google"));
+    document.getElementById("loginKakaoBtn").addEventListener("click", () => signInWith("kakao"));
+  }
+  updateFormGates();
+}
+
+function loginButtonsHtml(prefix) {
+  return `<span>🔐 구글·카카오 로그인 후 작성할 수 있어요</span>
+    <button type="button" class="auth-btn google" id="${prefix}Google"><b>G</b> 구글로 로그인</button>
+    <button type="button" class="auth-btn kakao" id="${prefix}Kakao">💬 카카오로 로그인</button>`;
+}
+function bindLoginButtons(scope) {
+  scope.querySelectorAll("[id$=Google], [id$=Kakao]").forEach(b => {
+    if (b.tagName !== "BUTTON") return;
+    if (b.id.toLowerCase().endsWith("google")) b.addEventListener("click", () => signInWith("google"));
+    else if (b.id.toLowerCase().endsWith("kakao")) b.addEventListener("click", () => signInWith("kakao"));
+  });
+}
+function updateFormGates() {
+  ["repGate", "petGate", "helpGate"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (sbUser) {
+      el.innerHTML = `<span>✅ <b>${escapeHtml(displayNameOf(sbUser))}</b> 님으로 로그인됨 (${providerLabel(currentUserProvider())}) — 작성한 글은 실시간 게시판에 올라갑니다</span>`;
+    } else {
+      el.innerHTML = loginButtonsHtml(id);
+      bindLoginButtons(el);
+    }
+  });
+}
+
+function signInWith(provider) {
+  if (!sb) return;
+  const redirectTo = location.origin + location.pathname;
+  const opts = { redirectTo };
+  if (provider === "google") opts.queryParams = { prompt: "select_account" };
+  sb.auth.signInWithOAuth({ provider, options: opts });
+}
+
+async function initAuth() {
+  if (!sb) return;
+  try {
+    const { data } = await sb.auth.getSession();
+    sbUser = (data && data.session && data.session.user) || null;
+  } catch (e) { sbUser = null; }
+  renderAuthBar();
+  sb.auth.onAuthStateChange((_evt, session) => {
+    sbUser = (session && session.user) || null;
+    renderAuthBar();
+    loadCommunityPosts();
+  });
+  await loadCommunityPosts();
+  subscribeCommunity();
+  // OAuth 로그인 후 돌아왔을 때 해시에 access_token이 남아 있으면 URL 정리
+  if (location.hash && /access_token=/.test(location.hash)) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+}
+
+function refreshCommunityViews() {
+  if (curCat === "report") renderReports();
+  else if (curCat === "epeople") renderPets();
+  else if (curCat === "help") renderHelp();
+}
+
+async function loadCommunityPosts() {
+  if (!sb) return;
+  try {
+    const { data, error } = await sb.from("community_posts").select("*").order("created_at", { ascending: false }).limit(300);
+    if (!error && Array.isArray(data)) communityPosts = data;
+    const { data: likes } = await sb.from("post_likes").select("post_id,user_id");
+    likesCount = {}; myLikes = new Set();
+    (likes || []).forEach(l => {
+      likesCount[l.post_id] = (likesCount[l.post_id] || 0) + 1;
+      if (sbUser && l.user_id === sbUser.id) myLikes.add(l.post_id);
+    });
+  } catch (e) {}
+  refreshCommunityViews();
+}
+
+function subscribeCommunity() {
+  if (!sb) return;
+  try {
+    sb.channel("community-live")
+      .on("postgres_changes", { event: "*", schema: "public", table: "community_posts" }, () => loadCommunityPosts())
+      .on("postgres_changes", { event: "*", schema: "public", table: "post_likes" }, () => loadCommunityPosts())
+      .subscribe();
+  } catch (e) {}
+  setInterval(() => { if (document.visibilityState === "visible") loadCommunityPosts(); }, 45000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") loadCommunityPosts(); });
+}
+
+function sbPostCardHtml(p) {
+  const liked = myLikes.has(p.id);
+  const cnt = likesCount[p.id] || 0;
+  const mine = sbUser && p.user_id === sbUser.id;
+  const prov = p.provider || "";
+  return `
+    <article class="report-card sb-card" data-sb-id="${p.id}">
+      <div class="report-card-head">
+        <div class="badges">
+          ${p.region ? `<span class="badge region">${escapeHtml(p.region)}</span>` : ""}
+          ${p.category ? `<span class="badge purple">${escapeHtml(p.category)}</span>` : ""}
+          <span class="sb-prov ${escapeHtml(prov)}">${providerLabel(prov)} 로그인</span>
+        </div>
+        <span>${fmtDateTime(p.created_at)}</span>
+      </div>
+      ${eventChipHtml(p.event_id)}
+      <h3 style="margin:0;font-size:15px;font-weight:900;color:var(--text);">${escapeHtml(p.title)}</h3>
+      <div style="font-size:13.5px;font-weight:600;color:var(--text);white-space:pre-wrap;">${escapeHtml(p.body)}</div>
+      <div class="card-foot" style="padding-top:2px;">
+        <div class="sb-meta">
+          <span style="font-size:12px;font-weight:700;color:var(--muted);">작성: ${escapeHtml(p.author_name || "시민")}</span>
+          ${mine ? `<button type="button" class="sb-del-btn" data-sb-del="${p.id}">내 글 삭제</button>` : ""}
+        </div>
+        <button type="button" class="report-like-btn" data-sb-like="${p.id}">${liked ? "❤️ 공감됨" : "🤍 공감"} ${cnt}</button>
+      </div>
+    </article>`;
+}
+
+function bindSbPostActions(container) {
+  container.querySelectorAll("[data-sb-like]").forEach(btn => btn.addEventListener("click", () => toggleLike(btn.dataset.sbLike)));
+  container.querySelectorAll("[data-sb-del]").forEach(btn => btn.addEventListener("click", () => deleteMyPost(btn.dataset.sbDel)));
+}
+
+async function toggleLike(postId) {
+  if (!sb || !sbUser) { flashLoginNeeded(); return; }
+  if (myLikes.has(postId)) {
+    await sb.from("post_likes").delete().eq("post_id", postId).eq("user_id", sbUser.id);
+  } else {
+    const { error } = await sb.from("post_likes").insert({ post_id: postId, user_id: sbUser.id });
+    if (error) console.warn("like error", error.message);
+  }
+  await loadCommunityPosts();
+}
+
+async function deleteMyPost(postId) {
+  if (!sb || !sbUser) return;
+  if (!window.confirm("이 글을 삭제할까요?")) return;
+  const { error } = await sb.from("community_posts").delete().eq("id", postId).eq("user_id", sbUser.id);
+  if (error) console.warn("delete error", error.message);
+  await loadCommunityPosts();
+}
+
+let loginFlashTimer = null;
+function flashLoginNeeded() {
+  const bar = document.getElementById("authBar");
+  if (!bar) return;
+  const old = bar.querySelector(".auth-flash");
+  if (old) old.remove();
+  const s = document.createElement("span");
+  s.className = "auth-note auth-flash";
+  s.style.color = "#dc2626";
+  s.textContent = "구글·카카오 로그인 후 이용할 수 있어요";
+  bar.appendChild(s);
+  bar.scrollIntoView({ behavior: "smooth", block: "center" });
+  clearTimeout(loginFlashTimer);
+  loginFlashTimer = setTimeout(() => s.remove(), 3500);
+}
+
+async function submitCommunityPost(payload) {
+  if (!sb || !sbUser) { flashLoginNeeded(); return { ok: false, needLogin: true }; }
+  const row = Object.assign({
+    user_id: sbUser.id,
+    author_name: displayNameOf(sbUser).slice(0, 40),
+    provider: currentUserProvider() || null
+  }, payload);
+  const { data, error } = await sb.from("community_posts").insert(row).select();
+  if (error) { console.warn("insert error", error); return { ok: false, error: error.message }; }
+  await loadCommunityPosts();
+  return { ok: true, data };
+}
+
 function getSavedReports() {
   const out = [];
   for (let i = 0; i < localStorage.length; i++) {
@@ -1656,9 +2298,10 @@ function getSavedReports() {
 
 function renderReports() {
   const userReps = getSavedReports();
+  const sbPosts = communityPosts.filter(p => p.board === "report");
   const all = [...userReps, ...SEED_REPORTS];
-  document.getElementById("reportSummary").textContent = `시민제보 총 ${all.length}건 (직접 등록 ${userReps.length}건 · 공식 안내 ${SEED_REPORTS.length}건)`;
-  document.getElementById("reportList").innerHTML = all.map(r => {
+  document.getElementById("reportSummary").textContent = `시민제보 총 ${sbPosts.length + all.length}건 (실시간 게시판 ${sbPosts.length}건 · 기기 저장 ${userReps.length}건 · 공식 안내 ${SEED_REPORTS.length}건)`;
+  document.getElementById("reportList").innerHTML = sbPosts.map(sbPostCardHtml).join("") + all.map(r => {
     const likeKey = "pb_like_" + r.id;
     const extra = parseInt(localStorage.getItem(likeKey) || "0", 10) || 0;
     const totalLikes = (r.likes || 0) + extra;
@@ -1681,7 +2324,8 @@ function renderReports() {
       </article>`;
   }).join("");
   bindEventChipClicks(document.getElementById("reportList"));
-  document.querySelectorAll(".report-like-btn").forEach(btn => {
+  bindSbPostActions(document.getElementById("reportList"));
+  document.querySelectorAll(".report-like-btn:not([data-sb-like])").forEach(btn => {
     btn.addEventListener("click", () => {
       const id = btn.dataset.like;
       const k = "pb_like_" + id;
@@ -1709,13 +2353,14 @@ function getSavedPets() {
 
 function renderPets() {
   const pets = getSavedPets();
-  document.getElementById("petSummary").textContent = `등록된 시민 건의·청원 초안 ${pets.length}건`;
+  const sbPosts = communityPosts.filter(p => p.board === "petition");
+  document.getElementById("petSummary").textContent = `등록된 시민 건의·청원 초안 ${pets.length + sbPosts.length}건 (실시간 게시판 ${sbPosts.length}건)`;
   const box = document.getElementById("petList");
-  if (!pets.length) {
+  if (!pets.length && !sbPosts.length) {
     box.innerHTML = `<div class="empty">아직 작성된 건의·청원 초안이 없습니다.<br/>첫 제안을 남겨 보세요!</div>`;
     return;
   }
-  box.innerHTML = pets.map(p => {
+  box.innerHTML = sbPosts.map(sbPostCardHtml).join("") + pets.map(p => {
     const lk = "pb_petlike_" + p.id;
     const likes = parseInt(localStorage.getItem(lk) || "0", 10) || 0;
     return `
@@ -1734,6 +2379,7 @@ function renderPets() {
       </article>`;
   }).join("");
   bindEventChipClicks(box);
+  bindSbPostActions(box);
   box.querySelectorAll(".pet-like-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const k = "pb_petlike_" + btn.dataset.petlike;
@@ -1743,28 +2389,36 @@ function renderPets() {
   });
 }
 
-document.getElementById("petSubmitBtn").addEventListener("click", () => {
+document.getElementById("petSubmitBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("petSubmitBtn");
+  if (!sbUser) { flashLoginNeeded(); return; }
   const cat = document.getElementById("petCat").value;
-  const nick = (document.getElementById("petNick").value || "익명 시민").trim().slice(0, 20);
+  const nick = (document.getElementById("petNick").value || "").trim().slice(0, 20);
   const title = (document.getElementById("petTitle").value || "").trim().slice(0, 60);
   const body = (document.getElementById("petBody").value || "").trim().slice(0, 500);
   if (!title || !body) {
-    document.getElementById("petSubmitBtn").textContent = "제목과 내용을 입력해 주세요";
-    setTimeout(() => { document.getElementById("petSubmitBtn").textContent = "초안 등록·공유하기"; }, 1800);
+    btn.textContent = "제목과 내용을 입력해 주세요";
+    setTimeout(() => { btn.textContent = "초안 등록·공유하기"; }, 1800);
     return;
   }
-  const now = new Date();
-  const ts = now.getTime();
-  const pad = n => String(n).padStart(2, "0");
-  const timeStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
   const eventId = document.getElementById("petEvent").value || "";
-  const id = "p" + ts;
-  localStorage.setItem("pb_pet_" + id, JSON.stringify({ id, ts, eventId, cat, nick, title, body, time: timeStr }));
+  const ev = findEventById(eventId);
+  btn.disabled = true; btn.textContent = "등록 중…";
+  const res = await submitCommunityPost({
+    author_name: (nick || displayNameOf(sbUser)).slice(0, 40),
+    board: "petition", event_id: eventId || null, category: cat, title, body,
+    region: ev ? ev.region : null
+  });
+  btn.disabled = false;
+  if (!res.ok) {
+    btn.textContent = res.needLogin ? "로그인 후 작성할 수 있어요" : "등록 실패 — 잠시 후 다시 시도";
+    setTimeout(() => { btn.textContent = "초안 등록·공유하기"; }, 2200);
+    return;
+  }
   document.getElementById("petTitle").value = "";
   document.getElementById("petBody").value = "";
-  document.getElementById("petSubmitBtn").textContent = "등록 완료!";
-  setTimeout(() => { document.getElementById("petSubmitBtn").textContent = "초안 등록·공유하기"; }, 1800);
-  renderPets();
+  btn.textContent = "등록 완료!";
+  setTimeout(() => { btn.textContent = "초안 등록·공유하기"; }, 1800);
 });
 
 const SEED_HELP = [
@@ -1789,9 +2443,10 @@ function getSavedHelp() {
 
 function renderHelp() {
   const userItems = getSavedHelp();
+  const sbPosts = communityPosts.filter(p => p.board === "help");
   const all = [...userItems, ...SEED_HELP];
-  document.getElementById("helpSummary").textContent = `도움·봉사·후원 글 총 ${all.length}건 (등록 ${userItems.length}건 · 안내 ${SEED_HELP.length}건)`;
-  document.getElementById("helpList").innerHTML = all.map(h => {
+  document.getElementById("helpSummary").textContent = `도움·봉사·후원 글 총 ${sbPosts.length + all.length}건 (실시간 게시판 ${sbPosts.length}건 · 기기 저장 ${userItems.length}건 · 안내 ${SEED_HELP.length}건)`;
+  document.getElementById("helpList").innerHTML = sbPosts.map(sbPostCardHtml).join("") + all.map(h => {
     const jk = "pb_helpjoin_" + h.id;
     const extra = parseInt(localStorage.getItem(jk) || "0", 10) || 0;
     const total = (h.joins || 0) + extra;
@@ -1816,6 +2471,7 @@ function renderHelp() {
       </article>`;
   }).join("");
   bindEventChipClicks(document.getElementById("helpList"));
+  bindSbPostActions(document.getElementById("helpList"));
   document.querySelectorAll(".help-join-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const k = "pb_helpjoin_" + btn.dataset.helpjoin;
@@ -1825,31 +2481,40 @@ function renderHelp() {
   });
 }
 
-document.getElementById("helpSubmitBtn").addEventListener("click", () => {
+document.getElementById("helpSubmitBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("helpSubmitBtn");
+  if (!sbUser) { flashLoginNeeded(); return; }
   const kind = document.getElementById("helpKind").value;
   const region = document.getElementById("helpRegion").value;
-  const nick = (document.getElementById("helpNick").value || "익명 시민").trim().slice(0, 25);
+  const nick = (document.getElementById("helpNick").value || "").trim().slice(0, 25);
   const need = (document.getElementById("helpNeed").value || "").trim().slice(0, 40);
   const place = (document.getElementById("helpPlace").value || "").trim().slice(0, 50);
   const body = (document.getElementById("helpBody").value || "").trim().slice(0, 400);
   if (!place || !need || !body) {
-    document.getElementById("helpSubmitBtn").textContent = "장소·필요 항목·내용을 입력해 주세요";
-    setTimeout(() => { document.getElementById("helpSubmitBtn").textContent = "요청·나눔 등록하기"; }, 1800);
+    btn.textContent = "장소·필요 항목·내용을 입력해 주세요";
+    setTimeout(() => { btn.textContent = "요청·나눔 등록하기"; }, 1800);
     return;
   }
-  const now = new Date();
-  const ts = now.getTime();
-  const pad = n => String(n).padStart(2, "0");
-  const timeStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
   const eventId = document.getElementById("helpEvent").value || "";
-  const id = "h" + ts;
-  localStorage.setItem("pb_help_" + id, JSON.stringify({ id, ts, eventId, kind, region, nick, need, place, body, time: timeStr, joins: 0 }));
+  btn.disabled = true; btn.textContent = "등록 중…";
+  const res = await submitCommunityPost({
+    author_name: (nick || displayNameOf(sbUser)).slice(0, 40),
+    board: "help", event_id: eventId || null, category: kind,
+    title: `[${kind}] ${need} · ${place}`.slice(0, 120),
+    body: `거점: ${place}\n${body}`,
+    region
+  });
+  btn.disabled = false;
+  if (!res.ok) {
+    btn.textContent = res.needLogin ? "로그인 후 작성할 수 있어요" : "등록 실패 — 잠시 후 다시 시도";
+    setTimeout(() => { btn.textContent = "요청·나눔 등록하기"; }, 2200);
+    return;
+  }
   document.getElementById("helpNeed").value = "";
   document.getElementById("helpPlace").value = "";
   document.getElementById("helpBody").value = "";
-  document.getElementById("helpSubmitBtn").textContent = "등록 완료!";
-  setTimeout(() => { document.getElementById("helpSubmitBtn").textContent = "요청·나눔 등록하기"; }, 1800);
-  renderHelp();
+  btn.textContent = "등록 완료!";
+  setTimeout(() => { btn.textContent = "요청·나눔 등록하기"; }, 1800);
 });
 
 function syncTabView() {
@@ -1868,32 +2533,40 @@ function syncTabView() {
   else renderList();
 }
 
-document.getElementById("repSubmitBtn").addEventListener("click", () => {
+document.getElementById("repSubmitBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("repSubmitBtn");
+  if (!sbUser) { flashLoginNeeded(); return; }
   const region = document.getElementById("repRegion").value;
   const type = document.getElementById("repType").value;
-  const nick = (document.getElementById("repNick").value || "익명 시민").trim().slice(0, 20);
+  const nick = (document.getElementById("repNick").value || "").trim().slice(0, 20);
   const place = (document.getElementById("repPlace").value || "").trim().slice(0, 50);
   const count = parseInt(document.getElementById("repCount").value || "0", 10) || 0;
   const body = (document.getElementById("repBody").value || "").trim().slice(0, 400);
   if (!place || !body) {
-    document.getElementById("repSubmitBtn").textContent = "위치와 제보 내용을 입력해 주세요";
-    setTimeout(() => { document.getElementById("repSubmitBtn").textContent = "제보 등록하기"; }, 1800);
+    btn.textContent = "위치와 제보 내용을 입력해 주세요";
+    setTimeout(() => { btn.textContent = "제보 등록하기"; }, 1800);
     return;
   }
-  const now = new Date();
-  const ts = now.getTime();
-  const pad = n => String(n).padStart(2, "0");
-  const timeStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
   const eventId = document.getElementById("repEvent").value || "";
-  const id = "u" + ts;
-  const item = { id, ts, eventId, region, type, nick, place, count, body, time: timeStr, likes: 0 };
-  localStorage.setItem("pb_rep_" + id, JSON.stringify(item));
+  btn.disabled = true; btn.textContent = "등록 중…";
+  const res = await submitCommunityPost({
+    author_name: (nick || displayNameOf(sbUser)).slice(0, 40),
+    board: "report", event_id: eventId || null, category: type,
+    title: `[${type}] ${place}`.slice(0, 120),
+    body: count > 0 ? `${body}\n(추정 인원: ${count.toLocaleString()}명)` : body,
+    region
+  });
+  btn.disabled = false;
+  if (!res.ok) {
+    btn.textContent = res.needLogin ? "로그인 후 작성할 수 있어요" : "등록 실패 — 잠시 후 다시 시도";
+    setTimeout(() => { btn.textContent = "제보 등록하기"; }, 2200);
+    return;
+  }
   document.getElementById("repPlace").value = "";
   document.getElementById("repCount").value = "";
   document.getElementById("repBody").value = "";
-  document.getElementById("repSubmitBtn").textContent = "제보 등록 완료!";
-  setTimeout(() => { document.getElementById("repSubmitBtn").textContent = "제보 등록하기"; }, 1800);
-  renderReports();
+  btn.textContent = "제보 등록 완료!";
+  setTimeout(() => { btn.textContent = "제보 등록하기"; }, 1800);
 });
 
 document.querySelectorAll(".qa-btn").forEach(btn => {
@@ -1909,16 +2582,23 @@ document.querySelectorAll(".qa-btn").forEach(btn => {
   });
 });
 
-const sponsorToggleBtn = document.getElementById("sponsorToggleBtn");
-const sponsorPanel = document.getElementById("sponsorPanel");
-if (sponsorToggleBtn && sponsorPanel) {
-  sponsorToggleBtn.addEventListener("click", () => {
-    const isOpen = sponsorPanel.classList.toggle("open");
-    sponsorToggleBtn.setAttribute("aria-expanded", String(isOpen));
-    sponsorToggleBtn.textContent = isOpen ? "광고 및 후원하기 닫기 ▴" : "광고 및 후원하기 ▾";
-    if (isOpen) sponsorPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+[["adToggleBtn", "adPanel", "광고·PPL 문의하기"], ["donateToggleBtn", "donatePanel", "집회 후원하기"]].forEach(([btnId, panelId, label]) => {
+  const btn = document.getElementById(btnId);
+  const panel = document.getElementById(panelId);
+  if (!btn || !panel) return;
+  panel.classList.remove("open");
+  panel.style.display = "none";
+  btn.setAttribute("aria-expanded", "false");
+  btn.textContent = label + " ▾";
+  btn.addEventListener("click", () => {
+    const isOpen = !panel.classList.contains("open");
+    panel.classList.toggle("open", isOpen);
+    panel.style.display = isOpen ? "flex" : "none";
+    btn.setAttribute("aria-expanded", String(isOpen));
+    btn.textContent = isOpen ? label + " 닫기 ▴" : label + " ▾";
+    if (isOpen) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
-}
+});
 
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.classList.toggle("active", btn.dataset.cat === curCat);
@@ -1934,10 +2614,13 @@ document.getElementById("searchInput").addEventListener("input", e => {
 
 populateEventSelects();
 renderHighlights();
+renderBreaking();
 selectPin(selectedPinId);
+loadKakaoMapSdk();
 renderRegionBars();
 renderChips();
 syncTabView();
+initAuth();
 </script>
 </body>
 </html>
