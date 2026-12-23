@@ -851,6 +851,45 @@
   @media (prefers-color-scheme: dark) {
     .refresh-link { color: #110e1c; }
   }
+  .card-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+  .card-link-btn {
+    padding: 7px 6px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+  }
+  .card-link-btn.ep { background: #eef6ff; color: #2563eb; border-color: #dbeafe; }
+  .card-link-btn.hp { background: #ecfdf5; color: #059669; border-color: #d1fae5; }
+  .linked-event-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    padding: 5px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-bottom: 2px;
+  }
+  .card.flash {
+    box-shadow: 0 0 0 3px #8b5cf6, 0 10px 24px rgba(109, 74, 255, 0.25);
+    transition: box-shadow 0.35s ease;
+  }
 </style>
 </head>
 <body>
@@ -1016,9 +1055,10 @@
         <input class="r-field" id="helpNeed" placeholder="필요 인원·물품 (예: 안내 5명, 핫팩 100개)" maxlength="40" />
       </div>
       <input class="r-field" id="helpPlace" placeholder="장소 / 거점 (예: 신촌역 2번출구 앞 안내부스)" maxlength="50" />
+      <select class="r-field" id="helpEvent"><option value="">🔗 관련 집회·행사 연결 (선택)</option></select>
       <textarea class="r-textarea" id="helpBody" placeholder="필요한 시간대, 물품 종류, 연락·확인 방법을 적어 주세요. (개인전화·계좌 직접 노출 주의)"></textarea>
       <button type="button" class="r-submit" id="helpSubmitBtn">요청·나눔 등록하기</button>
-      <a class="refresh-link" style="background:var(--surface-2);color:var(--accent);border:1px solid var(--line);" href="mailto:recordofreco@gmail.com?subject=[광장브리핑] 자원봉사·후원 확인 요청">운영진에게 확인·연결 요청하기</a>
+      <a class="refresh-link" style="background:var(--surface-2);color:var(--accent);border:1px solid var(--line);" href="prompt:광장브리핑 도움이필요해요 게시판에 올라온 자원봉사·후원 글을 검토해서 공식 확인 배지를 붙여 줘.">운영진에게 확인·연결 요청하기</a>
     </section>
     <p class="summary-line" id="helpSummary"></p>
     <div class="list" id="helpList"></div>
@@ -1073,6 +1113,7 @@
         <input class="r-field" id="petNick" placeholder="작성자 닉네임" maxlength="20" />
       </div>
       <input class="r-field" id="petTitle" placeholder="건의·청원 제목 (예: 신촌~여의도 우회버스 안내 강화 요청)" maxlength="60" />
+      <select class="r-field" id="petEvent"><option value="">🔗 관련 집회·행사 연결 (선택)</option></select>
       <textarea class="r-textarea" id="petBody" placeholder="현황, 문제점, 바라는 개선 방안을 간단히 적어 두세요. (공식 제출은 위 국민신문고 링크에서 진행)"></textarea>
       <button type="button" class="r-submit" id="petSubmitBtn">초안 등록·공유하기</button>
     </section>
@@ -1107,12 +1148,13 @@
         <input class="r-field" id="repCount" type="number" placeholder="추정 인원 (선택)" min="0" />
       </div>
       <input class="r-field" id="repPlace" placeholder="위치 / 역 이름 (예: 신촌역 3번출구, 반월당R)" maxlength="50" />
+      <select class="r-field" id="repEvent"><option value="">🔗 관련 집회·행사 연결 (선택)</option></select>
       <textarea class="r-textarea" id="repBody" placeholder="현장 통제 상황, 우회 도로, 대략적인 분위기나 인원을 짧게 공유해 주세요."></textarea>
       <button type="button" class="r-submit" id="repSubmitBtn">제보 등록하기</button>
       <div style="font-size:12px;color:var(--muted);font-weight:600;">
         등록한 제보는 이 앱에 저장되어 모바일·공유 화면에서 함께 보입니다. (외부 검증 전 시민 제보로 표기됩니다)
       </div>
-      <a class="refresh-link" style="background:var(--surface-2);color:var(--accent);border:1px solid var(--line);" href="mailto:recordofreco@gmail.com?subject=[광장브리핑] 시민제보 지도 반영 요청">운영진에게 제보 확인·지도 반영 요청</a>
+      <a class="refresh-link" style="background:var(--surface-2);color:var(--accent);border:1px solid var(--line);" href="prompt:광장브리핑 시민제보 커뮤니티에 올라온 새 제보들을 확인해서 본 지도와 목록에 반영해 줘.">운영진에게 제보 확인·지도 반영 요청</a>
     </section>
     <p class="summary-line" id="reportSummary"></p>
     <div class="list" id="reportList"></div>
@@ -1132,7 +1174,7 @@
       <strong>더 나은 내일을 위한 차분한 기록</strong><br/>
       경찰청·서울·대구·부산경찰청 공개 집회 신고, 행정안전부 교통정보, Google Maps 장소 사진 및 공개 언론 보도 기준. <strong>신고 인원</strong>은 사전 신고 기준이며 실제 현장 인원과 다를 수 있습니다. 어떤 입장이든 안전하고 평화롭게 목소리가 오가길 바랍니다.
     </div>
-    <a class="refresh-link" href="mailto:recordofreco@gmail.com?subject=[광장브리핑] 최신 정보 업데이트 요청">최신 집회·도로통제 정보 지금 업데이트 요청하기</a>
+    <a class="refresh-link" href="mailto:recordofreco@gmail.com?subject=%EA%B4%91%EC%9E%A5%EB%B8%8C%EB%A6%AC%ED%95%91%20%EC%A0%95%EB%B3%B4%20%EC%A0%9C%EB%B3%B4%2F%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8">최신 집회·도로통제 정보 지금 업데이트 요청하기</a>
   </section>
 
   <button type="button" class="sponsor-toggle-btn" id="sponsorToggleBtn" aria-expanded="false">
@@ -1146,7 +1188,7 @@
       <span style="display:block;margin-top:4px;font-size:11.5px;color:var(--muted);">위 메일 주소를 길게 눌러 복사하실 수 있어요.</span>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="refresh-link" style="flex:1;min-width:160px;background:var(--surface-2);color:var(--accent);border:1px solid var(--line);" href="mailto:recordofreco@gmail.com?subject=[광장브리핑] PPL/후원 문의">후원·광고 문의 남기기</a>
+      <a class="refresh-link" style="flex:1;min-width:160px;background:var(--surface-2);color:var(--accent);border:1px solid var(--line);" href="prompt:광장브리핑 후원 방법이나 메인화면 PPL/스크롤 광고 등록 문의를 남기고 싶어요.">후원·광고 문의 남기기</a>
     </div>
   </section>
 </div>
@@ -1346,7 +1388,7 @@ function pinColor(type) {
 function selectPin(id) {
   const pin = MAP_PINS.find(p => p.id === id) || MAP_PINS[0];
   selectedPinId = pin.id;
-  document.getElementById("gmapFrame").src = `https://maps.google.com/maps?q=${pin.lat.toFixed(6)},${pin.lng.toFixed(6)}&z=15&output=embed`;
+  document.getElementById("gmapFrame").src = `embed/googlemap/${pin.lat.toFixed(6)},${pin.lng.toFixed(6)},15`;
   document.getElementById("mapOpenLink").href = `https://maps.google.com/?q=${pin.lat.toFixed(6)},${pin.lng.toFixed(6)}`;
   document.getElementById("mapSelected").innerHTML = `
     <h3>${pin.label} <span style="font-size:12px;font-weight:800;color:var(--accent);">(${pin.region}${pin.count > 0 ? " · " + pin.count.toLocaleString() + "명" : ""})</span></h3>
@@ -1466,7 +1508,7 @@ function renderList() {
     const saved = localStorage.getItem("pb_watch_" + it.id) === "1";
     const pct = it.quorum > 0 ? Math.min(100, Math.round((it.count / it.quorum) * 100)) : 0;
     return `
-      <article class="card">
+      <article class="card" id="item-card-${it.id}">
         ${it.img ? `<img class="card-photo" src="${it.img}" alt="${it.title}" />` : ""}
         <div class="card-body">
           <div class="badges">
@@ -1490,6 +1532,12 @@ function renderList() {
             ${it.quorum > 0 ? `<div class="prog-track"><div class="prog-fill ${it.statusTone === "ok" ? "ok" : (it.statusTone === "warn" ? "warn" : "")}" style="width:${pct}%"></div></div>` : ""}
           </div>` : ""}
           <div style="font-size:13px;font-weight:600;color:var(--text);">${it.detail}</div>
+          ${(it.cat === "rally" || it.cat === "univ" || it.cat === "traffic") ? `
+          <div class="card-links">
+            <button type="button" class="card-link-btn" data-act="report" data-eid="${it.id}">📣 시민제보</button>
+            <button type="button" class="card-link-btn ep" data-act="epeople" data-eid="${it.id}">🏛️ 국민신문고</button>
+            <button type="button" class="card-link-btn hp" data-act="help" data-eid="${it.id}">🤝 도움요청</button>
+          </div>` : ""}
           <div class="card-foot">
             <a class="src-link" href="${it.url}">출처: ${it.src} ↗</a>
             <button class="watch-btn ${saved ? "saved" : ""}" data-watch="${it.id}">${saved ? "관심 저장됨" : "관심 체크"}</button>
@@ -1497,6 +1545,9 @@ function renderList() {
         </div>
       </article>`;
   }).join("");
+  list.querySelectorAll(".card-link-btn").forEach(btn => {
+    btn.addEventListener("click", () => jumpToActionWithEvent(btn.dataset.act, btn.dataset.eid));
+  });
   list.querySelectorAll(".watch-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const id = btn.dataset.watch;
@@ -1508,9 +1559,78 @@ function renderList() {
 }
 
 const SEED_REPORTS = [
-  { id: "seed-1", region: "서울", type: "도로통제 제보", nick: "운영진 안내", place: "신촌 연세로 ~ 서강대교", count: 5000, body: "오늘 14:00~21:00 연세로 전면 통제 구간입니다. 버스 우회·퇴근길 정체 상황을 현장 제보로 공유해 주세요!", time: "2026-12-23 17:00", likes: 12 },
-  { id: "seed-2", region: "광주·전라", type: "학생총회 현황", nick: "운영진 안내", place: "전남대학교 캠퍼스", count: 605, body: "16:05 기준 605명/정족수 1,523명 집계 중. 최신 현장 집계 숫자를 댓글 제보로 알려 주시면 업데이트합니다.", time: "2026-12-23 16:10", likes: 8 }
+  { id: "seed-1", eventId: "t-sinchon", region: "서울", type: "도로통제 제보", nick: "운영진 안내", place: "신촌 연세로 ~ 서강대교", count: 5000, body: "오늘 14:00~21:00 연세로 전면 통제 구간입니다. 버스 우회·퇴근길 정체 상황을 현장 제보로 공유해 주세요!", time: "2026-12-23 17:00", likes: 12 },
+  { id: "seed-2", eventId: "u-chonnam", region: "광주·전라", type: "학생총회 현황", nick: "운영진 안내", place: "전남대학교 캠퍼스", count: 605, body: "16:05 기준 605명/정족수 1,523명 집계 중. 최신 현장 집계 숫자를 댓글 제보로 알려 주시면 업데이트합니다.", time: "2026-12-23 16:10", likes: 8 }
 ];
+
+function findEventById(eid) {
+  return eid ? ITEMS.find(x => x.id === eid) : null;
+}
+
+function eventChipHtml(eid) {
+  const ev = findEventById(eid);
+  if (!ev) return "";
+  return `<button type="button" class="linked-event-chip" data-goto-ev="${ev.id}">🔗 관련 집회: ${ev.title.slice(0, 22)}${ev.title.length > 22 ? "…" : ""} ↗</button>`;
+}
+
+function bindEventChipClicks(container) {
+  container.querySelectorAll(".linked-event-chip").forEach(btn => {
+    btn.addEventListener("click", () => jumpToEvent(btn.dataset.gotoEv));
+  });
+}
+
+function populateEventSelects() {
+  const linkable = ITEMS.filter(x => x.cat === "rally" || x.cat === "univ" || x.cat === "traffic");
+  const opts = `<option value="">🔗 관련 집회·행사 연결 (선택)</option>` +
+    linkable.map(it => `<option value="${it.id}">[${it.region}] ${it.title}</option>`).join("");
+  ["repEvent", "petEvent", "helpEvent"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = opts;
+  });
+}
+
+function jumpToActionWithEvent(targetTab, eventId) {
+  const ev = findEventById(eventId);
+  curCat = targetTab;
+  sessionStorage.setItem("pb_cat", curCat);
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === targetTab));
+  syncTabView();
+  if (ev) {
+    if (targetTab === "report") {
+      document.getElementById("repEvent").value = ev.id;
+      document.getElementById("repRegion").value = ev.region;
+      document.getElementById("repPlace").value = ev.place.slice(0, 50);
+    } else if (targetTab === "epeople") {
+      document.getElementById("petEvent").value = ev.id;
+      document.getElementById("petTitle").value = `[${ev.region}] ${ev.title}`.slice(0, 60);
+    } else if (targetTab === "help") {
+      document.getElementById("helpEvent").value = ev.id;
+      document.getElementById("helpRegion").value = ev.region;
+      document.getElementById("helpPlace").value = ev.place.slice(0, 50);
+    }
+  }
+  const secId = targetTab === "help" ? "helpSection" : (targetTab === "epeople" ? "epeopleSection" : "reportSection");
+  const secEl = document.getElementById(secId);
+  if (secEl) secEl.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function jumpToEvent(eventId) {
+  curCat = "all";
+  curRegion = "전국";
+  curStance = "all";
+  curQuery = "";
+  sessionStorage.setItem("pb_cat", curCat);
+  document.getElementById("searchInput").value = "";
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
+  renderChips();
+  syncTabView();
+  const cardEl = document.getElementById("item-card-" + eventId);
+  if (cardEl) {
+    cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    cardEl.classList.add("flash");
+    setTimeout(() => cardEl.classList.remove("flash"), 2200);
+  }
+}
 
 function getSavedReports() {
   const out = [];
@@ -1544,6 +1664,7 @@ function renderReports() {
           </div>
           <span>${r.time}</span>
         </div>
+        ${eventChipHtml(r.eventId)}
         <h3 style="margin:0;font-size:15px;font-weight:900;color:var(--text);">📍 ${r.place}${r.count > 0 ? ` · 약 ${Number(r.count).toLocaleString()}명` : ""}</h3>
         <div style="font-size:13.5px;font-weight:600;color:var(--text);white-space:pre-wrap;">${r.body}</div>
         <div class="card-foot" style="padding-top:2px;">
@@ -1552,6 +1673,7 @@ function renderReports() {
         </div>
       </article>`;
   }).join("");
+  bindEventChipClicks(document.getElementById("reportList"));
   document.querySelectorAll(".report-like-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const id = btn.dataset.like;
@@ -1595,6 +1717,7 @@ function renderPets() {
           <span class="badge purple">${p.cat}</span>
           <span>${p.time}</span>
         </div>
+        ${eventChipHtml(p.eventId)}
         <h3 style="margin:0;font-size:15px;font-weight:900;color:var(--text);">${p.title}</h3>
         <div style="font-size:13px;font-weight:600;color:var(--text);white-space:pre-wrap;">${p.body}</div>
         <div class="card-foot" style="padding-top:2px;">
@@ -1603,6 +1726,7 @@ function renderPets() {
         </div>
       </article>`;
   }).join("");
+  bindEventChipClicks(box);
   box.querySelectorAll(".pet-like-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const k = "pb_petlike_" + btn.dataset.petlike;
@@ -1626,8 +1750,9 @@ document.getElementById("petSubmitBtn").addEventListener("click", () => {
   const ts = now.getTime();
   const pad = n => String(n).padStart(2, "0");
   const timeStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const eventId = document.getElementById("petEvent").value || "";
   const id = "p" + ts;
-  localStorage.setItem("pb_pet_" + id, JSON.stringify({ id, ts, cat, nick, title, body, time: timeStr }));
+  localStorage.setItem("pb_pet_" + id, JSON.stringify({ id, ts, eventId, cat, nick, title, body, time: timeStr }));
   document.getElementById("petTitle").value = "";
   document.getElementById("petBody").value = "";
   document.getElementById("petSubmitBtn").textContent = "등록 완료!";
@@ -1636,8 +1761,8 @@ document.getElementById("petSubmitBtn").addEventListener("click", () => {
 });
 
 const SEED_HELP = [
-  { id: "hseed-1", kind: "물품 후원 요청", region: "서울", nick: "운영진 예시 안내", need: "핫팩 · 방한용품 · 생수", place: "신촌 연세로 ~ 여의도 국회 이동 거점", body: "저녁 기온이 3°C 이하로 내려갑니다. 현장에서 핫팩·따뜻한 물·응급키트 나눔이 가능한 분은 위 등록 폼으로 알려 주세요.", time: "2026-12-23 17:05", joins: 14 },
-  { id: "hseed-2", kind: "자원봉사 모집", region: "전국", nick: "운영진 예시 안내", need: "질서 안내 · 분리수거 · 응급 보조", place: "전국 주요 집회·학생총회 현장", body: "행사가 끝난 뒤 안전 귀가 안내와 현장 쓰레기 정리 봉사에 함께해 주실 시민·학생분들을 기다립니다.", time: "2026-12-23 17:05", joins: 9 }
+  { id: "hseed-1", eventId: "r-sinchon-assembly", kind: "물품 후원 요청", region: "서울", nick: "운영진 예시 안내", need: "핫팩 · 방한용품 · 생수", place: "신촌 연세로 ~ 여의도 국회 이동 거점", body: "저녁 기온이 3°C 이하로 내려갑니다. 현장에서 핫팩·따뜻한 물·응급키트 나눔이 가능한 분은 위 등록 폼으로 알려 주세요.", time: "2026-12-23 17:05", joins: 14 },
+  { id: "hseed-2", eventId: "r-civic", kind: "자원봉사 모집", region: "전국", nick: "운영진 예시 안내", need: "질서 안내 · 분리수거 · 응급 보조", place: "전국 주요 집회·학생총회 현장", body: "행사가 끝난 뒤 안전 귀가 안내와 현장 쓰레기 정리 봉사에 함께해 주실 시민·학생분들을 기다립니다.", time: "2026-12-23 17:05", joins: 9 }
 ];
 
 function getSavedHelp() {
@@ -1673,6 +1798,7 @@ function renderHelp() {
           </div>
           <span>${h.time}</span>
         </div>
+        ${eventChipHtml(h.eventId)}
         <h3 style="margin:0;font-size:15px;font-weight:900;color:var(--text);">📍 ${h.place}</h3>
         <div style="font-size:12.5px;font-weight:800;color:var(--accent);">필요·제공: ${h.need}</div>
         <div style="font-size:13px;font-weight:600;color:var(--text);white-space:pre-wrap;">${h.body}</div>
@@ -1682,6 +1808,7 @@ function renderHelp() {
         </div>
       </article>`;
   }).join("");
+  bindEventChipClicks(document.getElementById("helpList"));
   document.querySelectorAll(".help-join-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const k = "pb_helpjoin_" + btn.dataset.helpjoin;
@@ -1707,8 +1834,9 @@ document.getElementById("helpSubmitBtn").addEventListener("click", () => {
   const ts = now.getTime();
   const pad = n => String(n).padStart(2, "0");
   const timeStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const eventId = document.getElementById("helpEvent").value || "";
   const id = "h" + ts;
-  localStorage.setItem("pb_help_" + id, JSON.stringify({ id, ts, kind, region, nick, need, place, body, time: timeStr, joins: 0 }));
+  localStorage.setItem("pb_help_" + id, JSON.stringify({ id, ts, eventId, kind, region, nick, need, place, body, time: timeStr, joins: 0 }));
   document.getElementById("helpNeed").value = "";
   document.getElementById("helpPlace").value = "";
   document.getElementById("helpBody").value = "";
@@ -1749,8 +1877,9 @@ document.getElementById("repSubmitBtn").addEventListener("click", () => {
   const ts = now.getTime();
   const pad = n => String(n).padStart(2, "0");
   const timeStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const eventId = document.getElementById("repEvent").value || "";
   const id = "u" + ts;
-  const item = { id, ts, region, type, nick, place, count, body, time: timeStr, likes: 0 };
+  const item = { id, ts, eventId, region, type, nick, place, count, body, time: timeStr, likes: 0 };
   localStorage.setItem("pb_rep_" + id, JSON.stringify(item));
   document.getElementById("repPlace").value = "";
   document.getElementById("repCount").value = "";
@@ -1796,6 +1925,7 @@ document.getElementById("searchInput").addEventListener("input", e => {
   curQuery = e.target.value; renderList();
 });
 
+populateEventSelects();
 renderHighlights();
 selectPin(selectedPinId);
 renderRegionBars();
