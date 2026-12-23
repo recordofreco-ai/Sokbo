@@ -1746,7 +1746,7 @@ function ytSearchUrl(it) {
   return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=CAMSAhAB`;
 }
 function newsRowHtml(n) {
-  const tm = (n.time || "").split("·").pop().trim();
+  const tm = (n.time || "").split("·")[0].trim();
   const src = (n.org || n.src || "").split("·")[0].trim();
   return `<a href="${n.url}" target="_blank" rel="noopener"><span class="src">${escapeHtml(src)}</span><span>${escapeHtml(n.title)}</span><span class="tm">${escapeHtml(tm)}</span></a>`;
 }
