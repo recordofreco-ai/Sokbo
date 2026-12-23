@@ -999,22 +999,22 @@
   }
   .kmap-fallback {
     width: 100%; min-height: 220px; box-sizing: border-box; border-radius: 14px;
-    border: 1px solid var(--line); background:
-      radial-gradient(circle at 20% 20%, #efe9ff 0, transparent 45%),
-      radial-gradient(circle at 80% 70%, #e6f4ff 0, transparent 45%), #f8f7fc;
+    border: 1px solid #4c2a9a; color: #fff;
+    background: linear-gradient(135deg, #2b1a5e 0%, #4c2a9a 55%, #1f1733 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 6px; padding: 16px; text-align: center;
   }
-  .kmap-fallback .kf-name { font-size: 16px; font-weight: 900; color: var(--text); }
-  .kmap-fallback .kf-coord { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .kmap-fallback .kf-name { font-size: 17px; font-weight: 900; color: #ffffff; }
+  .kmap-fallback .kf-coord { font-size: 12px; font-weight: 800; color: #fde68a; }
   .kmap-fallback .kf-guide {
-    font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.45;
+    font-size: 11.5px; font-weight: 700; color: #e9e3ff; line-height: 1.45;
   }
-  .map-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+  .map-actions { display: flex; gap: 6px; flex-wrap: nowrap; margin-top: 8px; }
   .map-action-btn {
-    flex: 1 1 130px; display: inline-flex; align-items: center; justify-content: center;
-    gap: 5px; padding: 9px 10px; border-radius: 10px; text-decoration: none;
-    font-size: 12px; font-weight: 900; border: 1px solid var(--line); background: #fff; color: var(--text);
+    flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center;
+    gap: 4px; padding: 9px 4px; border-radius: 10px; text-decoration: none;
+    font-size: 11.5px; font-weight: 900; border: 1px solid var(--line); background: #fff; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .map-action-btn.kakao { background: #fee500; border-color: #e7cf00; color: #3c1e1e; }
   .map-action-btn.naver { background: #03c75a; border-color: #02b350; color: #fff; }
@@ -1026,6 +1026,10 @@
   .sb-prov.google { color: #1a73e8; }
   .sb-prov.kakao { color: #7c4a00; background: #fff7cc; border-color: #f2d600; }
   .sb-del-btn { border: 0; background: transparent; color: #dc2626; font-size: 11.5px; font-weight: 900; cursor: pointer; font-family: inherit; }
+  .road-row {
+    font-size: 12.5px; font-weight: 800; color: #92400e; background: #fef3c7;
+    border: 1px solid #fde68a; border-radius: 9px; padding: 7px 9px; line-height: 1.45;
+  }
 
   /* ===== Top banner (page very top) ===== */
   .top-banner {
@@ -1371,7 +1375,7 @@
 const SB_URL = "https://qmejsadrsjujvoheceit.supabase.co";
 const SB_PUBLISHABLE_KEY = "sb_publishable_BzRrjqXXMTLME1gSginn6A_8Ic8NA6X";
 /* 카카오 JavaScript 키: Kakao Developers > 광장브리핑 앱 > JavaScript 키. 입력하면 이 값만 바꿔도 인터랙티브 카카오맵이 자동 활성화됩니다. */
-const KAKAO_JS_KEY = "";
+const KAKAO_JS_KEY = "0ddef8b914663577b1b4b102d01390f8";
 const MAP_PINS = [
   { id: "sinchon", label: "신촌 연세로", region: "서울", type: "traffic", count: 5000, lat: 37.559771, lng: 126.942367, x: 123.3, y: 104.0, photo: "img/yonsei.jpg", desc: "14:00~21:00 연세로 차량 통제(기동대 9개 부대 500여 명) · 20:00 행진 출발 · 20:00 집계 5,000명 (신촌→서강대교→국회)" },
   { id: "assembly", label: "여의도 국회", region: "서울", type: "traffic", count: 5000, lat: 37.5318046, lng: 126.9141547, x: 121.8, y: 105.9, photo: "img/assembly.jpg", desc: "20:00~21:30 2개 차로 행진(국회의사당역 2번 출구) · 21:30~23:00 의사당대로 본집회" },
@@ -1416,7 +1420,8 @@ const ITEMS = [
     count: 5000, countType: "주최 측 20:00 집계 (학생+시민 포함)", quorum: 5000,
     detail: "주최 측 집계 추이: 17:30 2,500명 → 18:30 3,500명 → 19:00 4,100명 → 19:30 4,600명 → 20:00 5,000명. 서울시 실시간 도시데이터(19:00) 신촌 연세로 스타광장 일대 6,500~7,000명(평소 대비 +66.1%, 유동인구 포함). 경찰기동대 9개 부대 500여 명 배치.",
     src: "YTN · 연합뉴스", url: "https://www.ytn.co.kr/_ln/0103_202612232015205745",
-    tags: ["신촌", "국회", "대학생", "총궐기", "행진", "조희대", "탄핵", "연세로"], newsQuery: "신촌 국회 대학생 총궐기"
+    tags: ["신촌", "국회", "대학생", "총궐기", "행진", "조희대", "탄핵", "연세로"], newsQuery: "신촌 국회 대학생 총궐기",
+    road: "연세로(신촌교차로~연세대 삼거리) 14:00~21:00 전면 통제 · 신촌→서강대교→국회의사당역 2번 출구 20:00~21:30 2개 차로 행진 (기동대 9개 부대 500여 명) · 여의도 의사당대로 일대(국회의사당역 인근) 21:30~23:00 혼잡·부분 통제 예상"
   },
   {
     id: "r-bok-hyoja", cat: "rally", region: "서울", stance: "neutral", status: "오늘 예정", statusTone: "warn",
@@ -1428,7 +1433,8 @@ const ITEMS = [
     count: 2000, countType: "경찰 신고 인원", quorum: 2000,
     detail: "퇴근 시간대 남대문로·세종대로 일대 예상 교통영향 높음.",
     src: "집회레이더 · 서울경찰청", url: "https://assemblyradar.kr/today",
-    tags: ["한국은행", "청와대", "세종대로", "남대문로", "행진"], newsQuery: "한국은행 청와대 사랑채 행진"
+    tags: ["한국은행", "청와대", "세종대로", "남대문로", "행진"], newsQuery: "한국은행 청와대 사랑채 행진",
+    road: "세종대로·남대문로 일대 18:00~22:00 차로 통제·혼잡 예고 (행정안전부 교통정보)"
   },
   {
     id: "r-daegu-junggu", cat: "rally", region: "대구·경북", stance: "neutral", status: "오늘 예정", statusTone: "warn",
@@ -1440,7 +1446,8 @@ const ITEMS = [
     count: 1500, countType: "경찰 신고 인원", quorum: 1500,
     detail: "도심 1개 차로 행진으로 반월당·중앙로 구간 정체 예상.",
     src: "대구경찰청 · 엠파인드", url: "https://mfind.co.kr/rally.php",
-    tags: ["대구", "반월당", "행진"], newsQuery: "대구 반월당 행진"
+    tags: ["대구", "반월당", "행진"], newsQuery: "대구 반월당 행진",
+    road: "대구 중구선관위 ↔ 반월당R 3.6km 구간 1개 차로 행진 통제 (19:30~)"
   },
   {
     id: "u-yonsei", cat: "univ", region: "서울", stance: "oppose", status: "가결 97.63%", statusTone: "ok",
@@ -1452,7 +1459,8 @@ const ITEMS = [
     count: 3767, countType: "최고 참석 (표결 2,780표)", quorum: 2710,
     detail: "찬성 2,714(97.63%) · 반대 13 · 기권 53. 밤샘 토론 후 가결.",
     src: "연합뉴스 · siguk-today.com", url: "https://www.yna.co.kr/view/AKR20261222011600004",
-    tags: ["연세대", "연세대학교", "학생총회", "가결", "신촌"], newsQuery: "연세대 학생총회"
+    tags: ["연세대", "연세대학교", "학생총회", "가결", "신촌"], newsQuery: "연세대 학생총회",
+    road: "교내 진행 (별도 도로통제 없음)"
   },
   {
     id: "u-snu", cat: "univ", region: "서울", stance: "oppose", status: "가결 95.85%", statusTone: "ok",
@@ -1464,7 +1472,8 @@ const ITEMS = [
     count: 2514, countType: "최고 참석 (표결 2,410표)", quorum: 1631,
     detail: "규탄안 찬성 2,310(95.85%) · 반대 31 · 기권 50 · 무효 19.",
     src: "한국경제 · siguk-today.com", url: "https://www.hankyung.com/article/2026122264337",
-    tags: ["서울대", "서울대학교", "학생총회", "가결"], newsQuery: "서울대 학생총회"
+    tags: ["서울대", "서울대학교", "학생총회", "가결"], newsQuery: "서울대 학생총회",
+    road: "교내 진행 (별도 도로통제 없음)"
   },
   {
     id: "u-chonnam", cat: "univ", region: "광주·전라", stance: "oppose", status: "집계 중 848명", statusTone: "warn",
@@ -1476,7 +1485,8 @@ const ITEMS = [
     count: 848, countType: "19:32 현장 집계", quorum: 1523,
     detail: "개회 정족수 1,523명 중 848명 참석 (675명 남음). 추이: 13:40 186 → 14:30 338 → 16:33 619 → 17:32 570 → 18:33 638 → 19:32 848.",
     src: "siguk-today.com", url: "https://siguk-today.com/",
-    tags: ["전남대", "전남대학교", "학생총회", "광주"], newsQuery: "전남대 학생총회"
+    tags: ["전남대", "전남대학교", "학생총회", "광주"], newsQuery: "전남대 학생총회",
+    road: "교내 진행 (별도 도로통제 없음)"
   },
   {
     id: "u-pusan", cat: "univ", region: "부산·경남", stance: "oppose", status: "가결 98.81%", statusTone: "ok",
@@ -1488,7 +1498,8 @@ const ITEMS = [
     count: 3529, countType: "투표 참가 (찬성 3,487표)", quorum: 3164,
     detail: "8년 만 학생총회 가결. 도심(서면·부산역·광안리) 행진 지속.",
     src: "연합뉴스 · 부산경찰청", url: "https://www.joongang.co.kr/article/25489282",
-    tags: ["부산대", "부산대학교", "학생총회", "부산"], newsQuery: "부산대 학생총회"
+    tags: ["부산대", "부산대학교", "학생총회", "부산"], newsQuery: "부산대 학생총회",
+    road: "교내 진행 (별도 도로통제 없음) · 부산시청 광장 집회는 공식 통제 공지 확인 필요 (지도·경찰청 실시간 안내)"
   },
   {
     id: "u-others", cat: "univ", region: "서울", stance: "oppose", status: "가결 13개교", statusTone: "ok",
@@ -1500,7 +1511,8 @@ const ITEMS = [
     count: 16207, countType: "가결 9개교 투표 합계", quorum: 12947,
     detail: "오늘(12/23) 가결: 한국외대 98.04%(950/969) · 서울시립대 97.97%(1,935/1,975, 서면표결 포함) · 서울과기대 입장문 99.65%(562/564) · 그외 단국대 99.5% · 경희대 99.8% · 고려대 98.4% · 서강대 91.0% · 중앙대 89.9% · 이화여대 85.2% · 연세대 97.63% · 서울대 95.85% · 부산대 98.81%.",
     src: "siguk-today.com", url: "https://siguk-today.com/",
-    tags: ["학생총회", "가결", "대학", "외대", "시립대", "과기대"], newsQuery: "대학생 총회 가결"
+    tags: ["학생총회", "가결", "대학", "외대", "시립대", "과기대"], newsQuery: "대학생 총회 가결",
+    road: "교내 진행 (별도 도로통제 없음) · 청량리역→신촌 방면 경희·외대·시립대 연합행진 오후 진행(종료)"
   },
   {
     id: "t-sinchon", cat: "traffic", region: "서울", stance: "neutral", status: "도로 통제", statusTone: "warn",
@@ -1512,7 +1524,8 @@ const ITEMS = [
     count: 5000, countType: "연계 집회 주최 측 20:00 집계", quorum: 5000,
     detail: "연세로 14:00~21:00 차량 통제, 경찰기동대 9개 부대 500여 명 배치. 신촌→서강대교→국회의사당역 2번 출구 20:00~21:30 2개 차로 행진(상위 차로 소통 유지). 지하철 이용 권장.",
     src: "서울경찰청 · 뉴스1", url: "https://www.news1.kr/society/incident-accident/6395604",
-    tags: ["신촌", "연세로", "교통통제", "통제", "행진"], newsQuery: "신촌 연세로 교통통제"
+    tags: ["신촌", "연세로", "교통통제", "통제", "행진"], newsQuery: "신촌 연세로 교통통제",
+    road: "연세로(신촌교차로~연세대 삼거리) 14:00~21:00 차량 통제 · 신촌→서강대교→국회의사당역 2번 출구 20:00~21:30 2개 차로 행진 (기동대 9개 부대 500여 명)"
   },
   {
     id: "t-downtown", cat: "traffic", region: "서울", stance: "neutral", status: "순차 통제", statusTone: "blue",
@@ -1524,7 +1537,8 @@ const ITEMS = [
     count: 2800, countType: "연계 행진 합산", quorum: 3000,
     detail: "도심권 버스 지연 예상. 출발 전 TOPIS 실시간 확인 권장.",
     src: "행정안전부 교통정보", url: "http://mepv2.safekorea.go.kr/traffic/showList.do?type=TRAFFIC_INFO_EVENT",
-    tags: ["세종대로", "남대문로", "을지로", "통제"], newsQuery: "서울 도심 도로통제"
+    tags: ["세종대로", "남대문로", "을지로", "통제"], newsQuery: "서울 도심 도로통제",
+    road: "세종대로·남대문로·왕산로·을지로 12:40~22:00 순차 차로 통제"
   },
   {
     id: "r-civic", cat: "rally", region: "서울", stance: "civic", status: "정기·인권", statusTone: "purple",
@@ -1536,7 +1550,8 @@ const ITEMS = [
     count: 250, countType: "공개 보도·정기 추정", quorum: 300,
     detail: "인권·이동권·추모 목적 정기 행사.",
     src: "혁명가들 · 엠파인드", url: "https://hyeokmyeonggadeul.com/rallies",
-    tags: ["장애", "인권", "수요시위", "여의도"], newsQuery: "전장연 장애시민페스티벌 수요시위"
+    tags: ["장애", "인권", "수요시위", "여의도"], newsQuery: "전장연 장애시민페스티벌 수요시위",
+    road: "공식 통제 공지 확인 필요 (지도·경찰청 실시간 안내)"
   },
   {
     id: "n-ytn", cat: "news", region: "서울", stance: "oppose", status: "속보 20:15", statusTone: "blue",
@@ -1750,6 +1765,7 @@ function renderNVPanel(it) {
   let vidLabel = "▶ 화제의 관련 유튜브";
   if (!vids.length) { vids = VIDEOS.slice(0, 2); vidLabel = "▶ 지금 화제의 관련 유튜브"; }
   return `
+    ${it.road ? `<div class="road-row">🚧 도로통제: ${escapeHtml(it.road)}</div>` : ""}
     <div class="nv-title">${newsLabel}</div>
     <div class="nv-news">${news.map(newsRowHtml).join("") || '<div class="nv-empty">표시할 헤드라인이 없습니다. 아래 실시간 검색으로 확인해 보세요.</div>'}</div>
     <a class="nv-more news" href="${newsSearchUrl(it)}" target="_blank" rel="noopener">실시간 뉴스 더 보기 ↗</a>
@@ -1806,16 +1822,15 @@ function renderMapBox(pin) {
     fb.innerHTML = kakaoSdkReady ? "" : `
       <div class="kf-name">📍 ${escapeHtml(pin.label)}</div>
       <div class="kf-coord">${pin.lat.toFixed(5)}, ${pin.lng.toFixed(5)}</div>
-      <div class="kf-guide">카카오맵·네이버 지도 바로가기로 위치를 바로 열 수 있어요.<br/>(카카오 JavaScript 키를 연결하면 이 칸이 인터랙티브 카카오맵으로 자동 전환됩니다)</div>`;
+      <div class="kf-guide">카카오맵·네이버 지도 바로가기로 위치를 바로 열 수 있어요.</div>`;
     fb.style.display = kakaoSdkReady ? "none" : "flex";
   }
   const row = document.getElementById("mapLinksRow");
   if (row) {
     row.innerHTML = `
-      <a class="map-action-btn kakao" href="${kakaoMapLink(pin)}" target="_blank" rel="noopener">🗺️ 카카오맵 앱으로 보기 ↗</a>
-      <a class="map-action-btn kakaonav" href="${kakaoRouteLink(pin)}" target="_blank" rel="noopener">🧭 카카오맵 길찾기 ↗</a>
-      <a class="map-action-btn naver" href="${naverDirectionsLink(pin)}" target="_blank" rel="noopener">🟢 네이버 지도 길찾기 ↗</a>
-      <a class="map-action-btn" href="${naverSearchLink(pin)}" target="_blank" rel="noopener">네이버 지도에서 검색 ↗</a>`;
+      <a class="map-action-btn kakao" href="${kakaoMapLink(pin)}" target="_blank" rel="noopener">🗺️ 카카오맵 보기</a>
+      <a class="map-action-btn kakaonav" href="${kakaoRouteLink(pin)}" target="_blank" rel="noopener">🧭 카카오맵 길찾기</a>
+      <a class="map-action-btn naver" href="${naverDirectionsLink(pin)}" target="_blank" rel="noopener">🟢 네이버 지도</a>`;
   }
   if (kakaoSdkReady) renderKakaoMap(pin);
 }
@@ -1966,6 +1981,7 @@ function renderList() {
             ${it.quorum > 0 ? `<div class="prog-track"><div class="prog-fill ${it.statusTone === "ok" ? "ok" : (it.statusTone === "warn" ? "warn" : "")}" style="width:${pct}%"></div></div>` : ""}
           </div>` : ""}
           <div style="font-size:13px;font-weight:600;color:var(--text);">${it.detail}</div>
+          ${it.road ? `<div class="road-row">🚧 도로통제: ${escapeHtml(it.road)}</div>` : ""}
           <button type="button" class="detail-toggle" data-detail="${it.id}" aria-expanded="false">📰 관련 뉴스·유튜브 보기 ▾</button>
           <div class="nv-panel" id="nv-${it.id}" style="display:none;"></div>
           ${(it.cat === "rally" || it.cat === "univ" || it.cat === "traffic") ? `
