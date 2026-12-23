@@ -1214,7 +1214,7 @@
 <div class="wrap">
   <section class="hero">
     <div class="hero-top">
-      <div class="live-pill"><span class="live-dot"></span>2026-12-24 01:22 KST 업데이트 (D+3 일정 포함)</div>
+      <div class="live-pill"><span class="live-dot"></span>2026-12-24 02:05 KST 업데이트 (D+3 일정 포함)</div>
       <div class="free-pill">무료 이용 · 희망의 기록</div>
     </div>
     <div class="auth-bar" id="authBar"></div>
@@ -1735,13 +1735,13 @@ const ITEMS = [
   {
     id: "r-bok-march", cat: "rally", region: "서울", stance: "neutral", status: "12/24 집회 예고", statusTone: "warn",
     img: "",
-    title: "한국은행 노조 '세종 이전 반대' 1,000명 야간 행진·삭발 (12/24 계속)",
-    time: "12/23(수) 18:00~21:20 완료 · 12/24(목) 본점 로비·화폐박물관 집회 예고",
+    title: "한국은행 노조 '세종 이전 반대' 1,200명 집결·삭발 (예보·농협·신복위 반발 확산)",
+    time: "12/23(수) 18:00~21:20 완료 · 12/24(목) 본점 로비·화폐박물관 집회 계속",
     place: "중구 한은 화폐박물관 → 종각·광화문 → 청와대",
-    org: "한국은행 노동조합 (양대노총 공공부문 공대위 연대)",
-    count: 1000, countType: "노조 추산(연합뉴스 21:52)", quorum: 500,
-    detail: "정부의 2차 공공기관 지방 이전(174곳·3.5만 명) 발표에 반발해 노조 부위원장 2명이 삭발하고 청와대까지 1시간 20분 야간 행진. 농협·예보·새마을금고중앙회 등 이전 대상 노조들도 반발 중. 정부는 '시기·범위는 협의, 국토장관 전수조사 의견 제출했다'고 반박.",
-    src: "연합뉴스 · 매일경제", url: "https://www.yna.co.kr/view/AKR20261223173351002",
+    org: "한국은행 노동조합 (예보·농협·새마을금고·신복위 노조 연쇄 반발)",
+    count: 1200, countType: "노조 추산(데일리안 21:03)", quorum: 500,
+    detail: "정부의 2차 공공기관 지방 이전(174곳·3.5만 명) 발표에 반발해 한은 노조 부위원장 2명이 삭발하고 청와대 행진·국정조사를 요구. 신현송 총재는 '국회·정부 설득 준비'를 당부. 서울신문(12/24 00:38) 보도에 따르면 예금보험공사·농협중앙회·새마을금고중앙회·신용회복위원회(파업 검토) 노조도 철회를 요구하며 반발 확산 중.",
+    src: "서울신문 · 데일리안 · 연합뉴스", url: "https://www.seoul.co.kr/news/economy/finance/2026/12/24/20261224008002",
     tags: ["한국은행", "한은", "노조", "청와대", "세종이전", "공공기관"], newsQuery: "한국은행 노조 청와대 행진",
     road: "12/23 행진 종료 · 12/24 본점 내부·앞 집회 예정"
   },
@@ -1848,6 +1848,30 @@ const ITEMS = [
     src: "혁명가들 · 엠파인드", url: "https://hyeokmyeonggadeul.com/rallies",
     tags: ["장애", "인권", "수요시위", "여의도"], newsQuery: "전장연 장애시민페스티벌 수요시위",
     road: "공식 통제 공지 확인 필요 (지도·경찰청 실시간 안내)"
+  },
+  {
+    id: "n-yonhap-0133", cat: "news", region: "광주·전라", stance: "neutral", status: "종합 01:33", statusTone: "blue",
+    img: "img/jnu.jpg",
+    title: "전남대 학생총회 曺 탄핵 규탄 의결…중앙운영위 일임 안건도 표결",
+    time: "2026-12-24 01:33 · 연합뉴스",
+    place: "광주 전남대 5·18광장",
+    org: "연합뉴스 · 동아일보 · 무등일보",
+    count: 2103, countType: "안건 1 총 투표수", quorum: 1523,
+    detail: "참여 2,103명 중 찬성 1,914(91.01%)·반대 29·기권 97·무효 63표. 후속 대응을 중앙운영위에 일임하는 안건(안건 2)도 표결 진행 중. CUB 유튜브 생중계 동시접속 13만 명 돌파. 같은 날 서울시립대(1,935명)·한국외대(950명) 가결 및 서울과기대 시국선언문 채택 확인.",
+    src: "연합뉴스 종합", url: "https://www.yna.co.kr/view/AKR20261223179951054",
+    tags: ["전남대", "탄핵", "학생총회", "중앙운영위", "서울시립대", "한국외대"], newsQuery: "전남대 학생총회 01:33"
+  },
+  {
+    id: "n-seoul-0038", cat: "news", region: "서울", stance: "neutral", status: "종합 00:38", statusTone: "warn",
+    img: "",
+    title: "한은 노조 '전면전'·예보·농협·새마을금고·신복위도 지방이전 철회 요구",
+    time: "2026-12-24 00:38 · 서울신문",
+    place: "서울 중구 한은 본점·청와대 앞",
+    org: "서울신문 · 데일리안",
+    count: 1200, countType: "한은 노조 추산", quorum: 500,
+    detail: "2차 공공기관 지방 이전 발표 이후 한은 노조 1,200명 집결·삭발·청와대 행진(24일 본점 집회 예고). 예금보험공사·농협중앙회(전산 이전비 2조원 추산)·새마을금고중앙회·신용회복위원회(파업 검토) 노조도 연쇄 반발.",
+    src: "서울신문 원문", url: "https://www.seoul.co.kr/news/economy/finance/2026/12/24/20261224008002",
+    tags: ["한은", "노조", "예보", "농협", "새마을금고", "신복위", "세종이전"], newsQuery: "한은 노조 예보 농협"
   },
   {
     id: "n-ytn-jnu-0057", cat: "news", region: "광주·전라", stance: "neutral", status: "속보 00:57", statusTone: "blue",
@@ -2091,12 +2115,12 @@ const ITEMS = [
   }
 ];
 
-/* ===== 실시간 속보 (2026-12-24 01:18 기준) ===== */
+/* ===== 실시간 속보 (2026-12-24 02:05 기준) ===== */
 const BREAKING = [
-  { time: "00:57", tag: "가결", src: "YTN", text: "전남대 학생총회도 탄핵소추 반대 가결…1,914/2,103명(91.01%)", url: "https://www.ytn.co.kr/_ln/0115_202612240057506994" },
+  { time: "01:33", tag: "종합", src: "연합뉴스", text: "전남대 탄핵 규탄 91% 가결·중앙운영위 일임 표결 중(CUB 동접 13만)", url: "https://www.yna.co.kr/view/AKR20261223179951054" },
+  { time: "00:38", tag: "노조", src: "서울신문", text: "한은 1,200명 집결·삭발 이어 예보·농협·새마을금고·신복위 반발 확산", url: "https://www.seoul.co.kr/news/economy/finance/2026/12/24/20261224008002" },
   { time: "00:11", tag: "해제", src: "뉴시스", text: "국회 앞 대학생 총궐기 '3無 해산'…23:21 의사당대로 통제 해제", url: "https://www.newsis.com/view/NISX20261223_0003922108" },
   { time: "00:06", tag: "여야", src: "연합뉴스TV", text: "與 '대화 기다릴 것'(당내 철회론 병존) · 野 '경의·탄핵취소안 제출'", url: "https://www.yna.co.kr/view/MYH20261224000200038" },
-  { time: "21:52", tag: "노조", src: "연합뉴스", text: "한은 노조 '세종 이전 반대' 1,000명 청와대 행진·삭발(12/24 집회 예고)", url: "https://www.yna.co.kr/view/AKR20261223173351002" },
   { time: "15:52", tag: "노동계", src: "민주노총", text: "민주노총 '탄핵 찬성·헌재 신속 심리 촉구' 공식 성명 발표", url: "https://nodong.org/statement/7956245" },
   { time: "10:25", tag: "청와대", src: "헤럴드경제", text: "이재명 대통령 직접 언급 자제 · 청와대 '헌재가 공정 판단할 것'", url: "https://biz.heraldcorp.com/article/10978161" }
 ];
