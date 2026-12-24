@@ -1015,9 +1015,69 @@
   /* ===== Kakao / Naver map box ===== */
   .kmap-wrap { position: relative; width: 100%; }
   .kmap-box {
-    width: 100%; height: 300px; border-radius: 14px; overflow: hidden;
+    width: 100%; height: 360px; border-radius: 14px; overflow: hidden;
     border: 1px solid var(--line); background: var(--surface-2);
   }
+  .traffic-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-top: 9px;
+  }
+  .traffic-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+    font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+    transition: background .15s, border-color .15s;
+  }
+  .traffic-chip.active {
+    background: #1d4ed8; border-color: #3b82f6; color: #fff;
+  }
+  .traffic-chip.active.live { background: #dc2626; border-color: #ef4444; color: #fff; }
+  .traffic-chip.active.plan { background: #ea580c; border-color: #f97316; color: #fff; }
+  .traffic-chip.active.done { background: #15803d; border-color: #22c55e; color: #fff; }
+  .traffic-legend {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin-top: 6px; font-size: 11px; font-weight: 700; color: var(--muted);
+  }
+  .traffic-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .tline { width: 16px; height: 4px; border-radius: 3px; display: inline-block; }
+  .tline.red { background: #dc2626; }
+  .tline.orange { background: #ea580c; border-top: 2px dashed #fdba74; height: 0; }
+  .tline.green { background: #16a34a; border-top: 2px dashed #86efac; height: 0; }
+  .corridor-list {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+    margin-top: 8px;
+  }
+  @media (max-width: 560px) {
+    .corridor-list { grid-template-columns: 1fr; }
+    .kmap-box { height: 320px; }
+  }
+  .corridor-card {
+    text-align: left; width: 100%; font-family: inherit; cursor: pointer;
+    padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .corridor-card:hover, .corridor-card.selected {
+    border-color: #f59e0b; background: rgba(245,158,11,0.12);
+  }
+  .corridor-card .cc-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cc-badge {
+    font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 5px; color: #fff;
+  }
+  .cc-badge.live { background: #dc2626; }
+  .cc-badge.plan { background: #ea580c; }
+  .cc-badge.done { background: #16a34a; }
+  .cc-title { font-size: 12px; font-weight: 800; color: var(--text); }
+  .cc-meta { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.32; }
+  .kakao-lbl {
+    padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 900;
+    color: #fff; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.65);
+  }
+  .kakao-lbl.live { background: #dc2626; }
+  .kakao-lbl.plan { background: #ea580c; }
+  .kakao-lbl.done { background: #15803d; }
   .kmap-fallback {
     width: 100%; min-height: 220px; box-sizing: border-box; border-radius: 14px;
     border: 1px solid #4c2a9a; color: #fff;
@@ -1381,6 +1441,13 @@
           <div id="kakaoMap" class="kmap-box" style="display:none;" aria-label="선택된 집회 위치 카카오맵"></div>
           <div id="mapFallback" class="kmap-fallback"></div>
         </div>
+        <div class="traffic-bar" id="trafficBar"></div>
+        <div class="traffic-legend">
+          <span><i class="tline red"></i>오늘(12/24) 통제·행진 예정</span>
+          <span><i class="tline orange"></i>12/26 예고·공사 부분통제</span>
+          <span><i class="tline green"></i>12/23 종료·통제 해제</span>
+        </div>
+        <div class="corridor-list" id="corridorList"></div>
         <div class="map-actions" id="mapLinksRow"></div>
       </div>
     </div>
@@ -2407,6 +2474,149 @@ function loadKakaoMapSdk() {
   document.head.appendChild(s);
 }
 
+/* ===== 도로통제 구간 데이터 (서울경찰청 교통정보·서초구청·TOPIS 2026-12-24 기준) ===== */
+const ROAD_CONTROLS = [
+  {
+    id: "rc-bok-1224", group: "live", badge: "오늘 12/24", label: "한국은행 앞 (남대문로)",
+    time: "12:40~13:00", lanes: "1개 차로 부분통제", src: "서울경찰청 교통정보",
+    note: "중구 한국은행 앞 집회 · 남대문로~한국은행앞교차로 서행 주의",
+    path: [[37.5624, 126.9793], [37.5618, 126.9808], [37.5608, 126.9822]]
+  },
+  {
+    id: "rc-gangnam-1224", group: "live", badge: "오늘 12/24", label: "신논현역 → 강남역 → 교대역",
+    time: "14:00~14:50", lanes: "하위 1개 차로 행진", src: "서울경찰청·TOPIS",
+    note: "신논현역 7번 출구 출발 → 강남역교차로 → 교대역 7번 출구 행진",
+    path: [[37.5045, 127.0245], [37.5011, 127.0261], [37.4979, 127.0276], [37.4956, 127.0211], [37.4934, 127.0141]]
+  },
+  {
+    id: "rc-cheongwadae-1224", group: "live", badge: "오늘 12/24", label: "고궁박물관 ↔ 청와대 사랑채",
+    time: "08:00~18:00", lanes: "인도 행진 (차도 통과 주의)", src: "서울경찰청 교통정보",
+    note: "국립고궁박물관 남측 ↔ 정부서울청사교차로 ↔ 사랑채 동측 건너편",
+    path: [[37.5758, 126.9752], [37.5750, 126.9726], [37.5784, 126.9722], [37.5818, 126.9724]]
+  },
+  {
+    id: "rc-gangnam-1226", group: "plan", badge: "12/26(토) 예고", label: "강남~신논현 (버스 17개 무정차)",
+    time: "14:00~16:00 (무정차 15~16시)", lanes: "파고다타워 앞 하위 1~2개 차로", src: "서초구청 공식 공지",
+    note: "강남역~신논현역 양방향 17개 정류소 무정차 · 우성아파트 U턴/교대역",
+    path: [[37.5045, 127.0245], [37.4998, 127.0268], [37.4979, 127.0276], [37.4926, 127.0303], [37.4979, 127.0276], [37.4934, 127.0141]]
+  },
+  {
+    id: "rc-jeongneung-work", group: "plan", badge: "공사 통제", label: "내부순환로 정릉천고가교",
+    time: "12/24~03/31 (09:00~17:00)", lanes: "부분통제 (보수보강)", src: "서울경찰청 교통정보",
+    note: "동대문구 용두동 47-12 ~ 청량리동 207-70 구간 공사 서행",
+    path: [[37.5777, 127.0398], [37.5799, 127.0468], [37.5815, 127.0531]]
+  },
+  {
+    id: "rc-assembly-1223", group: "done", badge: "해제 완료", label: "신촌 연세로 → 서강대교 → 국회",
+    time: "12/23 22:49 종료 · 23:21 해제", lanes: "기존 3개 차로 전면 정상화", src: "뉴시스·TV조선",
+    note: "연세로~서강대교~의사당대로 행진 구간 모두 해제 완료",
+    path: [[37.5598, 126.9424], [37.5553, 126.9369], [37.5522, 126.9315], [37.5435, 126.9248], [37.5349, 126.9209], [37.5318, 126.9142]]
+  }
+];
+
+let trafficLayerOn = true;
+let roadFilter = "all"; // all | live | plan | done
+let activeCorridorId = "";
+let kakaoPolylines = [];
+let kakaoOverlays = [];
+
+function clearRoadOverlays() {
+  kakaoPolylines.forEach(pl => pl.setMap(null));
+  kakaoOverlays.forEach(ov => ov.setMap(null));
+  kakaoPolylines = [];
+  kakaoOverlays = [];
+}
+
+function renderRoadControlsOnMap() {
+  if (!kakaoMapObj || !kakaoSdkReady || !window.kakao || !window.kakao.maps) return;
+  clearRoadOverlays();
+  const visible = ROAD_CONTROLS.filter(r => roadFilter === "all" || r.group === roadFilter);
+  visible.forEach(rc => {
+    const linePath = rc.path.map(([lat, lng]) => new kakao.maps.LatLng(lat, lng));
+    const isSel = rc.id === activeCorridorId;
+    const strokeColor = rc.group === "live" ? "#dc2626" : (rc.group === "plan" ? "#ea580c" : "#16a34a");
+    const strokeStyle = rc.group === "live" ? "solid" : "shortdash";
+    const pl = new kakao.maps.Polyline({
+      path: linePath,
+      strokeWeight: isSel ? 9 : 6,
+      strokeColor,
+      strokeOpacity: isSel ? 0.96 : 0.78,
+      strokeStyle
+    });
+    pl.setMap(kakaoMapObj);
+    kakaoPolylines.push(pl);
+
+    const mid = rc.path[Math.floor(rc.path.length / 2)];
+    const ov = new kakao.maps.CustomOverlay({
+      position: new kakao.maps.LatLng(mid[0], mid[1]),
+      yAnchor: 1.5,
+      content: `<div class="kakao-lbl ${rc.group}">${escapeHtml(rc.badge)} · ${escapeHtml(rc.label)}</div>`
+    });
+    ov.setMap(kakaoMapObj);
+    kakaoOverlays.push(ov);
+  });
+}
+
+function applyTrafficLayer() {
+  if (!kakaoMapObj || !window.kakao || !window.kakao.maps) return;
+  try {
+    kakaoMapObj.removeOverlayMapTypeId(kakao.maps.MapTypeId.TRAFFIC);
+    if (trafficLayerOn) kakaoMapObj.addOverlayMapTypeId(kakao.maps.MapTypeId.TRAFFIC);
+  } catch (e) {}
+}
+
+function focusCorridor(id) {
+  const rc = ROAD_CONTROLS.find(r => r.id === id);
+  if (!rc) return;
+  activeCorridorId = rc.id;
+  document.getElementById("mapSelected").innerHTML = `
+    <h3>${escapeHtml(rc.label)} <span style="font-size:12px;font-weight:800;color:${rc.group==="live"?"#ef4444":rc.group==="plan"?"#f97316":"#22c55e"};">(${escapeHtml(rc.badge)} · ${escapeHtml(rc.time)})</span></h3>
+    <p><b>통제 차로</b> ${escapeHtml(rc.lanes)}<br>${escapeHtml(rc.note)} <span style="opacity:.75;">(${escapeHtml(rc.src)})</span></p>`;
+  renderTrafficControls();
+  if (kakaoMapObj && window.kakao && window.kakao.maps) {
+    renderRoadControlsOnMap();
+    const bounds = new kakao.maps.LatLngBounds();
+    rc.path.forEach(([lat, lng]) => bounds.extend(new kakao.maps.LatLng(lat, lng)));
+    kakaoMapObj.setBounds(bounds, 54, 42, 42, 42);
+  }
+}
+
+function renderTrafficControls() {
+  const bar = document.getElementById("trafficBar");
+  const list = document.getElementById("corridorList");
+  if (bar) {
+    bar.innerHTML = `
+      <button type="button" class="traffic-chip ${trafficLayerOn ? "active live" : ""}" id="btnToggleTraffic">🚦 실시간 교통 ${trafficLayerOn ? "ON" : "OFF"}</button>
+      <button type="button" class="traffic-chip ${roadFilter === "all" ? "active" : ""}" data-rfilter="all">전체 구간</button>
+      <button type="button" class="traffic-chip ${roadFilter === "live" ? "active live" : ""}" data-rfilter="live">오늘 통제(12/24)</button>
+      <button type="button" class="traffic-chip ${roadFilter === "plan" ? "active plan" : ""}" data-rfilter="plan">예고·공사</button>
+      <button type="button" class="traffic-chip ${roadFilter === "done" ? "active done" : ""}" data-rfilter="done">해제 완료</button>`;
+    const tBtn = document.getElementById("btnToggleTraffic");
+    if (tBtn) tBtn.onclick = () => { trafficLayerOn = !trafficLayerOn; applyTrafficLayer(); renderTrafficControls(); };
+    bar.querySelectorAll("[data-rfilter]").forEach(btn => {
+      btn.onclick = () => {
+        roadFilter = btn.dataset.rfilter;
+        renderTrafficControls();
+        renderRoadControlsOnMap();
+      };
+    });
+  }
+  if (list) {
+    const items = ROAD_CONTROLS.filter(r => roadFilter === "all" || r.group === roadFilter);
+    list.innerHTML = items.map(rc => `
+      <button type="button" class="corridor-card ${rc.id === activeCorridorId ? "selected" : ""}" data-corridor="${rc.id}">
+        <div class="cc-top">
+          <span class="cc-badge ${rc.group}">${escapeHtml(rc.badge)}</span>
+          <span class="cc-title">${escapeHtml(rc.label)}</span>
+        </div>
+        <div class="cc-meta">${escapeHtml(rc.time)} · ${escapeHtml(rc.lanes)}</div>
+      </button>`).join("");
+    list.querySelectorAll("[data-corridor]").forEach(btn => {
+      btn.onclick = () => focusCorridor(btn.dataset.corridor);
+    });
+  }
+}
+
 function renderKakaoMap(pin) {
   if (!kakaoSdkReady || !window.kakao || !window.kakao.maps) return;
   const box = document.getElementById("kakaoMap");
@@ -2415,17 +2625,20 @@ function renderKakaoMap(pin) {
   if (fb) fb.style.display = "none";
   const pos = new kakao.maps.LatLng(pin.lat, pin.lng);
   if (!kakaoMapObj) {
-    kakaoMapObj = new kakao.maps.Map(box, { center: pos, level: 4 });
+    kakaoMapObj = new kakao.maps.Map(box, { center: pos, level: 5 });
     kakaoMarker = new kakao.maps.Marker({ position: pos, map: kakaoMapObj });
-    kakaoInfo = new kakao.maps.InfoWindow({ content: `<div style="padding:6px 9px;font-size:12px;font-weight:800;">${escapeHtml(pin.label)}</div>`, position: pos });
+    kakaoInfo = new kakao.maps.InfoWindow({ content: `<div style="padding:6px 9px;font-size:12px;font-weight:800;color:#111827;">${escapeHtml(pin.label)}</div>`, position: pos });
     kakaoInfo.open(kakaoMapObj, kakaoMarker);
+    applyTrafficLayer();
   } else {
     kakaoMapObj.setCenter(pos);
     kakaoMarker.setPosition(pos);
     kakaoInfo.setPosition(pos);
-    kakaoInfo.setContent(`<div style="padding:6px 9px;font-size:12px;font-weight:800;">${escapeHtml(pin.label)}</div>`);
+    kakaoInfo.setContent(`<div style="padding:6px 9px;font-size:12px;font-weight:800;color:#111827;">${escapeHtml(pin.label)}</div>`);
     kakaoInfo.open(kakaoMapObj, kakaoMarker);
   }
+  renderRoadControlsOnMap();
+  renderTrafficControls();
 }
 
 function renderMapBox(pin) {
@@ -2445,6 +2658,7 @@ function renderMapBox(pin) {
       <a class="map-action-btn naver" href="${naverDirectionsLink(pin)}" target="_blank" rel="noopener">🟢 네이버 지도</a>`;
   }
   if (kakaoSdkReady) renderKakaoMap(pin);
+  else renderTrafficControls();
 }
 
 function selectPin(id) {
