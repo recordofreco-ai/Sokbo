@@ -1637,62 +1637,9 @@
       white-space: nowrap;
     }
   }
-
-  /* === Live concurrent visitors pill (top-right) === */
-  .live-users-pill {
-    position: fixed;
-    top: 8px;
-    right: 10px;
-    z-index: 1200;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 11px;
-    border-radius: 999px;
-    background: rgba(15, 23, 42, 0.88);
-    border: 1px solid rgba(52, 211, 153, 0.55);
-    color: #f8fafc;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-    pointer-events: none;
-    white-space: nowrap;
-  }
-  .live-users-pill .lu-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #34d399;
-    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75);
-    animation: luPulse 1.8s infinite;
-    flex: 0 0 auto;
-  }
-  .live-users-pill strong {
-    color: #6ee7b7;
-    font-weight: 900;
-  }
-  @keyframes luPulse {
-    0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-    70% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-  }
-  @media (max-width: 700px) {
-    .live-users-pill {
-      top: 6px;
-      right: 8px;
-      padding: 4px 9px;
-      font-size: 11px;
-    }
-  }
 </style>
 </head>
 <body>
-<div class="live-users-pill notranslate" id="liveUsersPill" aria-live="polite" title="현재 youngchakorea.kr 실시간 접속자 (Supabase Presence)">
-  <span class="lu-dot" aria-hidden="true"></span>
-  <span id="liveUsersText">실시간 집계 중</span>
-</div>
 <div class="top-banner" role="banner">대한민국을 위해 참여해주시는 여러분이 국가의 주인입니다!</div>
 <div class="top-banner-en notranslate" lang="en">Thank you for your interest in the situation in South Korea.</div>
 <div id="google_translate_element"></div>
@@ -4064,47 +4011,6 @@ function jumpToHighlightPin(pinId) {
     });
   }
 }
-</script>
-<script>
-(function initLiveVisitors() {
-  const txtEl = document.getElementById('liveUsersText');
-  if (!txtEl) return;
-  try {
-    if (typeof sb === 'undefined' || !sb || typeof sb.channel !== 'function') {
-      txtEl.textContent = '실시간 오프라인';
-      return;
-    }
-    let sid = sessionStorage.getItem('plaza_live_sid');
-    if (!sid) {
-      sid = 'v_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
-      sessionStorage.setItem('plaza_live_sid', sid);
-    }
-    const ch = sb.channel('plaza-live-visitors', {
-      config: { presence: { key: sid } }
-    });
-    const renderCount = () => {
-      const state = ch.presenceState() || {};
-      const count = Math.max(1, Object.keys(state).length);
-      txtEl.innerHTML = '실시간 <strong>' + count.toLocaleString('ko-KR') + '명</strong> 접속';
-    };
-    ch.on('presence', { event: 'sync' }, renderCount);
-    ch.on('presence', { event: 'join' }, renderCount);
-    ch.on('presence', { event: 'leave' }, renderCount);
-    ch.subscribe(async (status) => {
-      if (status === 'SUBSCRIBED') {
-        await ch.track({ at: Date.now() });
-        renderCount();
-      } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
-        txtEl.textContent = '실시간 연결 대기';
-      }
-    });
-    window.addEventListener('beforeunload', () => {
-      try { ch.untrack(); sb.removeChannel(ch); } catch (_) {}
-    });
-  } catch (e) {
-    txtEl.textContent = '실시간 연결 대기';
-  }
-})();
 </script>
 </body>
 </html>
