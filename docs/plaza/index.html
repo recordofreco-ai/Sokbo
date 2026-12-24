@@ -1532,6 +1532,48 @@
     .tb-card.mini { height: 96px; }
     .tb-title { font-size: 16.5px; }
   }
+
+  /* === Mobile-first top visual order & compact fold === */
+  @media (max-width: 700px) {
+    .wrap {
+      display: flex;
+      flex-direction: column;
+    }
+    .wrap > .top-visual-wrap {
+      order: -1;
+      margin: 0 0 10px !important;
+    }
+    .wrap > .hero {
+      order: 0;
+      padding: 14px 14px 12px !important;
+      border-radius: 18px !important;
+      margin-bottom: 10px !important;
+    }
+    .wrap > .breaking { order: 1; }
+    .wrap > * { min-width: 0; }
+    .top-visual-head { margin-bottom: 5px; font-size: 12px; }
+    .top-bento { gap: 6px !important; }
+    .tb-card.main { height: 196px !important; border-radius: 16px !important; }
+    .tb-subgrid {
+      display: flex !important;
+      overflow-x: auto;
+      gap: 6px !important;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .tb-subgrid::-webkit-scrollbar { display: none; }
+    .tb-card.mini {
+      flex: 0 0 132px !important;
+      height: 84px !important;
+      border-radius: 12px !important;
+    }
+    .tb-title { font-size: 17px !important; }
+    .hero h1 { font-size: 28px !important; }
+    .hero-sub { font-size: 14px !important; margin-bottom: 8px !important; }
+    .kpi { padding: 9px 8px 8px !important; }
+    .kpi .val { font-size: 20px !important; }
+    .hero-bottom-bar { margin-top: 8px !important; gap: 6px !important; }
+  }
 </style>
 </head>
 <body>
