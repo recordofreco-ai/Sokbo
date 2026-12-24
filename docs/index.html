@@ -3,13 +3,37 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>광장브리핑 — 한눈에 보는 대한민국 집회</title>
-<meta name="description" content="한눈에 보는 대한민국 집회" />
+<title>광장브리핑 — 전국 집회·학생총회 일정·도로통제 실시간 현황</title>
+<meta name="description" content="2026년 대한민국 전국 집회·학생총회(D+3 일정·정족수·가결 현황), 실시간 도로통제 지도, 노조·정치권 뉴스, 시민제보·국민신문고를 한눈에 정리한 무료 플랫폼입니다." />
+<meta name="keywords" content="광장브리핑, youngchakorea, 전국 집회 일정, 학생총회, 도로통제 지도, 오늘 집회, 12월 집회, 서울 집회, 한국은행 노조, 시민제보, 국민신문고" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://youngchakorea.kr/" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#5d3fa8" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="광장브리핑" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="광장브리핑 — 한눈에 보는 대한민국 집회" />
-<meta property="og:description" content="한눈에 보는 대한민국 집회" />
-<meta property="og:url" content="http://youngchakorea.kr/" />
-<meta property="og:image" content="http://youngchakorea.kr/img/assembly.jpg" />
+<meta property="og:site_name" content="광장브리핑" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="광장브리핑 — 전국 집회·학생총회 일정·도로통제 실시간 현황" />
+<meta property="og:description" content="전국 집회·학생총회 D+3 일정, 실시간 도로통제 지도, 관련 뉴스, 시민제보를 한눈에 정리합니다. 2시간마다 업데이트." />
+<meta property="og:url" content="https://youngchakorea.kr/" />
+<meta property="og:image" content="https://youngchakorea.kr/img/assembly.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="광장브리핑 — 전국 집회·학생총회 일정·도로통제 실시간 현황" />
+<meta name="twitter:description" content="전국 집회·학생총회 D+3 일정, 실시간 도로통제 지도, 관련 뉴스, 시민제보를 한눈에 정리합니다." />
+<meta name="twitter:image" content="https://youngchakorea.kr/img/assembly.jpg" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "광장브리핑",
+  "alternateName": "youngchakorea",
+  "url": "https://youngchakorea.kr/",
+  "description": "전국 집회·학생총회 일정, 도로통제 지도, 관련 뉴스·시민제보를 한눈에 정리하는 무료 플랫폼",
+  "inLanguage": "ko-KR"
+}
+</script>
 <style>
   :root {
     --bg: #f6f3fc;
@@ -1318,6 +1342,61 @@
   iframe.goog-te-banner-frame,
   .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
   body { top: 0 !important; }
+  .share-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 4px;
+  }
+  .share-btn {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.14);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .15s ease, transform .12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .share-btn:hover { background: rgba(255,255,255,0.24); }
+  .share-btn:active { transform: scale(0.97); }
+  .share-btn.primary {
+    background: #ffffff;
+    color: #4c2fa0;
+    border-color: #ffffff;
+  }
+  .share-btn.primary:hover { background: #f3efff; }
+  .gb-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(16px);
+    background: #1b162b;
+    color: #ffffff;
+    border: 1px solid rgba(211, 196, 255, 0.35);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    max-width: 90vw;
+    text-align: center;
+    line-height: 1.45;
+  }
+  .gb-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 </style>
 </head>
 <body>
@@ -1336,6 +1415,11 @@
     </div>
     <div class="auth-bar" id="authBar"></div>
     <h1>광장브리핑 — 한눈에 보는 대한민국 집회</h1>
+    <div class="share-strip" aria-label="사이트 공유 및 홈 화면 추가">
+      <button type="button" class="share-btn primary" id="btnShareSite">📤 공유하기</button>
+      <button type="button" class="share-btn" id="btnCopySiteUrl">🔗 링크 복사</button>
+      <button type="button" class="share-btn" id="btnAddHome">📲 홈 화면 추가</button>
+    </div>
     <p class="hero-sub">한눈에 보는 대한민국 집회</p>
     <div class="kpi-grid">
       <div class="kpi">
@@ -3523,6 +3607,85 @@ function googleTranslateElementInit() {
         sel.dispatchEvent(new Event("change"));
       } else {
         location.reload();
+      }
+    });
+  }
+})();
+</script>
+<div class="gb-toast" id="gbToast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  const SHARE_URL = "https://youngchakorea.kr/";
+  const SHARE_TITLE = "광장브리핑 — 전국 집회·학생총회 일정·도로통제 실시간 현황";
+  const SHARE_TEXT = "전국 학생총회·집회 일정, 실시간 도로통제 지도, 뉴스·시민제보를 한눈에 정리한 사이트예요. 2시간마다 업데이트!";
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("gbToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
+  async function copyUrl() {
+    try {
+      await navigator.clipboard.writeText(SHARE_URL);
+      showToast("링크가 복사됐어요! 단톡방·SNS에 바로 붙여 넣어 보세요.");
+    } catch (_) {
+      const ta = document.createElement("textarea");
+      ta.value = SHARE_URL;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("링크가 복사됐어요! 단톡방·SNS에 바로 붙여 넣어 보세요.");
+      } catch (__) {
+        showToast("복사하지 못했어요. 주소창의 " + SHARE_URL + " 를 복사해 주세요.");
+      }
+      document.body.removeChild(ta);
+    }
+  }
+  const btnShare = document.getElementById("btnShareSite");
+  if (btnShare) {
+    btnShare.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL });
+        } catch (err) {
+          if (err && err.name !== "AbortError") copyUrl();
+        }
+      } else {
+        copyUrl();
+      }
+    });
+  }
+  const btnCopy = document.getElementById("btnCopySiteUrl");
+  if (btnCopy) btnCopy.addEventListener("click", copyUrl);
+
+  let deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  const btnHome = document.getElementById("btnAddHome");
+  if (btnHome) {
+    btnHome.addEventListener("click", async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          showToast("홈 화면에 광장브리핑을 추가했어요!");
+        }
+        deferredPrompt = null;
+        return;
+      }
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (isIOS) {
+        showToast("하단 공유 버튼(□↑) → '홈 화면에 추가'를 눌러 앱처럼 쓰세요!");
+      } else {
+        showToast("브라우저 메뉴(⋮) → '홈 화면에 추가'를 눌러 앱처럼 쓰세요!");
       }
     });
   }

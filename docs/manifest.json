@@ -1,0 +1,19 @@
+{
+  "name": "광장브리핑 — 한눈에 보는 대한민국 집회",
+  "short_name": "광장브리핑",
+  "description": "전국 집회·학생총회 일정, 도로통제 지도, 실시간 뉴스·시민제보를 한눈에 정리한 무료 플랫폼",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#110e1c",
+  "theme_color": "#5d3fa8",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/img/assembly.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
