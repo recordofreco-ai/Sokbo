@@ -1454,6 +1454,84 @@
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
+
+  /* === Top Visual Bento Gallery === */
+  .top-visual-wrap {
+    margin: 12px 0 12px;
+  }
+  .top-visual-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 0 2px 7px; font-size: 13px; font-weight: 900; color: #1b162b;
+  }
+  .top-visual-head span { font-size: 11.5px; font-weight: 700; color: #64748b; }
+  .top-bento {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 8px;
+  }
+  .tb-subgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .tb-card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #1b162b;
+    border: 1px solid rgba(27, 22, 43, 0.12);
+    box-shadow: 0 6px 18px rgba(27, 22, 43, 0.12);
+    cursor: pointer;
+    text-decoration: none;
+    padding: 0;
+    text-align: left;
+  }
+  .tb-card.main { height: 224px; }
+  .tb-card.mini { height: 108px; }
+  .tb-card img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .28s ease;
+  }
+  .tb-card:hover img { transform: scale(1.045); }
+  .tb-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10, 6, 26, 0.90) 0%, rgba(10, 6, 26, 0.36) 52%, rgba(10, 6, 26, 0.08) 100%);
+    pointer-events: none;
+  }
+  .tb-meta {
+    position: absolute; left: 12px; right: 12px; bottom: 10px;
+    color: #ffffff; pointer-events: none;
+  }
+  .tb-card.mini .tb-meta { left: 8px; right: 8px; bottom: 7px; }
+  .tb-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 7px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 900;
+    background: #dc2626; color: #fff;
+    margin-bottom: 5px;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
+  }
+  .tb-badge.gold { background: #fde047; color: #1b162b; box-shadow: none; }
+  .tb-badge.purple { background: #7c3aed; color: #fff; box-shadow: none; }
+  .tb-card.mini .tb-badge { font-size: 9.5px; padding: 2px 6px; margin-bottom: 3px; }
+  .tb-title {
+    font-size: 19px; font-weight: 900; line-height: 1.18;
+    letter-spacing: -0.02em; color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.65);
+  }
+  .tb-card.mini .tb-title { font-size: 12.5px; line-height: 1.2; }
+  .tb-sub {
+    margin-top: 3px; font-size: 12px; font-weight: 700; color: #e2e8f0;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.65);
+  }
+  .tb-card.mini .tb-sub { font-size: 10.5px; margin-top: 1px; color: #e2e8f0; }
+  @media (max-width: 700px) {
+    .top-bento { grid-template-columns: 1fr; }
+    .tb-card.main { height: 185px; }
+    .tb-card.mini { height: 96px; }
+    .tb-title { font-size: 16.5px; }
+  }
 </style>
 </head>
 <body>
@@ -1504,6 +1582,61 @@
   </section>
 
   <!-- 🔴 Live breaking news strip -->
+  <section class="top-visual-wrap" aria-label="핵심 현장 사진">
+    <div class="top-visual-head">
+      <div>📸 핵심 현장 시각자료</div>
+      <span>사진 누르면 지도 위치로 이동</span>
+    </div>
+    <div class="top-bento">
+      <button type="button" class="tb-card main" onclick="jumpToHighlightPin('assembly')">
+        <img src="img/assembly.jpg" alt="여의도 국회 앞 8,500명 총궐기 현장">
+        <div class="tb-scrim"></div>
+        <div class="tb-meta">
+          <div class="tb-badge">🔴 핵심 현장</div>
+          <div class="tb-title">여의도 국회 앞 8,500명 총궐기</div>
+          <div class="tb-sub">46년 만 한강 도하 · 3無 평화 해산 · 통제 해제 완료</div>
+        </div>
+      </button>
+      <div class="tb-subgrid">
+        <button type="button" class="tb-card mini" onclick="jumpToHighlightPin('sinchon')">
+          <img src="img/yonsei.jpg" alt="신촌 연세로 행진 현장">
+          <div class="tb-scrim"></div>
+          <div class="tb-meta">
+            <div class="tb-badge purple">행진 완료</div>
+            <div class="tb-title">신촌 연세로</div>
+            <div class="tb-sub">서강대교→국회</div>
+          </div>
+        </button>
+        <button type="button" class="tb-card mini" onclick="jumpToHighlightPin('jnu')">
+          <img src="img/jnu.jpg" alt="광주 전남대학교 학생총회 현장">
+          <div class="tb-scrim"></div>
+          <div class="tb-meta">
+            <div class="tb-badge gold">91.0% 가결</div>
+            <div class="tb-title">광주 전남대</div>
+            <div class="tb-sub">안건 1·2 통과</div>
+          </div>
+        </button>
+        <button type="button" class="tb-card mini" onclick="jumpToHighlightPin('jeju')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/9/94/Jnuimage.jpg" alt="제주대학교 캠퍼스 전경">
+          <div class="tb-scrim"></div>
+          <div class="tb-meta">
+            <div class="tb-badge gold">99.1% 채택</div>
+            <div class="tb-title">제주대학교</div>
+            <div class="tb-sub">반대 0표 가결</div>
+          </div>
+        </button>
+        <button type="button" class="tb-card mini" onclick="jumpToHighlightPin('snu')">
+          <img src="img/snu.jpg" alt="서울대 관악캠퍼스 학생총회">
+          <div class="tb-scrim"></div>
+          <div class="tb-meta">
+            <div class="tb-badge gold">95.85% 가결</div>
+            <div class="tb-title">서울대 관악</div>
+            <div class="tb-sub">2,514명 참석</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
   <section class="breaking" id="breakingStrip" aria-label="실시간 속보"></section>
 
   <!-- Prominent Top Quick Action Menu -->
@@ -3755,5 +3888,24 @@ function googleTranslateElementInit() {
 })();
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>
+function jumpToHighlightPin(pinId) {
+  const mapEl = document.getElementById('mapPanel');
+  if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const btn = document.querySelector(`[data-pin="${pinId}"], [data-pin-id="${pinId}"]`);
+  if (btn) { btn.click(); return; }
+  if (typeof selectPin === 'function') { try { selectPin(pinId); return; } catch(e) {} }
+  const mapBtns = {
+    assembly: '여의도 국회', sinchon: '신촌 연세로', jnu: '광주 전남대',
+    jeju: '제주대학교', snu: '서울대 관악', daegu: '대구 반월당', busan: '부산시청'
+  };
+  const label = mapBtns[pinId];
+  if (label) {
+    document.querySelectorAll('button').forEach(b => {
+      if ((b.textContent || '').trim() === label) b.click();
+    });
+  }
+}
+</script>
 </body>
 </html>
