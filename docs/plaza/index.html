@@ -924,10 +924,46 @@
 
   /* ===== Auth bar (Supabase Google / Kakao) ===== */
   .auth-bar {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    margin: 2px 0 12px; padding: 9px 11px; border-radius: 12px;
-    background: rgba(255,255,255,0.78); border: 1px solid var(--line);
+    display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin: 0 0 12px; padding: 6px 12px; border-radius: 999px;
+    background: rgba(20, 10, 44, 0.42); border: 1px solid rgba(255,255,255,0.28);
+    backdrop-filter: blur(8px); color: #fff; font-size: 12.5px;
   }
+  .auth-bar strong, .auth-bar span, .auth-bar b { color: #fff; }
+  .auth-bar .auth-badge {
+    background: rgba(255,255,255,0.18) !important; color: #f5f3ff !important;
+    border-color: rgba(255,255,255,0.25) !important;
+  }
+  .auth-bar button {
+    border-radius: 999px !important; padding: 4px 10px !important; font-size: 11.5px !important;
+    background: rgba(255,255,255,0.92) !important; color: #1b162b !important; border: none !important;
+    font-weight: 800 !important;
+  }
+  .hero-title-row {
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 6px;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    color: #1b162b; font-size: 11.5px; font-weight: 900;
+    padding: 3px 9px; border-radius: 999px; letter-spacing: -0.01em;
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+    vertical-align: middle;
+  }
+  .hero-jump-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 999px;
+    background: #ffffff; color: #2b1859; font-weight: 900; font-size: 13px;
+    text-decoration: none; border: none; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 8, 35, 0.28);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .hero-jump-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(15, 8, 35, 0.36); }
+  .hero-bottom-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap; margin-top: 12px;
+  }
+  .hero-bottom-bar .share-strip { margin: 0; }
   .auth-note { font-size: 12px; font-weight: 800; color: var(--muted); }
   .auth-btn {
     display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px;
@@ -952,8 +988,10 @@
 
   /* ===== Breaking news strip ===== */
   .breaking {
-    margin: 14px 0 4px; padding: 11px 12px; border-radius: 14px;
-    border: 1px solid #fecaca; background: #fff5f5;
+    margin: 12px 0 6px; padding: 12px 14px; border-radius: 14px;
+    border: 1px solid #fca5a5; border-left: 5px solid #dc2626;
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(220, 38, 38, 0.08);
   }
   .breaking-head {
     display: flex; align-items: center; gap: 7px; margin-bottom: 8px; flex-wrap: wrap;
@@ -1157,6 +1195,7 @@
     justify-content: center;
     box-sizing: border-box;
   }
+  html { scroll-behavior: smooth; }
   .page-shell > .wrap {
     max-width: 100%;
     margin: 0;
@@ -1413,14 +1452,12 @@
         <button type="button" class="lang-btn notranslate" id="langToggleBtn" aria-label="Switch language between Korean and English">🌐 EN</button>
       </div>
     </div>
-    <div class="auth-bar" id="authBar"></div>
-    <h1>광장브리핑 — 한눈에 보는 대한민국 집회</h1>
-    <div class="share-strip" aria-label="사이트 공유 및 홈 화면 추가">
-      <button type="button" class="share-btn primary" id="btnShareSite">📤 공유하기</button>
-      <button type="button" class="share-btn" id="btnCopySiteUrl">🔗 링크 복사</button>
-      <button type="button" class="share-btn" id="btnAddHome">📲 홈 화면 추가</button>
+    <div class="hero-title-row">
+      <h1 style="margin:0;">광장브리핑</h1>
+      <span class="hero-kicker">🔴 LIVE 집회·교통 허브</span>
     </div>
-    <p class="hero-sub">한눈에 보는 대한민국 집회</p>
+    <p class="hero-sub" style="margin:0 0 12px;font-size:15.5px;">12/26~29 전국 <strong>42개교 학생총회 예고</strong> · 오늘(12/24) 도로통제 실시간 지도</p>
+    <div class="auth-bar" id="authBar"></div>
     <div class="kpi-grid">
       <div class="kpi">
         <div class="lbl">전국 신고 집회</div>
@@ -1432,10 +1469,18 @@
         <div class="val">8,500명</div>
         <div class="note">22:49 평화 종료 · 23:21 의사당대로 통제 해제</div>
       </div>
-      <div class="kpi">
+      <div class="kpi" style="border-color:rgba(253,224,71,0.55);background:rgba(38,18,78,0.62);">
         <div class="lbl">가결 학생총회</div>
-        <div class="val">20~23개교</div>
-        <div class="note">연합뉴스 20곳·KBS 19곳 (경기대·포스텍·제주대 새벽 가결)</div>
+        <div class="val" style="color:#fde047;">20~23개교</div>
+        <div class="note">연합뉴스 20곳·KBS 19곳 (경기·포스텍·제주 새벽 가결)</div>
+      </div>
+    </div>
+    <div class="hero-bottom-bar">
+      <a class="hero-jump-btn" href="#mapPanel">🗺️ 오늘 도로통제 지도 보기</a>
+      <div class="share-strip" aria-label="사이트 공유 및 홈 화면 추가">
+        <button type="button" class="share-btn primary" id="btnShareSite">📤 공유하기</button>
+        <button type="button" class="share-btn" id="btnCopySiteUrl">🔗 링크 복사</button>
+        <button type="button" class="share-btn" id="btnAddHome">📲 홈 화면 추가</button>
       </div>
     </div>
   </section>
@@ -1470,7 +1515,7 @@
   <div class="photo-strip" id="photoStrip"></div>
 
   <!-- Interactive Nationwide Map -->
-  <section class="panel">
+  <section class="panel" id="mapPanel" style="scroll-margin-top:16px;">
     <div class="section-head" style="margin:0 0 10px;">
       <h2>전국 실시간 집회·도로통제 지도</h2>
       <span>핀을 누르면 상세 지도 이동</span>
@@ -1789,12 +1834,12 @@ const MAP_PINS = [
   { id: "jnu", label: "광주 전남대", region: "광주·전라", type: "univ", count: 2103, lat: 35.1762231, lng: 126.9057696, x: 121.3, y: 265.7, photo: "img/jnu.jpg", desc: "안건1 91.0%(1,914/2,103) · 안건2 중운위 일임 86.96%(1,406/1,617) 모두 가결" },
   { id: "masan", label: "창원 마산역", region: "부산·경남", type: "rally", count: 100, lat: 35.236104, lng: 128.577159, x: 213.0, y: 261.6, photo: "", desc: "12/23(수) 17:00~19:00 마산역 삼거리 집회" },
   { id: "busan", label: "부산시청", region: "부산·경남", type: "rally", count: 600, lat: 35.1783305, lng: 129.075407, x: 240.4, y: 265.6, photo: "img/busan.jpg", desc: "18:00~20:00 부산시청 앞 광장 집회 · 주말 도심 행진 지속" },
-  { id: "jeju", label: "제주대학교", region: "제주", type: "univ", count: 564, lat: 33.4559, lng: 126.5619, x: 102.0, y: 386.0, photo: "", desc: "밤샘 재소집(03:45) 끝 05:05 규탄문 채택! 찬성 559/564(99.1%) · 반대 0 · 기권 5" }
+  { id: "jeju", label: "제주대학교", region: "제주", type: "univ", count: 564, lat: 33.4559, lng: 126.5619, x: 102.0, y: 386.0, photo: "https://upload.wikimedia.org/wikipedia/commons/9/94/Jnuimage.jpg", desc: "밤샘 재소집(03:45) 끝 05:05 규탄문 채택! 찬성 559/564(99.1%) · 반대 0 · 기권 5" }
 ];
 
 const HIGHLIGHTS = [
   { pinId: "assembly", tag: "46년 만 한강 도하", title: "여의도 국회 앞", sub: "3無 해산 · 23:21 통제 해제", img: "img/assembly.jpg" },
-  { pinId: "jeju", tag: "재소집 99.1% 가결", title: "제주대학교", sub: "05:05 찬성 559/564 · 반대 0", img: "" },
+  { pinId: "jeju", tag: "재소집 99.1% 가결", title: "제주대학교", sub: "05:05 찬성 559/564 · 반대 0", img: "https://upload.wikimedia.org/wikipedia/commons/9/94/Jnuimage.jpg" },
   { pinId: "jnu", tag: "안건 1·2 모두 가결", title: "광주 전남대학교", sub: "91.0% 가결 · 중운위 일임 86.96%", img: "img/jnu.jpg" },
   { pinId: "sinchon", tag: "행진 완료", title: "신촌 연세로", sub: "20:00 출발→서강대교→21:52 국회 도착", img: "img/yonsei.jpg" },
   { pinId: "snu", tag: "가결 95.85%", title: "서울대 관악캠퍼스", sub: "2년 만 학생총회 · 2,514명", img: "img/snu.jpg" },
@@ -2108,7 +2153,7 @@ const ITEMS = [
   },
   {
     id: "u-jeju-1223", cat: "univ", region: "제주", stance: "oppose", status: "재소집 가결 (99.1%)", statusTone: "ok",
-    img: "",
+    img: "https://upload.wikimedia.org/wikipedia/commons/9/94/Jnuimage.jpg",
     title: "제주대학교 1차 파행 → 밤샘 재소집 끝 탄핵 규탄 99.1% 채택",
     time: "12/23 19:38 1차(파행) → 12/24 03:45 재소집 → 05:05 최종 가결",
     place: "제주시 아라동 제주대 야외음악당·사회과학대학",
