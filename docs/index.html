@@ -2996,7 +2996,7 @@ function renderTrafficControls() {
     bar.innerHTML = `
       <button type="button" class="traffic-chip ${trafficLayerOn ? "active live" : ""}" id="btnToggleTraffic">🚦 실시간 교통 ${trafficLayerOn ? "ON" : "OFF"}</button>
       <button type="button" class="traffic-chip ${roadFilter === "all" ? "active" : ""}" data-rfilter="all">전체 구간</button>
-      <button type="button" class="traffic-chip ${roadFilter === "live" ? "active live" : ""}" data-rfilter="live">오늘 통제(12/24)</button>
+      <button type="button" class="traffic-chip ${roadFilter === "live" ? "active live" : ""}" data-rfilter="live">오늘 통제</button>
       <button type="button" class="traffic-chip ${roadFilter === "plan" ? "active plan" : ""}" data-rfilter="plan">예고·공사</button>
       <button type="button" class="traffic-chip ${roadFilter === "done" ? "active done" : ""}" data-rfilter="done">해제 완료</button>`;
     const tBtn = document.getElementById("btnToggleTraffic");
@@ -3170,6 +3170,61 @@ function catLabel(cat) {
   return cat === "univ" ? "학생총회" : cat === "rally" ? "집회·행진" : cat === "traffic" ? "도로통제" : "관련뉴스";
 }
 
+function parseItemDateScores(it) {
+  const txt = `${it.time || ""} ${it.status || ""}`;
+  // Collect all explicit dates (YYYY-MM-DD or M/D) with optional HH:MM
+  const found = [];
+  const fullRe = /(20\d{2})-(\d{1,2})-(\d{1,2})(?:\([^)]*\))?(?:\s+(\d{1,2}):(\d{2}))?/g;
+  let m;
+  while ((m = fullRe.exec(txt)) !== null) {
+    const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4] || 0), Number(m[5] || 0));
+    found.push(dt.getTime());
+  }
+  if (!found.length) {
+    const nowYear = new Date(Date.now() + 9 * 3600000).getUTCFullYear();
+    const shortRe = /(\d{1,2})\/(\d{1,2})(?:\([^)]*\))?(?:\s+(\d{1,2}):(\d{2}))?/g;
+    while ((m = shortRe.exec(txt)) !== null) {
+      const mm = Number(m[1]);
+      const dd = Number(m[2]);
+      if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+        const dt = new Date(nowYear, mm - 1, dd, Number(m[3] || 0), Number(m[4] || 0));
+        found.push(dt.getTime());
+      }
+    }
+  }
+  const dayKey = ts => {
+    const d = new Date(ts);
+    return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  };
+  const nowKst = new Date(Date.now() + 9 * 3600000);
+  const todayKey = nowKst.getUTCFullYear() * 10000 + (nowKst.getUTCMonth() + 1) * 100 + nowKst.getUTCDate();
+  const isDoneText = /종료|해제|완료|가결|파행/.test(it.status || "") && !/예고|예정|재개 예정|계속|중/.test(it.status || "");
+
+  let bucket = 2; // 0: 오늘 진행·예정, 1: 앞으로 예정, 2: 이미 종료·지난 기록
+  let sortTs = found.length ? Math.max(...found) : 0;
+
+  if (found.length) {
+    const keys = found.map(dayKey);
+    const hasToday = keys.includes(todayKey);
+    const maxKey = Math.max(...keys);
+    if (hasToday && !isDoneText) {
+      bucket = 0;
+    } else if (maxKey > todayKey) {
+      bucket = 1;
+      // Upcoming: earliest future date first
+      const future = found.filter(ts => dayKey(ts) > todayKey);
+      sortTs = future.length ? Math.min(...future) : sortTs;
+    } else {
+      bucket = 2;
+    }
+  } else if (/오늘|진행|예정/.test(it.status || "") && !isDoneText) {
+    bucket = 0;
+  }
+
+  // Within bucket 0 & 2: newest first; within bucket 1: soonest upcoming first
+  return { bucket, sortTs };
+}
+
 function renderList() {
   const q = curQuery.trim().toLowerCase();
   const filtered = ITEMS.filter(it => {
@@ -3178,7 +3233,17 @@ function renderList() {
     if (curStance !== "all" && it.stance !== curStance) return false;
     if (q && !(it.title + " " + it.place + " " + it.org + " " + it.detail + " " + it.region).toLowerCase().includes(q)) return false;
     return true;
-  });
+  }).map((it, idx) => ({ it, idx, meta: parseItemDateScores(it) }))
+    .sort((a, b) => {
+      if (a.meta.bucket !== b.meta.bucket) return a.meta.bucket - b.meta.bucket;
+      if (a.meta.bucket === 1) {
+        if (a.meta.sortTs !== b.meta.sortTs) return a.meta.sortTs - b.meta.sortTs;
+      } else {
+        if (a.meta.sortTs !== b.meta.sortTs) return b.meta.sortTs - a.meta.sortTs;
+      }
+      return a.idx - b.idx;
+    })
+    .map(x => x.it);
   const sumPeople = filtered.reduce((acc, it) => acc + ((it.cat === "rally" || it.cat === "univ") ? (it.count || 0) : 0), 0);
   document.getElementById("summaryLine").textContent = `표시 중 ${filtered.length}건 · 확인·신고 인원 합계 ${sumPeople.toLocaleString()}명 (중복·변동 가능)`;
 
