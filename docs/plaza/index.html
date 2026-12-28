@@ -1637,6 +1637,125 @@
       white-space: nowrap;
     }
   }
+  .today-priority {
+    margin: 14px 0 12px;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff5f5 0%, #fffaf2 55%, #f5f3ff 100%);
+    border: 1.5px solid #fecaca;
+    box-shadow: 0 8px 24px rgba(185, 28, 28, 0.08);
+  }
+  .tp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .tp-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #991b1b;
+    letter-spacing: -0.02em;
+  }
+  .tp-pulse {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #dc2626;
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.18);
+    flex-shrink: 0;
+  }
+  .tp-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tp-jump {
+    border: 1px solid #fca5a5;
+    background: #ffffff;
+    color: #991b1b;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .tp-jump:hover { background: #fee2e2; }
+  .tp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tp-card {
+    text-align: left;
+    border: 1px solid #fed7d7;
+    background: #ffffff;
+    border-radius: 13px;
+    padding: 12px 13px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+  .tp-card:hover {
+    transform: translateY(-1px);
+    border-color: #f87171;
+    box-shadow: 0 6px 16px rgba(185, 28, 28, 0.10);
+  }
+  .tp-card-badges {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .tp-cat {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #fff;
+  }
+  .tp-cat.univ { background: #5b21b6; }
+  .tp-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .tp-region {
+    font-size: 11px;
+    font-weight: 700;
+    color: #4b5563;
+  }
+  .tp-card-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.38;
+  }
+  .tp-card-meta {
+    font-size: 12px;
+    color: #4b5563;
+    line-height: 1.42;
+  }
+  .card.tp-flash {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.35), 0 10px 24px rgba(15, 23, 42, 0.10) !important;
+    border-color: #dc2626 !important;
+  }
+  @media (max-width: 720px) {
+    .tp-grid { grid-template-columns: 1fr; }
+    .today-priority { padding: 12px; }
+    .tp-title { font-size: 14.5px; }
+  }
 </style>
 </head>
 <body>
@@ -1685,6 +1804,9 @@
       </div>
     </div>
   </section>
+
+  <!-- 🔴 Today's live rallies & student assemblies FIRST -->
+  <section id="todayPriorityWrap" class="today-priority" aria-label="오늘 진행·예정 집회 및 학생총회"></section>
 
   <!-- 🔴 Live breaking news strip -->
   <section class="top-visual-wrap" aria-label="핵심 현장 사진">
@@ -2360,7 +2482,7 @@ const ITEMS = [
     tags: ["장동혁", "대국민보고대회", "국민의힘", "의원총회", "김민석", "범여권4당", "필리버스터"], newsQuery: "장동혁 대국민 보고대회 국회 도보투쟁 2026"
   },
   {
-    id: "n-ytn-1145-labor", cat: "news", region: "서울", stance: "neutral", status: "18시~21시 통제·행진", statusTone: "warn",
+    id: "n-ytn-1145-labor", cat: "rally", region: "서울", stance: "neutral", status: "18시~21시 통제·행진", statusTone: "warn",
     img: "",
     title: "예보 18~21시 광화문→청와대 사랑채 행진(2개 차로 통제)…31일 6개 노조 5,000명+",
     time: "2026-12-28 15:50 · 서울경찰교통정보 / 13:49 · 아시아타임즈 / 11:41 · 연합뉴스",
@@ -2384,7 +2506,7 @@ const ITEMS = [
     tags: ["보신각", "제야의종", "도로통제", "종각역무정차", "서울시"], newsQuery: "보신각 제야의 종 도로 통제 종각역 무정차 2026"
   },
   {
-    id: "n-yonhap-0853", cat: "news", region: "전국", stance: "neutral", status: "13개대 진행중 15:48", statusTone: "ok",
+    id: "n-yonhap-0853", cat: "univ", region: "전국", stance: "neutral", status: "13개대 진행중 15:48", statusTone: "ok",
     img: "",
     title: "13개 대학 학생총회 동시 진행(영남대 1,348·세종대 849)…31일 대표자회의 예고",
     time: "2026-12-28 15:48 · siguk-today / 15:22 · 연합뉴스 / 10:31 · 뉴스1",
@@ -3226,11 +3348,78 @@ function parseItemDateScores(it) {
     bucket = 0;
   }
 
+  // Category priority inside the same date bucket: univ & rally first, then traffic, then news
+  const catRank = (it.cat === "univ" || it.cat === "rally") ? 0 : (it.cat === "traffic" ? 1 : 2);
   // Within bucket 0 & 2: newest first; within bucket 1: soonest upcoming first
-  return { bucket, sortTs };
+  return { bucket, catRank, sortTs };
+}
+
+function renderTodayPriority() {
+  const wrap = document.getElementById("todayPriorityWrap");
+  if (!wrap) return;
+  const todayItems = ITEMS
+    .map((it, idx) => ({ it, idx, meta: parseItemDateScores(it) }))
+    .filter(x => x.meta.bucket === 0 && (x.it.cat === "univ" || x.it.cat === "rally"))
+    .sort((a, b) => {
+      if (a.meta.sortTs !== b.meta.sortTs) return b.meta.sortTs - a.meta.sortTs;
+      return a.idx - b.idx;
+    })
+    .map(x => x.it);
+
+  if (!todayItems.length) {
+    wrap.style.display = "none";
+    return;
+  }
+  wrap.style.display = "";
+  wrap.innerHTML = `
+    <div class="tp-head">
+      <div class="tp-title"><span class="tp-pulse" aria-hidden="true"></span><span>오늘 진행·예정 집회·학생총회 (${todayItems.length}건)</span></div>
+      <div class="tp-links">
+        <button type="button" class="tp-jump" data-tp-tab="univ">학생총회 보기</button>
+        <button type="button" class="tp-jump" data-tp-tab="rally">집회·행진 보기</button>
+      </div>
+    </div>
+    <div class="tp-grid">
+      ${todayItems.map(it => `
+        <button type="button" class="tp-card" data-tp-id="${it.id}">
+          <div class="tp-card-badges">
+            <span class="tp-cat ${it.cat === "univ" ? "univ" : "rally"}">${it.cat === "univ" ? "학생총회" : "집회·행진"}</span>
+            <span class="tp-status">${escapeHtml(it.status)}</span>
+            <span class="tp-region">${escapeHtml(it.region)}</span>
+          </div>
+          <div class="tp-card-title">${escapeHtml(it.title)}</div>
+          <div class="tp-card-meta">📍 ${escapeHtml(it.place)}</div>
+        </button>
+      `).join("")}
+    </div>
+  `;
+  wrap.querySelectorAll("[data-tp-tab]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const targetTab = document.querySelector(`.tab-btn[data-cat="${btn.dataset.tpTab}"]`);
+      if (targetTab) {
+        targetTab.click();
+        targetTab.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+  wrap.querySelectorAll("[data-tp-id]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const allTab = document.querySelector('.tab-btn[data-cat="all"]');
+      if (allTab && curCat !== "all") allTab.click();
+      const card = document.getElementById("item-card-" + btn.dataset.tpId);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.remove("tp-flash");
+        void card.offsetWidth;
+        card.classList.add("tp-flash");
+        setTimeout(() => card.classList.remove("tp-flash"), 2200);
+      }
+    });
+  });
 }
 
 function renderList() {
+  renderTodayPriority();
   const q = curQuery.trim().toLowerCase();
   const filtered = ITEMS.filter(it => {
     if (curCat !== "all" && it.cat !== curCat) return false;
@@ -3241,6 +3430,7 @@ function renderList() {
   }).map((it, idx) => ({ it, idx, meta: parseItemDateScores(it) }))
     .sort((a, b) => {
       if (a.meta.bucket !== b.meta.bucket) return a.meta.bucket - b.meta.bucket;
+      if (a.meta.catRank !== b.meta.catRank) return a.meta.catRank - b.meta.catRank;
       if (a.meta.bucket === 1) {
         if (a.meta.sortTs !== b.meta.sortTs) return a.meta.sortTs - b.meta.sortTs;
       } else {
